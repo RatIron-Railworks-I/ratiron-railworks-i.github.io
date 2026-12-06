@@ -1140,7 +1140,7 @@ ul, ol { margin: 0; padding: 0; }
 .departure-next { color: #f3cf9b !important; font-family: var(--font-condensed) !important; font-size: 1.2rem !important; font-weight: 600; }
 .departure-next.is-soon { color: #ff9a76 !important; }
 .departure-times { color: rgba(248, 242, 230, 0.58) !important; }
-.departure-note { margin-top: 0.85rem; color: rgba(248, 242, 230, 0.46); font-size: 0.63rem; line-height: 1.7; }
+.departure-note { margin-top: 0.9rem; color: rgba(248, 242, 230, 0.58); font-size: 0.7rem; line-height: 1.75; }
 
 .station-section { margin-top: 5rem; }
 .station-group { margin-top: 2.5rem; }
@@ -1245,7 +1245,7 @@ ul, ol { margin: 0; padding: 0; }
 .planner-route__foot { display: flex; align-items: baseline; gap: 0.8rem; margin-top: 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.64rem; }
 .planner-route__foot strong { color: var(--rust); font-family: var(--font-condensed); font-size: 1.3rem; }
 .planner-route__foot small { margin-left: auto; color: var(--muted); font-size: 0.54rem; }
-.planner-route__note { margin-top: 0.45rem; color: var(--muted); font-size: 0.62rem; line-height: 1.7; }
+.planner-route__note { margin-top: 0.55rem; color: var(--ink-soft); font-size: 0.7rem; line-height: 1.75; }
 .guide-content { max-width: 820px; margin-top: 3rem; }
 .guide-content h2 { margin-top: 2.6rem; }
 .guide-faq { margin: 0.55rem 0; border-top: 1px solid var(--line); }
@@ -1289,7 +1289,7 @@ ul, ol { margin: 0; padding: 0; }
 .pass-form label span { color: var(--muted); font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: 0.06em; }
 .pass-form input, .pass-form select { min-height: 44px; padding: 0.5rem 0.65rem; border: 1px solid var(--line-strong); border-radius: 0; background: var(--card); color: var(--ink); font-family: var(--font-sans); font-size: 0.85rem; }
 .pass-form .button { align-self: flex-start; margin-top: 0.3rem; }
-.pass-note { margin-top: 1rem; color: var(--muted); font-size: 0.66rem; line-height: 1.8; }
+.pass-note { margin-top: 1rem; color: var(--ink-soft); font-size: 0.74rem; line-height: 1.85; }
 .pass-preview { position: sticky; top: calc(var(--header-h) + 24px); }
 .pass-preview__frame { padding: 0.55rem; background: var(--card); border: 1px solid var(--line-strong); box-shadow: var(--shadow-md); }
 .pass-preview canvas { display: block; width: 100%; height: auto; }
@@ -1492,7 +1492,7 @@ body.search-open { overflow: hidden; }
 .thanks-list li { display: flex; flex-direction: column; gap: 0.12rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
 .thanks-list strong { color: var(--ink); font-family: var(--font-serif); font-size: 0.88rem; }
 .thanks-list span { color: var(--muted); font-size: 0.72rem; line-height: 1.7; }
-.thanks-note { margin-top: 0.85rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.52rem; line-height: 1.8; }
+.thanks-note { margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-family: var(--font-sans); font-size: 0.74rem; line-height: 1.85; }
 .footer-thanks { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; color: var(--rust); font-family: var(--font-mono); font-size: 0.58rem; text-decoration: none; }
 .footer-thanks:hover { color: var(--rust-deep); }
 .thanks-return { margin-top: 1.4rem; }
