@@ -13,32 +13,21 @@
   var logoReady = false;
   var W = canvas.width;
   var H = canvas.height;
-  var query = new URLSearchParams(window.location.search);
-
-  if (query.get('name') && nameInput) nameInput.value = query.get('name').slice(0, 16);
-  if (query.get('station') && stationSelect) {
-    Array.prototype.forEach.call(stationSelect.options, function (option) {
-      if (option.value === query.get('station')) stationSelect.value = option.value;
-    });
-  }
-  if (query.get('role') && roleSelect) {
-    Array.prototype.forEach.call(roleSelect.options, function (option) {
-      if (option.value === query.get('role')) roleSelect.value = option.value;
-    });
-  }
+  var barcodeCode = randomDigits(12);
 
   logo.onload = function () { logoReady = true; draw(); };
   logo.src = '/assets/images/favicon.svg';
 
-  function passUrl(name, station, role) {
-    var canonical = document.querySelector('link[rel="canonical"]');
-    var base = canonical && canonical.href ? canonical.href : window.location.origin + window.location.pathname;
-    var url = new URL(base);
-    url.search = '';
-    url.searchParams.set('name', name);
-    url.searchParams.set('station', station);
-    url.searchParams.set('role', role);
-    return url.toString();
+  function randomDigits(length) {
+    var out = '';
+    if (window.crypto && window.crypto.getRandomValues) {
+      var bytes = new Uint8Array(length);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < length; i += 1) out += String(bytes[i] % 10);
+    } else {
+      for (var j = 0; j < length; j += 1) out += String(Math.floor(Math.random() * 10));
+    }
+    return out;
   }
 
   function hash(value) {
@@ -174,57 +163,29 @@
     ctx.restore();
     ctx.textAlign = 'left';
 
-    // 透明背景二维码：只绘制模块，不铺白色底板；静区用票面同色纸底
-    if (typeof qrcode === 'function') {
-      try {
-        var qr = qrcode(0, 'L');
-        qr.addData(passUrl(name, station, role));
-        qr.make();
-        var count = qr.getModuleCount();
-        var qx = 756;
-        var qy = 400;
-        var qrSize = 168;
-        var cell = Math.max(1, Math.floor(qrSize / count));
-        var actual = cell * count;
-        var startX = qx + Math.floor((qrSize - actual) / 2);
-        var startY = qy + Math.floor((qrSize - actual) / 2);
-        var pad = 18;
-        var patchX = qx - pad;
-        var patchY = qy - pad;
-        var patchW = qrSize + pad * 2;
-        var patchH = qrSize + pad * 2;
-        ctx.fillStyle = '#f7f0e1';
-        ctx.fillRect(patchX, patchY, patchW, patchH);
-        // 让静区保留纸张网格，避免出现一块突兀的浅色方块
-        ctx.strokeStyle = 'rgba(65,72,64,.10)';
-        ctx.lineWidth = 1;
-        for (var gx = 40; gx < W; gx += 40) {
-          if (gx >= patchX && gx <= patchX + patchW) {
-            ctx.beginPath(); ctx.moveTo(gx, patchY); ctx.lineTo(gx, patchY + patchH); ctx.stroke();
-          }
-        }
-        for (var gy = 40; gy < H; gy += 40) {
-          if (gy >= patchY && gy <= patchY + patchH) {
-            ctx.beginPath(); ctx.moveTo(patchX, gy); ctx.lineTo(patchX + patchW, gy); ctx.stroke();
-          }
-        }
-        ctx.fillStyle = '#252a25';
-        for (var row = 0; row < count; row += 1) {
-          for (var col = 0; col < count; col += 1) {
-            if (qr.isDark(row, col)) {
-              ctx.fillRect(startX + col * cell, startY + row * cell, cell, cell);
-            }
-          }
-        }
-        ctx.fillStyle = '#73756a';
-        ctx.font = '8.5px "Cascadia Mono", Consolas, monospace';
-        ctx.fillText('SCAN TO REISSUE / 扫码复原此票', 756, 584);
-      } catch (error) {
-        ctx.fillStyle = '#73756a';
-        ctx.font = '10px "Cascadia Mono", Consolas, monospace';
-        ctx.fillText('QR DATA TOO LONG', 756, 490);
-      }
+    // 随机装饰条码：不编码姓名、车站或身份，也不覆盖钢印
+    var bx = 764;
+    var by = 492;
+    var bw = 168;
+    var bh = 44;
+    var seed = hash(barcodeCode);
+    ctx.fillStyle = '#252a25';
+    var cursor = bx;
+    var guard = 4;
+    ctx.fillRect(cursor, by, 2, bh);
+    cursor += guard;
+    while (cursor < bx + bw - guard) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      var barW = 1 + (seed % 3);
+      var gapW = 1 + ((seed >> 3) % 2);
+      ctx.fillRect(cursor, by, barW, bh);
+      cursor += barW + gapW;
     }
+    ctx.fillRect(bx + bw - 2, by, 2, bh);
+    ctx.fillStyle = '#73756a';
+    ctx.font = '8.5px "Cascadia Mono", Consolas, monospace';
+    ctx.fillText('RANDOM STUB / 随机存根 · 不关联身份', 764, 556);
+    ctx.fillText(barcodeCode.replace(/(\d{4})(?=\d)/g, '$1 '), 764, 570);
 
     // 底部轨道
     ctx.strokeStyle = 'rgba(65,72,64,.45)';

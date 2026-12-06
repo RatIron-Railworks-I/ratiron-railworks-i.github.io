@@ -255,7 +255,7 @@ description: 页面描述。
 
 - **乘车指南**：`guide.md` 是正文，`_layouts/guide.html` 提供计算器外壳，`assets/js/guide.js` 负责前端寻路。
 - **工务手册**：`manual.md` 是正文，四张标准图在 `assets/images/manual/`，`_layouts/manual.html` 提供目录与版式。
-- **访客通行证**：`pass.md` 是说明，`_layouts/pass.html` 提供表单，`assets/js/pass.js` 用 Canvas 绘制并下载 PNG；右侧为透明背景二维码，由本地化的 `qrcode-generator`（MIT）生成，扫码会回到 `/pass/` 并复原票面。
+- **访客通行证**：`pass.md` 是说明，`_layouts/pass.html` 提供表单，`assets/js/pass.js` 用 Canvas 绘制并下载 PNG；右下角为随机生成的装饰条码，不编码个人信息。
 - **全站搜索**：索引由 `assets/data/search.json` 自动生成，`assets/js/search.js` 负责读取、过滤、键盘快捷键与结果渲染。新增内容集合时，记得把对应字段加进这个模板。
 
 ---
@@ -332,8 +332,7 @@ description: 页面描述。
 │   │   ├── main.js      # 导航、筛选、灯箱、对比、滚动
 │   │   ├── network.js   # 路网高亮、出发板、坐标复制
 │   │   ├── guide.js     # 前端寻路
-│   │   ├── pass.js      # Canvas 通行证与透明二维码
-│   │   ├── qrcode.js    # 本地化的二维码编码器（MIT）
+│   │   ├── pass.js      # Canvas 通行证与随机条码
 │   │   └── search.js    # 搜索弹窗
 │   └── images/          # Logo、社交图、画廊插画、标准图
 ├── index.md
