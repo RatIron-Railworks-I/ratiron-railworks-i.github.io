@@ -1358,6 +1358,9 @@ body.search-open { overflow: hidden; }
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
 }
+.nav-group__panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -0.55rem; height: 0.55rem;
+}
 .nav-group:hover .nav-group__panel, .nav-group:focus-within .nav-group__panel, .nav-group.is-open .nav-group__panel {
   opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
 }
