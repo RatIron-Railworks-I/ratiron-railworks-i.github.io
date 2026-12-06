@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{%- assign open_stations = site.stations | where: "status", "open" | sort: "order" -%}
+{% include page-hero.html %}
+<div class="page-section pass-page">
+  <div class="container">
+    <div class="pass-grid">
+      <div class="pass-form-panel">
+        <p class="eyebrow"><span class="eyebrow__num">FORM</span> PRINT YOUR PASS</p>
+        <h2>填一张票<span class="title-mark">。</span></h2>
+        <p class="pass-form-panel__lead">票号由名字与车站生成。同一个人、同一座车站，通常会得到同一张票。</p>
+
+        <form class="pass-form" data-pass-form>
+          <label>
+            <span>游戏 ID / 名字</span>
+            <input type="text" name="name" maxlength="16" value="无名旅客" data-pass-name autocomplete="off">
+          </label>
+          <label>
+            <span>常去车站</span>
+            <select name="station" data-pass-station>
+              {%- for station in open_stations -%}
+              <option value="{{ station.title }}"{% if station.station_id == "central-hub" %} selected{% endif %}>{{ station.title }} / {{ station.code }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+          <label>
+            <span>身份</span>
+            <select name="role" data-pass-role>
+              <option>访客</option>
+              <option>老乘客</option>
+              <option>见习工程师</option>
+              <option>摄影记录</option>
+              <option>运营观察员</option>
+            </select>
+          </label>
+          <button class="button button--primary" type="button" data-pass-download>下载通行证 <span class="button__arrow" aria-hidden="true">↓</span></button>
+        </form>
+        <p class="pass-note">※ 纪念票仅供娱乐，不构成任何服务器权限或身份证明。</p>
+      </div>
+
+      <div class="pass-preview">
+        <div class="pass-preview__frame">
+          <canvas width="1000" height="620" data-pass-canvas aria-label="访客通行证预览"></canvas>
+        </div>
+        <p class="pass-preview__caption">RRI / VISITOR PASS / 1000 × 620</p>
+      </div>
+    </div>
+
+    <div class="pass-body prose">
+      {{ content }}
+    </div>
+  </div>
+</div>
+<script src="{{ '/assets/js/pass.js' | relative_url }}" defer></script>

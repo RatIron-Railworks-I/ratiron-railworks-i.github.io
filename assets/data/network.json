@@ -1,0 +1,39 @@
+---
+layout: null
+---
+{
+  "updated": {{ site.data.network.updated | jsonify }},
+  "lines": [
+    {%- for line in site.data.network.lines -%}
+    {
+      "id": {{ line.id | jsonify }},
+      "code": {{ line.code | jsonify }},
+      "name": {{ line.name | jsonify }},
+      "nameEn": {{ line.name_en | jsonify }},
+      "color": {{ line.color | jsonify }},
+      "status": {{ line.status | jsonify }},
+      "kind": {{ line.kind | jsonify }},
+      "stations": {{ line.stations | jsonify }},
+      "termini": {{ line.termini | jsonify }},
+      "first": {{ line.first_train | jsonify }},
+      "last": {{ line.last_train | jsonify }},
+      "headway": {{ line.headway | jsonify }},
+      "duration": {{ line.duration | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "stations": [
+    {%- assign map_stations = site.stations | sort: "order" -%}
+    {%- for station in map_stations -%}
+    {
+      "id": {{ station.station_id | jsonify }},
+      "name": {{ station.title | jsonify }},
+      "code": {{ station.code | jsonify }},
+      "status": {{ station.status | jsonify }},
+      "lines": {{ station.line_ids | jsonify }},
+      "zone": {{ station.zone | jsonify }},
+      "coords": {{ station.coords | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}

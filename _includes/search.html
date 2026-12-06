@@ -1,0 +1,22 @@
+<dialog class="search-dialog" data-search-dialog aria-labelledby="search-title">
+  <div class="search-dialog__box">
+    <header class="search-dialog__head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">⌕</span> SEARCH THE ARCHIVE</p>
+        <h2 id="search-title">搜索鼠铁</h2>
+      </div>
+      <button class="search-dialog__close" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </header>
+
+    <label class="search-field">
+      <span class="sr-only">输入搜索关键词</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5"/></svg>
+      <input type="search" data-search-input placeholder="线路、车站、工程、成员、日志…" autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </label>
+
+    <div class="search-results" data-search-results aria-live="polite"></div>
+    <p class="search-dialog__foot">按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 随时打开 · 搜索范围覆盖路网、工程、画廊、日志与名册</p>
+  </div>
+</dialog>
+<script src="{{ '/assets/js/search.js' | relative_url }}" defer></script>

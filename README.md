@@ -14,14 +14,22 @@
 | 页面 | 路径 | 内容来源 |
 | --- | --- | --- |
 | 首页 | `/` | `index.md` + `_layouts/home.html` |
+| 路网总览 | `/network/` | `network.md` + `_data/network.yml` + `_stations/*.md` |
+| 车站档案 | `/network/stations/<文件名>/` | `_stations/*.md` |
 | 工程一览 | `/projects/` | `projects.md` + `_projects/*.md` |
+| 工务日志 | `/log/` | `log.md` + `_logs/*.md` |
+| 乘车指南 | `/guide/` | `guide.md` + `assets/data/network.json` |
 | 画廊 | `/gallery/` | `gallery.md` + `_gallery/*.md` |
 | 成员列表 | `/members/` | `members.md` + `_members/*.md` |
 | 公会介绍 | `/about/` | `about.md` |
 | 公会历史 | `/history/` | `history.md` + `_history/*.md` |
+| 工务手册 | `/manual/` | `manual.md` + `assets/images/manual/*.svg` |
+| 访客通行证 | `/pass/` | `pass.md` + `assets/js/pass.js` |
 | 404 | `/404.html` | `404.md` |
 
-交互只有三处：工程状态筛选、画廊灯箱、移动端导航。全部由原生 JavaScript 完成。
+纯前端交互包括：工程状态筛选、画廊灯箱、通车前后对比滑块、可过滤路网图、中央枢纽出发板、行程计算器、全站搜索、访客通行证生成与移动端导航。全部由原生 JavaScript 完成，不依赖后端或第三方接口。
+
+`assets/data/network.json` 由 Jekyll 在构建时生成，供行程计算器读取；`assets/data/search.json` 生成全站搜索索引。
 
 ---
 
@@ -160,7 +168,80 @@ title: 节点标题
 这里写发生了什么事。支持普通 Markdown 段落、引用与列表。
 ```
 
-### 6. Logo 与品牌
+### 6. 新增车站
+
+车站同时出现在路网图、车站索引、行程计算器和搜索里。在 `_stations/` 新建 `.md`，需要同时满足两套键名：
+
+- `station_id`：给 `_data/network.yml` 的线路站序和行程计算器使用，必须与线路数据完全一致；
+- `line_ids`：必须匹配 `_data/network.yml` 里的线路 `id`（`r1` / `f1` / `r2` / `ring`）。
+
+```yaml
+---
+title: 车站名
+title_en: STATION NAME
+code: S-13
+station_id: new-station          # 与线路数据中的站序一致
+order: 13
+line_ids: [r1]
+line_labels: [R1]
+station_type: 中间站
+status: open                     # open 或 construction
+status_text: 运营中
+opened: "2027.01"
+zone: 所在区段
+coords: "X 0 / Z 0"
+platforms: 2
+tracks: 2
+interchange: false
+map:
+  x: 500                         # 路网 SVG 坐标
+  y: 520
+  label_dx: 16
+  label_dy: 4
+  anchor: start                  # start / middle / end
+facilities: [站台, 雨棚, 信号所]
+connections: [鼠铁一号线]
+summary: 一句话车站简介。
+description: 页面描述。
+---
+
+## 站台与设施
+正文……
+```
+
+新增车站后，记得把 `station_id` 加入 `_data/network.yml` 对应线路的 `stations` 数组，否则路网图与行程计算器不会把它串进线路。
+
+### 7. 新增工务日志
+
+在 `_logs/` 新建 `.md`。日志会按 `sort_date` 倒序显示在 `/log/`，首页取最近三条：
+
+```yaml
+---
+title: 日志标题
+log_no: L-015
+date_label: "2027.01"
+sort_date: 202701
+category: 工程进度
+project: 工程名
+project_url: /projects/your-project/
+author: 记录人
+summary: 一句话摘要。
+description: 页面描述。
+---
+
+日志正文，支持 Markdown。
+```
+
+### 8. 更新线路数据与运行图
+
+- `_data/network.yml`：线路名、颜色、状态、站序、首末班、间隔、全程用时、路网 SVG 坐标与路径。
+- `assets/data/network.json`：构建时自动生成，**不要手动编辑**。
+- 出发板会读取线路的 `first_train` / `last_train` / `headway`；在建线路不进入出发板。
+- 行程计算器只使用 `status: open` 的线路，按站间用时相加，并在换乘时加 5 分钟步行时间。
+
+修改线路站序或站名后，务必同步更新 `_stations/*.md` 的 `station_id` 和 `line_ids`。
+
+### 9. Logo 与品牌
 
 - 页头和页脚 Logo：`_includes/logo.html`（内联 SVG）。
 - 浏览器标签页图标：`assets/images/favicon.svg`。
@@ -168,6 +249,13 @@ title: 节点标题
 - 社交分享图：`assets/images/og-cover.png`（1200 × 630）。
 
 当前标志是「鼠头 + 双轨」：鼠耳、鼠脸、胡须在上，双轨与枕木在下；背景为鼠铁红钢印。它同时对应「老鼠的鼠」和「铁路的铁」。
+
+### 10. 工具页
+
+- **乘车指南**：`guide.md` 是正文，`_layouts/guide.html` 提供计算器外壳，`assets/js/guide.js` 负责前端寻路。
+- **工务手册**：`manual.md` 是正文，四张标准图在 `assets/images/manual/`，`_layouts/manual.html` 提供目录与版式。
+- **访客通行证**：`pass.md` 是说明，`_layouts/pass.html` 提供表单，`assets/js/pass.js` 用 Canvas 绘制并下载 PNG。
+- **全站搜索**：索引由 `assets/data/search.json` 自动生成，`assets/js/search.js` 负责读取、过滤、键盘快捷键与结果渲染。新增内容集合时，记得把对应字段加进这个模板。
 
 ---
 
@@ -191,7 +279,7 @@ title: 节点标题
 
 ## 添加真实游戏截图
 
-目前 `assets/images/gallery/` 中 8 张图都是原创矢量概念插画，并非服务器实景截图。若要换成真实截图：
+目前 `assets/images/gallery/` 中 9 张图都是原创矢量概念插画（8 幅画廊作品 + 1 张施工对比），并非服务器实景截图。若要换成真实截图：
 
 1. 将截图压缩为 WebP 或 JPG（建议宽度 1600–2000px，单张控制在 400KB 内）。
 2. 放进 `assets/images/gallery/`。
@@ -203,11 +291,14 @@ title: 节点标题
 
 ## 关于当前示例内容
 
-工程、成员、历史与联络方式目前是**可直接替换的示例文案**，用于把页面结构撑起来。上线前建议逐项核对：
+工程、成员、历史、车站、日志与联络方式目前是**可直接替换的示例文案**，用于把页面结构撑起来。上线前建议逐项核对：
 
 - `_data/site.yml` 中的服务器名称、联络人与驻地；
+- `_data/network.yml` 中的线路、站序、首末班与路网坐标；
+- `_stations/` 中的 12 座车站档案；
 - `_members/` 中的成员名册；
 - `_projects/` 中的里程、进度、负责人和日期；
+- `_logs/` 中的工务日志；
 - `_history/` 中的年份与事件；
 - `about.md` 中的加入方式与服务器规则。
 
@@ -220,23 +311,40 @@ title: 节点标题
 ```text
 .
 ├── _config.yml          # 站点配置、导航、集合
-├── _data/site.yml       # 全站公共数据
-├── _includes/           # 页头、页脚、Logo、地图、工程卡片
-├── _layouts/            # 首页、内页、工程详情等布局
+├── _data/
+│   ├── site.yml         # 全站公共数据
+│   └── network.yml      # 线路、站序、首末班、路网坐标
+├── _includes/           # 页头、页脚、Logo、地图、搜索、对比滑块
+├── _layouts/            # 首页、内页、工程/车站详情与工具页布局
 ├── _projects/           # 工程 Markdown
+├── _stations/           # 车站 Markdown
 ├── _members/            # 成员 Markdown
 ├── _gallery/            # 画廊 Markdown
 ├── _history/            # 历史 Markdown
+├── _logs/               # 工务日志 Markdown
 ├── assets/
 │   ├── css/main.css
-│   ├── js/main.js
-│   └── images/          # Logo、社交图、画廊插画
+│   ├── data/
+│   │   ├── network.json # 构建时生成，供行程计算器使用
+│   │   └── search.json  # 构建时生成，供全站搜索使用
+│   ├── js/
+│   │   ├── main.js      # 导航、筛选、灯箱、对比、滚动
+│   │   ├── network.js   # 路网高亮、出发板、坐标复制
+│   │   ├── guide.js     # 前端寻路
+│   │   ├── pass.js      # Canvas 通行证
+│   │   └── search.js    # 搜索弹窗
+│   └── images/          # Logo、社交图、画廊插画、标准图
 ├── index.md
+├── network.md
 ├── projects.md
+├── log.md
+├── guide.md
 ├── gallery.md
 ├── members.md
 ├── about.md
 ├── history.md
+├── manual.md
+├── pass.md
 ├── 404.md
 ├── sitemap.xml
 └── robots.txt

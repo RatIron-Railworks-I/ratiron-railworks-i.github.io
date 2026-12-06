@@ -16,6 +16,8 @@ layout: default
       </p>
     </div>
 
+    {% include before-after.html %}
+
     <div class="gallery-grid">
       {%- for item in gallery_items -%}
       <figure class="gallery-card gallery-card--{{ forloop.index }}" id="g-{{ item.slug }}">

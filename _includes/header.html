@@ -27,13 +27,48 @@
     <nav class="site-nav" id="site-nav" aria-label="主导航" data-site-nav>
       <div class="site-nav__inner">
         {%- for item in site.nav -%}
-        <a class="site-nav__link{% if page.nav == item.key %} is-active{% endif %}"
-           href="{{ item.url | relative_url }}"
-           {% if page.nav == item.key %}aria-current="page"{% endif %}>
-          <span class="site-nav__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
-          <span>{{ item.title }}</span>
-        </a>
+          {%- assign item_active = false -%}
+          {%- if page.nav == item.key -%}{%- assign item_active = true -%}{%- endif -%}
+          {%- if item.children -%}
+            {%- for child in item.children -%}
+              {%- if page.nav == child.key -%}{%- assign item_active = true -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+          {%- if item.children -%}
+          <div class="nav-group" data-nav-group>
+            <button class="site-nav__link nav-group__toggle{% if item_active %} is-active{% endif %}"
+                    type="button" aria-expanded="false" aria-controls="nav-panel-{{ item.key }}">
+              <span class="site-nav__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+              <span>{{ item.title }}</span>
+              <svg class="nav-group__caret" viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+            <div class="nav-group__panel" id="nav-panel-{{ item.key }}">
+              {%- for child in item.children -%}
+              <a class="nav-group__link{% if page.nav == child.key %} is-active{% endif %}"
+                 href="{{ child.url | relative_url }}"
+                 {% if page.nav == child.key %}aria-current="page"{% endif %}>
+                <span>{{ child.title }}</span>
+                <small>{{ child.url }}</small>
+              </a>
+              {%- endfor -%}
+            </div>
+          </div>
+          {%- else -%}
+          <a class="site-nav__link{% if item_active %} is-active{% endif %}"
+             href="{{ item.url | relative_url }}"
+             {% if item_active %}aria-current="page"{% endif %}>
+            <span class="site-nav__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+            <span>{{ item.title }}</span>
+          </a>
+          {%- endif -%}
         {%- endfor -%}
+
+        <button class="search-toggle" type="button" data-search-open aria-label="搜索全站">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>搜索</span>
+        </button>
+
         <a class="site-nav__join" href="{{ '/about/#join' | relative_url }}">
           加入我们
           <span aria-hidden="true">↗</span>

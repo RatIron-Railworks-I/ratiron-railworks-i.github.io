@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% include page-hero.html %}
+<div class="page-section manual-page">
+  <div class="container manual-layout">
+    <aside class="manual-toc" aria-label="手册目录">
+      <p class="index-label">CONTENTS</p>
+      <ol>
+        <li><a href="#track"><span>01</span>轨道断面</a></li>
+        <li><a href="#tunnel"><span>02</span>隧道净空</a></li>
+        <li><a href="#platform"><span>03</span>站台标准</a></li>
+        <li><a href="#signal"><span>04</span>红石闭塞</a></li>
+        <li><a href="#notes"><span>05</span>现场调整</a></li>
+      </ol>
+      <p class="manual-toc__note">尺寸均以 Minecraft 方块计。<br>图集版本 2026.12。</p>
+      <a class="text-link" href="{{ '/about/#join' | relative_url }}">加入工务所 <span aria-hidden="true">→</span></a>
+    </aside>
+    <article class="manual-content prose">
+      {{ content }}
+    </article>
+  </div>
+</div>

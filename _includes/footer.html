@@ -34,6 +34,13 @@
       <ul>
         {%- for item in site.nav -%}
         <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- if item.children -%}
+          {%- for child in item.children -%}
+            {%- unless child.url == item.url -%}
+            <li class="footer-sub"><a href="{{ child.url | relative_url }}">{{ child.title }}</a></li>
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
         {%- endfor -%}
       </ul>
     </div>

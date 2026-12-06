@@ -7,6 +7,7 @@ layout: default
 {%- assign featured_ongoing = ongoing | where: "featured", true -%}
 {%- assign gallery_items = site.gallery | sort: "order" -%}
 {%- assign members = site.members | sort: "order" -%}
+{%- assign latest_logs = site.logs | sort: "sort_date" | reverse -%}
 
 <section class="home-hero">
   <div class="container home-hero__grid">
@@ -53,6 +54,7 @@ layout: default
       <div class="map-board">
         {% include network-map.html %}
       </div>
+      <a class="map-link" href="{{ '/network/' | relative_url }}">查看完整路网与车站 <span aria-hidden="true">→</span></a>
       <div class="hero-stamp" aria-hidden="true">
         <span>在建</span>
         <strong>{{ ongoing.size | prepend: "0" | slice: -2, 2 }}</strong>
@@ -108,10 +110,37 @@ layout: default
   </div>
 </section>
 
+<section class="section section--logs">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">02</span> WORKS LOG</p>
+        <h2>最近在修什么<span class="title-mark">。</span></h2>
+      </div>
+      <div class="section-head__side">
+        <p>不是每个月都有通车。更多时候，是一条隧道多掘进几格，或者一座桥墩终于浇完了混凝土。</p>
+        <a class="text-link" href="{{ '/log/' | relative_url }}">翻阅工务日志 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="home-log-grid">
+      {%- for log in latest_logs limit: 3 -%}
+      <a class="home-log" href="{{ '/log/' | relative_url }}#{{ log.slug }}">
+        <span class="home-log__date">{{ log.date_label }}</span>
+        <p class="home-log__meta">{{ log.category }} / {{ log.project }}</p>
+        <h3>{{ log.title }}</h3>
+        <p class="home-log__summary">{{ log.summary }}</p>
+        <span class="home-log__arrow" aria-hidden="true">↗</span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
 <section class="section section--tinted">
   <div class="container manifesto">
     <div class="manifesto__title">
-      <p class="eyebrow"><span class="eyebrow__num">02</span> THE GUILD</p>
+      <p class="eyebrow"><span class="eyebrow__num">03</span> THE GUILD</p>
       <h2>一间公会，<br>也是一支工程队。</h2>
       <p class="manifesto__stamp">CENTRAL PLAIN<br>FIELD OFFICE<br>EST. 2023</p>
     </div>
@@ -141,7 +170,7 @@ layout: default
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow__num">03</span> FIELD NOTES</p>
+        <p class="eyebrow"><span class="eyebrow__num">04</span> FIELD NOTES</p>
         <h2>沿线的光<span class="title-mark">。</span></h2>
       </div>
       <div class="section-head__side">
@@ -168,7 +197,7 @@ layout: default
 <section class="section section--members">
   <div class="container roster-teaser">
     <div class="roster-teaser__title">
-      <p class="eyebrow"><span class="eyebrow__num">04</span> THE PEOPLE</p>
+      <p class="eyebrow"><span class="eyebrow__num">05</span> THE PEOPLE</p>
       <h2>铺轨的人，<br>也负责把故事留下。</h2>
     </div>
     <div class="roster-teaser__body">
@@ -193,7 +222,7 @@ layout: default
 
 <section class="home-join">
   <div class="container home-join__inner">
-    <p class="eyebrow eyebrow--light"><span class="eyebrow__num">05</span> OPEN CALL</p>
+    <p class="eyebrow eyebrow--light"><span class="eyebrow__num">06</span> OPEN CALL</p>
     <div class="home-join__headline">
       <h2>下一段轨道，<br><em>等你来铺。</em></h2>
       <div>

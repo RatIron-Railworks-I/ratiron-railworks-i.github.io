@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="tr-title tr-desc">
+  <title id="tr-title">轨道标准横断面</title>
+  <desc id="tr-desc">单线与双线轨道横断面，标注一格轨距、五格双线中心距和道砟范围。</desc>
+  <defs>
+    <pattern id="tr-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#5f655c" stroke-opacity=".1"/></pattern>
+    <pattern id="tr-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#8f826e" stroke-opacity=".35" stroke-width="2"/></pattern>
+    <marker id="tr-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 4 8 0 8 8Z" fill="#b54831"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#fbf7ed"/>
+  <rect width="1200" height="760" fill="url(#tr-grid)"/>
+  <rect x="24" y="24" width="1152" height="712" fill="none" stroke="#414840" stroke-opacity=".4"/>
+  <text x="48" y="60" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#b54831" letter-spacing="2">RAILWAY ENGINEERING / STANDARD DRAWING</text>
+  <text x="48" y="92" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="30" fill="#252a25" font-weight="700" letter-spacing="3">轨道标准横断面</text>
+  <text x="48" y="112" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1.5">FIG. 01 / TRACK SECTION / SCALE 1:50</text>
+
+  <!-- 地面与道砟 -->
+  <line x1="70" y1="590" x2="820" y2="590" stroke="#696655" stroke-width="2"/>
+  <path d="M100 568H800L754 650H146Z" fill="#d9cebb"/>
+  <path d="M100 568H800L754 650H146Z" fill="url(#tr-hatch)" opacity=".55"/>
+  <path d="M128 620H772L754 650H146Z" fill="#b9aa92"/>
+  <line x1="120" y1="620" x2="780" y2="620" stroke="#6d6252" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- 枕木 -->
+  <rect x="310" y="520" width="144" height="28" fill="#8c7352" stroke="#4f4538" stroke-width="2"/>
+  <rect x="550" y="520" width="144" height="28" fill="#8c7352" stroke="#4f4538" stroke-width="2"/>
+  <g stroke="#6f5a42" stroke-width="1.5">
+    <path d="M330 520v28M350 520v28M370 520v28M390 520v28M410 520v28M430 520v28"/>
+    <path d="M570 520v28M590 520v28M610 520v28M630 520v28M650 520v28M670 520v28"/>
+  </g>
+
+  <!-- 钢轨断面 -->
+  <g fill="#5b655f" stroke="#252d28" stroke-width="2">
+    <path d="M348 430h24v10h-8v70h8v10h-24v-10h8v-70h-8Z"/>
+    <path d="M404 430h24v10h-8v70h8v10h-24v-10h8v-70h-8Z"/>
+    <path d="M568 430h24v10h-8v70h8v10h-24v-10h8v-70h-8Z"/>
+    <path d="M624 430h24v10h-8v70h8v10h-24v-10h8v-70h-8Z"/>
+  </g>
+
+  <!-- 中心线 -->
+  <g stroke="#3f6068" stroke-width="1.2" stroke-dasharray="10 6" opacity=".7">
+    <path d="M382 400v240M602 400v240"/>
+  </g>
+
+  <!-- 尺寸线 -->
+  <g stroke="#b54831" stroke-width="1.5">
+    <path d="M360 580H404" marker-start="url(#tr-arrow)" marker-end="url(#tr-arrow)"/>
+    <path d="M360 568V596M404 568V596"/>
+    <path d="M382 648H602" marker-start="url(#tr-arrow)" marker-end="url(#tr-arrow)"/>
+    <path d="M382 636V662M602 636V662"/>
+  </g>
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#b54831">
+    <text x="382" y="572" text-anchor="middle">1 格轨距</text>
+    <text x="492" y="642" text-anchor="middle">5 格双线中心距</text>
+  </g>
+  <g font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#5f655c">
+    <text x="382" y="688" text-anchor="middle">GAUGE = 1 BLOCK</text>
+    <text x="492" y="706" text-anchor="middle">TRACK CENTRES = 5 BLOCKS</text>
+  </g>
+
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="12" fill="#464b43">
+    <text x="320" y="508">枕木 / SLEEPER</text>
+    <text x="600" y="414">钢轨 / RAIL</text>
+    <text x="714" y="614">道砟 / BALLAST</text>
+    <text x="100" y="680">路基 / FORMATION</text>
+  </g>
+
+  <!-- 注释栏 -->
+  <g transform="translate(860 156)">
+    <rect width="300" height="500" fill="#f7f0e1" stroke="#414840" stroke-opacity=".35"/>
+    <text x="20" y="30" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#b54831" letter-spacing="1.4">STANDARD NOTES</text>
+    <path d="M20 44H280" stroke="#414840" stroke-opacity=".25"/>
+    <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11" fill="#464b43">
+      <text x="20" y="74">01 / 单线轨距以钢轨内侧面计。</text>
+      <text x="20" y="106">02 / 双线中心距从线路中心线计。</text>
+      <text x="20" y="138">03 / 曲线段枕木可局部加密。</text>
+      <text x="20" y="170">04 / 软土与跨河段加深道砟。</text>
+      <text x="20" y="202">05 / 轨面外侧各留 2 格检修空间。</text>
+    </g>
+    <g transform="translate(20 252)">
+      <text font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1">CROSS SECTION</text>
+      <rect x="0" y="16" width="260" height="92" fill="none" stroke="#414840" stroke-opacity=".3"/>
+      <line x1="18" y1="80" x2="150" y2="80" stroke="#8c7352" stroke-width="7"/>
+      <path d="M54 80V52M68 80V52M96 80V52M110 80V52" stroke="#5b655f" stroke-width="5"/>
+      <text x="18" y="100" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#73756a">TYPICAL TWO-TRACK FORMATION</text>
+    </g>
+    <g transform="translate(20 408)">
+      <text font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1">REVISION</text>
+      <text x="0" y="24" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#464b43">2026.12 / 中央平原工务所</text>
+      <text x="0" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#464b43">RRI · MANUAL 01</text>
+    </g>
+  </g>
+
+  <text x="48" y="712" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1.5">RATIRON RAILWORKS I / ENGINEERING STANDARD / NOT TO SCALE</text>
+</svg>

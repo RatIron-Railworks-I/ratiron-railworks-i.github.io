@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- assign logs = site.logs | sort: "sort_date" | reverse -%}
+{% include page-hero.html %}
+<div class="page-section">
+  <div class="container">
+    <div class="log-intro prose">
+      {{ content }}
+    </div>
+
+    <div class="log-feed">
+      {%- for log in logs -%}
+      <article class="log-entry" id="{{ log.slug }}">
+        <div class="log-entry__aside">
+          <strong>{{ log.date_label }}</strong>
+          <span>{{ log.log_no }}</span>
+        </div>
+        <div class="log-entry__body">
+          <p class="eyebrow">{{ log.category }}{% if log.project %} / {{ log.project }}{% endif %}</p>
+          <h2>{{ log.title }}</h2>
+          <p class="log-entry__summary">{{ log.summary }}</p>
+          <div class="prose log-entry__prose">
+            {{ log.content }}
+          </div>
+          <footer class="log-entry__footer">
+            <span>记录 / {{ log.author }}</span>
+            {%- if log.project_url -%}
+            <a class="text-link" href="{{ log.project_url | relative_url }}">查看工程档案 <span aria-hidden="true">→</span></a>
+            {%- endif -%}
+          </footer>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+
+    <div class="log-end">
+      <span aria-hidden="true">◈</span>
+      <p>日志会继续写下去。下一次更新，可能是一条隧道贯通，也可能只是某个站台的灯终于修好了。</p>
+      <a class="text-link" href="{{ '/projects/' | relative_url }}">返回工程一览 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>

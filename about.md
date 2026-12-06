@@ -4,7 +4,7 @@ title: 公会介绍
 title_en: The Guild
 nav: about
 permalink: /about/
-section_no: "04"
+section_no: "05"
 eyebrow: "GUILD HANDBOOK / 公会手册"
 lead: 我们是一间在 Minecraft 里修铁路的公会。把地形读成图纸，把图纸铺成可以坐的线路，也把沿途的风景和人认真记住。
 aside: "鼠是老鼠的鼠\n铁是铁路的铁。"

@@ -20,6 +20,42 @@
     var label = navToggle.querySelector('.sr-only');
     if (label) label.textContent = open ? '关闭导航菜单' : '打开导航菜单';
     if (!open && restoreFocus) navToggle.focus();
+    if (!open) closeNavGroups();
+  }
+
+  /* ---------- Navigation dropdowns ---------- */
+  var navGroups = Array.prototype.slice.call(doc.querySelectorAll('[data-nav-group]'));
+
+  function closeNavGroups(except) {
+    navGroups.forEach(function (group) {
+      if (group === except) return;
+      group.classList.remove('is-open');
+      var toggle = group.querySelector('.nav-group__toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  navGroups.forEach(function (group) {
+    var toggle = group.querySelector('.nav-group__toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var willOpen = !group.classList.contains('is-open');
+      closeNavGroups(group);
+      group.classList.toggle('is-open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  doc.addEventListener('click', function (event) {
+    if (!event.target.closest('[data-nav-group]')) closeNavGroups();
+  });
+
+  var searchOpenButton = doc.querySelector('[data-search-open]');
+  if (searchOpenButton) {
+    searchOpenButton.addEventListener('click', function () {
+      if (navOpen) setNav(false, false);
+    });
   }
 
   if (navToggle && siteNav) {
@@ -33,7 +69,10 @@
       navScrim.addEventListener('click', function () { setNav(false, true); });
     }
     doc.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && navOpen) setNav(false, true);
+      if (event.key === 'Escape') {
+        if (navOpen) setNav(false, true);
+        closeNavGroups();
+      }
     });
     window.addEventListener('resize', function () {
       if (window.innerWidth > 980 && navOpen) setNav(false, false);
@@ -127,6 +166,17 @@
 
     applyFilter('all');
   }
+
+  /* ---------- Before / after compare ---------- */
+  doc.querySelectorAll('[data-compare]').forEach(function (compare) {
+    var range = compare.querySelector('.compare__range');
+    if (!range) return;
+    function updateCompare() {
+      compare.style.setProperty('--pos', range.value + '%');
+    }
+    range.addEventListener('input', updateCompare);
+    updateCompare();
+  });
 
   /* ---------- Gallery lightbox ---------- */
   var dialog = doc.querySelector('[data-lightbox]');

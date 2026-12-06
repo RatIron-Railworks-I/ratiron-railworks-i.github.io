@@ -4,7 +4,7 @@ title: 公会历史
 title_en: Chronology
 nav: history
 permalink: /history/
-section_no: "05"
+section_no: "06"
 eyebrow: "CHRONOLOGY / 公会年表"
 lead: 从一间临时工棚、五个人和一根枕木开始。这里是鼠铁一局的时间线，也是我们反复回到同一个地方的理由。
 aside: "2023 — 现在\n8 个节点 / 仍在续写。"

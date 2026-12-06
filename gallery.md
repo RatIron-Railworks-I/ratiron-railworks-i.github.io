@@ -4,7 +4,7 @@ title: 画廊
 title_en: Field Notes
 nav: gallery
 permalink: /gallery/
-section_no: "02"
+section_no: "03"
 eyebrow: "FIELD NOTES / 沿线写生"
 lead: 工程完成之后，线路会留下来。光、雾、站台和经过的人也会。这里收集我们用方块语言重画的现场。
 aside: "08 幅画面\n站房、桥隧、货场与一张总图。"

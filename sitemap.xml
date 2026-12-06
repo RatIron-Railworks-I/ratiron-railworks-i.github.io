@@ -4,7 +4,7 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {%- for p in site.pages -%}
-    {%- unless p.url contains '.xml' or p.url contains '404' or p.url contains 'robots' -%}
+    {%- unless p.url contains '.xml' or p.url contains '.json' or p.url contains '404' or p.url contains 'robots' -%}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
@@ -15,6 +15,13 @@ layout: null
   {%- for project in projects %}
   <url>
     <loc>{{ project.url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+  </url>
+  {%- endfor %}
+  {%- assign stations = site.stations | sort: "order" -%}
+  {%- for station in stations %}
+  <url>
+    <loc>{{ station.url | absolute_url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
   {%- endfor %}

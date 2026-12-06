@@ -47,11 +47,16 @@ collections:
   projects:
     output: true
     permalink: /projects/:path/
+  stations:
+    output: true
+    permalink: /network/stations/:path/
   members:
     output: false
   gallery:
     output: false
   history:
+    output: false
+  logs:
     output: false
 
 defaults:
@@ -66,27 +71,56 @@ defaults:
     values:
       layout: project
       nav: projects
+  - scope:
+      path: ""
+      type: stations
+    values:
+      layout: station
+      nav: network
 
 # ---------- 导航 ----------
 nav:
   - title: 首页
     key: home
     url: /
-  - title: 工程一览
+  - title: 路网
+    key: network
+    url: /network/
+    children:
+      - title: 路网总览
+        key: network
+        url: /network/
+      - title: 乘车指南
+        key: guide
+        url: /guide/
+  - title: 工程
     key: projects
     url: /projects/
   - title: 画廊
     key: gallery
     url: /gallery/
-  - title: 成员列表
-    key: members
-    url: /members/
-  - title: 公会介绍
-    key: about
+  - title: 公会
+    key: guild
     url: /about/
-  - title: 公会历史
-    key: history
-    url: /history/
+    children:
+      - title: 公会介绍
+        key: about
+        url: /about/
+      - title: 成员列表
+        key: members
+        url: /members/
+      - title: 公会历史
+        key: history
+        url: /history/
+      - title: 工务日志
+        key: log
+        url: /log/
+      - title: 工务手册
+        key: manual
+        url: /manual/
+      - title: 访客通行证
+        key: pass
+        url: /pass/
 
 # ---------- 社交与品牌 ----------
 github_url: "https://github.com/RatIron-Railworks-I"

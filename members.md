@@ -4,7 +4,7 @@ title: 成员列表
 title_en: Member Roster
 nav: members
 permalink: /members/
-section_no: "03"
+section_no: "04"
 eyebrow: "THE PEOPLE / 名册"
 lead: 一条铁路从图纸到通车，要经过很多双手。这里记录目前在册的九个人，以及他们各自守着的工种。
 aside: "9 位在册成员\n5 个专业组 / 1 间工务所。"

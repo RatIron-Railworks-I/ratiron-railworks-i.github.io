@@ -4,6 +4,7 @@
 <body class="page-{{ page.nav | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
   {% include header.html %}
+  {% include search.html %}
   <main id="main-content">
     {{ content }}
   </main>

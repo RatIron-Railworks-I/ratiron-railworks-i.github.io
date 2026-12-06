@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="tu-title tu-desc">
+  <title id="tu-title">隧道净空标准图</title>
+  <desc id="tu-desc">隧道横断面，标注三格宽三格高的最小通行净空、衬砌与排水沟。</desc>
+  <defs>
+    <pattern id="tu-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#5f655c" stroke-opacity=".1"/></pattern>
+    <pattern id="tu-rock" width="42" height="30" patternUnits="userSpaceOnUse"><path d="M0 0h42v30H0Z" fill="#8b9187"/><path d="M0 0h42M0 30h42M21 0v15M10 15v15M32 15v15" stroke="#70776e" stroke-width="1.2"/></pattern>
+    <marker id="tu-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 4 8 0 8 8Z" fill="#b54831"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#fbf7ed"/>
+  <rect width="1200" height="760" fill="url(#tu-grid)"/>
+  <rect x="24" y="24" width="1152" height="712" fill="none" stroke="#414840" stroke-opacity=".4"/>
+  <text x="48" y="60" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#b54831" letter-spacing="2">RAILWAY ENGINEERING / STANDARD DRAWING</text>
+  <text x="48" y="92" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="30" fill="#252a25" font-weight="700" letter-spacing="3">隧道净空断面</text>
+  <text x="48" y="112" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1.5">FIG. 02 / TUNNEL CLEARANCE / MIN. 3 × 3 BLOCKS</text>
+
+  <!-- 山体 -->
+  <path d="M70 620 150 300 280 220 500 180 700 230 790 360 820 620Z" fill="url(#tu-rock)" stroke="#4c554d" stroke-width="3"/>
+  <path d="M70 620 150 300 280 220 500 180 700 230 790 360 820 620" fill="none" stroke="#d8d5c7" stroke-width="9" opacity=".55"/>
+
+  <!-- 洞门 -->
+  <path d="M300 620V420C300 310 390 258 500 258s200 52 200 162v200Z" fill="#252c27"/>
+  <path d="M300 620V420C300 310 390 258 500 258s200 52 200 162v200" fill="none" stroke="#c8c5b6" stroke-width="22"/>
+  <path d="M322 620V424c0-98 76-144 178-144s178 46 178 144v196" fill="none" stroke="#7b8378" stroke-width="4"/>
+  <path d="M348 620V430c0-78 60-116 152-116s152 38 152 116v190" fill="none" stroke="#3f4842" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M348 468h304" stroke="#3f4842" stroke-width="2" stroke-dasharray="8 6" opacity=".65"/>
+
+  <!-- 轨面 -->
+  <path d="M330 590h340v18H330Z" fill="#b7a88f" stroke="#564e42" stroke-width="2"/>
+  <path d="M358 590V576M412 590V576M558 590V576M612 590V576" stroke="#3f4842" stroke-width="7"/>
+  <path d="M334 610h332" stroke="#414840" stroke-width="3"/>
+
+  <!-- 排水沟 -->
+  <path d="M300 620h-40v22h40ZM700 620h40v22h-40Z" fill="#b54831" opacity=".7"/>
+  <path d="M260 642h44M696 642h44" stroke="#b54831" stroke-width="2"/>
+
+  <!-- 尺寸线 -->
+  <g stroke="#b54831" stroke-width="1.5">
+    <path d="M348 692H652" marker-start="url(#tu-arrow)" marker-end="url(#tu-arrow)"/>
+    <path d="M348 676V708M652 676V708"/>
+    <path d="M822 460V620" marker-start="url(#tu-arrow)" marker-end="url(#tu-arrow)"/>
+    <path d="M806 460H838M806 620H838"/>
+  </g>
+  <text x="500" y="684" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#b54831">净宽 3 格（最小）</text>
+  <text x="858" y="546" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" fill="#b54831">净高 3 格</text>
+  <text x="858" y="564" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a">MIN. CLEAR HEIGHT</text>
+
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11" fill="#464b43">
+    <text x="100" y="270">山体 / ROCK MASS</text>
+    <text x="512" y="246">衬砌 / LINING</text>
+    <text x="214" y="660">排水沟</text>
+    <text x="608" y="660">排水沟</text>
+  </g>
+
+  <!-- 注释栏 -->
+  <g transform="translate(880 156)">
+    <rect width="280" height="500" fill="#f7f0e1" stroke="#414840" stroke-opacity=".35"/>
+    <text x="20" y="30" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#b54831" letter-spacing="1.4">CLEARANCE NOTES</text>
+    <path d="M20 44H260" stroke="#414840" stroke-opacity=".25"/>
+    <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="11" fill="#464b43">
+      <text x="20" y="74">01 / 3 × 3 格为最低通行净空。</text>
+      <text x="20" y="106">02 / 曲线段按曲率向外加宽。</text>
+      <text x="20" y="138">03 / 长隧道建议做到 4 格高。</text>
+      <text x="20" y="170">04 / 洞口段衬砌加厚并设明洞。</text>
+      <text x="20" y="202">05 / 排水沟坡度朝向洞口。</text>
+    </g>
+    <g transform="translate(20 246)">
+      <text font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1">LONGITUDINAL</text>
+      <path d="M10 86h220" stroke="#696655" stroke-width="2"/>
+      <path d="M20 86V44c0-22 16-34 40-34s40 12 40 34v42" fill="none" stroke="#414840" stroke-width="5"/>
+      <path d="M140 86V44c0-22 16-34 40-34s40 12 40 34v42" fill="none" stroke="#414840" stroke-width="5"/>
+      <path d="M10 86h220" stroke="#b54831" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="10" y="110" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#73756a">PORTAL / TUNNEL / PORTAL</text>
+    </g>
+    <g transform="translate(20 408)">
+      <text font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1">REVISION</text>
+      <text x="0" y="24" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#464b43">2026.12 / 中央平原工务所</text>
+      <text x="0" y="42" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#464b43">RRI · MANUAL 02</text>
+    </g>
+  </g>
+
+  <text x="48" y="712" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#73756a" letter-spacing="1.5">RATIRON RAILWORKS I / ENGINEERING STANDARD / NOT TO SCALE</text>
+</svg>

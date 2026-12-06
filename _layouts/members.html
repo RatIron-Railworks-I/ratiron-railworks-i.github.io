@@ -33,7 +33,7 @@ layout: default
 
     <div class="member-grid">
       {%- for member in members -%}
-      <article class="member-card" data-reveal>
+      <article class="member-card" id="{{ member.slug }}" data-reveal>
         <div class="member-card__top">
           <span class="member-card__code">{{ member.code }}</span>
           {%- if member.lead -%}<span class="member-card__lead">核心</span>{%- endif -%}

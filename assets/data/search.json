@@ -1,0 +1,70 @@
+---
+layout: null
+---
+{%- assign search_pages = site.pages | where_exp: "p", "p.title and p.url != '/404.html' and p.url != '/robots.txt' and p.url != '/sitemap.xml'" -%}
+{%- assign search_projects = site.projects | sort: "order" -%}
+{%- assign search_stations = site.stations | sort: "order" -%}
+{%- assign search_gallery = site.gallery | sort: "order" -%}
+{%- assign search_logs = site.logs | sort: "sort_date" | reverse -%}
+{%- assign search_members = site.members | sort: "order" -%}
+{%- assign search_lines = site.data.network.lines -%}
+{
+  "items": [
+    {%- for p in search_pages -%}
+    {
+      "title": {{ p.title | jsonify }},
+      "url": {{ p.url | relative_url | jsonify }},
+      "category": "页面",
+      "excerpt": {{ p.description | default: p.lead | default: p.title | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for line in search_lines -%}
+    {
+      "title": {{ line.code | append: " · " | append: line.name | jsonify }},
+      "url": {{ '/network/' | relative_url | append: '#line-' | append: line.id | jsonify }},
+      "category": "线路",
+      "excerpt": {{ line.description | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for project in search_projects -%}
+    {
+      "title": {{ project.title | jsonify }},
+      "url": {{ project.url | relative_url | jsonify }},
+      "category": "工程",
+      "excerpt": {{ project.summary | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for station in search_stations -%}
+    {
+      "title": {{ station.title | jsonify }},
+      "url": {{ station.url | relative_url | jsonify }},
+      "category": "车站",
+      "excerpt": {{ station.summary | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for item in search_gallery -%}
+    {
+      "title": {{ item.title | jsonify }},
+      "url": {{ '/gallery/' | relative_url | append: '#g-' | append: item.slug | jsonify }},
+      "category": "画廊",
+      "excerpt": {{ item.description | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for log in search_logs -%}
+    {
+      "title": {{ log.title | jsonify }},
+      "url": {{ '/log/' | relative_url | append: '#' | append: log.slug | jsonify }},
+      "category": "日志",
+      "excerpt": {{ log.summary | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for member in search_members -%}
+    {
+      "title": {{ member.name | jsonify }},
+      "url": {{ '/members/' | relative_url | append: '#' | append: member.slug | jsonify }},
+      "category": "成员",
+      "excerpt": {{ member.role | append: " · " | append: member.bio | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
