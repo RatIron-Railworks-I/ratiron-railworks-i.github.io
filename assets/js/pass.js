@@ -13,33 +13,9 @@
   var logoReady = false;
   var W = canvas.width;
   var H = canvas.height;
-  var query = new URLSearchParams(window.location.search);
-
-  if (query.get('name') && nameInput) nameInput.value = query.get('name').slice(0, 16);
-  if (query.get('station') && stationSelect) {
-    Array.prototype.forEach.call(stationSelect.options, function (option) {
-      if (option.value === query.get('station')) stationSelect.value = option.value;
-    });
-  }
-  if (query.get('role') && roleSelect) {
-    Array.prototype.forEach.call(roleSelect.options, function (option) {
-      if (option.value === query.get('role')) roleSelect.value = option.value;
-    });
-  }
 
   logo.onload = function () { logoReady = true; draw(); };
   logo.src = '/assets/images/favicon.svg';
-
-  function passUrl(name, station, role) {
-    var canonical = document.querySelector('link[rel="canonical"]');
-    var base = canonical && canonical.href ? canonical.href : window.location.origin + window.location.pathname;
-    var url = new URL(base);
-    url.search = '';
-    url.searchParams.set('name', name);
-    url.searchParams.set('station', station);
-    url.searchParams.set('role', role);
-    return url.toString();
-  }
 
   function hash(value) {
     var h = 2166136261;
@@ -159,10 +135,18 @@
 
     ctx.fillStyle = '#73756a';
     ctx.font = '10px "Cascadia Mono", Consolas, monospace';
-    ctx.fillText('PASS NO.', 56, 548);
+    ctx.fillText('ISSUED BY / 签发', 56, 548);
+    ctx.fillStyle = '#252a25';
+    ctx.font = '600 15px "Songti SC", "SimSun", serif';
+    ctx.fillText('中央平原工务所', 56, 570);
+
+    // 票号存根
+    ctx.fillStyle = '#73756a';
+    ctx.font = '10px "Cascadia Mono", Consolas, monospace';
+    ctx.fillText('PASS NO. / 票号', 764, 420);
     ctx.fillStyle = '#b54831';
-    ctx.font = '700 16px "Cascadia Mono", Consolas, monospace';
-    ctx.fillText(number, 56, 570);
+    ctx.font = '700 20px "Cascadia Mono", Consolas, monospace';
+    ctx.fillText(number, 764, 452);
 
     // 大型水印
     ctx.save();
@@ -173,48 +157,6 @@
     ctx.fillText('RRI', W - 44, 396);
     ctx.restore();
     ctx.textAlign = 'left';
-
-    // 二维码：扫码可在浏览器中复原同一张票
-    var qrData = passUrl(name, station, role);
-    var qx = 764;
-    var qy = 384;
-    var qrSize = 150;
-    var qrBox = qrSize + 24;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(qx - 12, qy - 12, qrBox, qrBox);
-    ctx.strokeStyle = 'rgba(65,72,64,.32)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(qx - 12.5, qy - 12.5, qrBox + 1, qrBox + 1);
-
-    if (typeof qrcode === 'function') {
-      try {
-        var qr = qrcode(0, 'L');
-        qr.addData(qrData);
-        qr.make();
-        var count = qr.getModuleCount();
-        var cell = qrSize / count;
-        ctx.fillStyle = '#252a25';
-        for (var row = 0; row < count; row += 1) {
-          for (var col = 0; col < count; col += 1) {
-            if (qr.isDark(row, col)) {
-              ctx.fillRect(qx + col * cell, qy + row * cell, Math.ceil(cell), Math.ceil(cell));
-            }
-          }
-        }
-      } catch (error) {
-        ctx.fillStyle = '#73756a';
-        ctx.font = '10px "Cascadia Mono", Consolas, monospace';
-        ctx.fillText('QR DATA TOO LONG', qx + 8, qy + 78);
-      }
-    } else {
-      ctx.fillStyle = '#73756a';
-      ctx.font = '10px "Cascadia Mono", Consolas, monospace';
-      ctx.fillText('QR LIBRARY OFFLINE', qx + 8, qy + 78);
-    }
-
-    ctx.fillStyle = '#73756a';
-    ctx.font = '8.5px "Cascadia Mono", Consolas, monospace';
-    ctx.fillText('SCAN TO REISSUE / 扫码复原此票', 764, 576);
 
     // 底部轨道
     ctx.strokeStyle = 'rgba(65,72,64,.45)';

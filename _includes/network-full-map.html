@@ -69,16 +69,6 @@
     {%- endfor -%}
   </g>
 
-  <!-- 线路编号牌 -->
-  <g class="network-line-tags">
-    {%- for line in site.data.network.lines -%}
-    <g transform="translate({{ line.tag_x }} {{ line.tag_y }}) rotate({{ line.tag_rotate }})" data-line="{{ line.id }}">
-      <rect x="-16" y="-9" width="32" height="18" rx="1" fill="{{ line.color }}"/>
-      <text x="0" y="3.5" text-anchor="middle">{{ line.code }}</text>
-    </g>
-    {%- endfor -%}
-  </g>
-
   <!-- 车站 -->
   <g class="network-stations">
     {%- assign map_stations = site.stations | sort: "order" -%}
