@@ -33,13 +33,7 @@
       <h3>站点地图</h3>
       <ul>
         {%- for item in site.nav -%}
-          {%- if item.children -%}
-            {%- for child in item.children -%}
-            <li><a href="{{ child.url | relative_url }}">{{ child.title }}</a></li>
-            {%- endfor -%}
-          {%- else -%}
-          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-          {%- endif -%}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
         {%- endfor -%}
       </ul>
     </div>
