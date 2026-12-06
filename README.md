@@ -1,0 +1,249 @@
+# 鼠铁轨道工程一局 · 官方网站
+
+> 鼠，是老鼠的鼠；铁，是铁路的铁。<br>
+> RatIron Railworks I — Minecraft 铁路工程公会
+
+一个纯静态、仅浅色主题的 GitHub Pages 官网。使用 Jekyll 构建，没有后端、没有外部运行时依赖；所有正文内容都在 Markdown 与 YAML 中维护。
+
+线上地址：<https://ratiron-railworks-i.github.io/>
+
+---
+
+## 站点包含什么
+
+| 页面 | 路径 | 内容来源 |
+| --- | --- | --- |
+| 首页 | `/` | `index.md` + `_layouts/home.html` |
+| 工程一览 | `/projects/` | `projects.md` + `_projects/*.md` |
+| 画廊 | `/gallery/` | `gallery.md` + `_gallery/*.md` |
+| 成员列表 | `/members/` | `members.md` + `_members/*.md` |
+| 公会介绍 | `/about/` | `about.md` |
+| 公会历史 | `/history/` | `history.md` + `_history/*.md` |
+| 404 | `/404.html` | `404.md` |
+
+交互只有三处：工程状态筛选、画廊灯箱、移动端导航。全部由原生 JavaScript 完成。
+
+---
+
+## 本地预览
+
+需要 Ruby 3.x。首次运行：
+
+```bash
+bundle install
+bundle exec jekyll serve --livereload
+```
+
+打开 <http://127.0.0.1:4000/>。
+
+如果只想构建、不启动服务器：
+
+```bash
+bundle exec jekyll build
+```
+
+生成结果在 `_site/`，该目录已被 `.gitignore` 忽略。
+
+> Windows 上如果 `bundle` 不在 PATH 中，请使用 RubyInstaller 自带的 Ruby 命令行，或把 `C:\Ruby33-x64\bin` 加入 PATH 后再执行。
+
+---
+
+## 内容维护
+
+### 1. 全站信息
+
+- `_config.yml`：站名、描述、网址、导航、社交链接、Open Graph 图。
+- `_data/site.yml`：顶部工务播报、更新时间、线路数据、联络方式、首页按钮文案。
+
+改完这些，页头、首页、页脚会同步更新。
+
+### 2. 新增一项工程
+
+在 `_projects/` 新建一个 `.md` 文件，例如 `_projects/08-new-line.md`：
+
+```yaml
+---
+title: 工程名称
+title_en: PROJECT NAME
+code: P-08
+status: ongoing          # completed 或 ongoing
+order: 8                 # 列表排序，越小越靠前
+period: 2026.12 — 2027.12（计划）
+location: 所在区段
+chief: 负责人
+featured: false          # true 会进入首页精选（首页取 2 个已完工 + 1 个在建）
+facts:
+  - label: 线路里程
+    value: 5.0 km
+  - label: 车站
+    value: 2 座
+  - label: 桥隧
+    value: 1 隧 / 1 桥
+progress: 30             # 仅在建工程显示；已完工可写 100
+cover: /assets/images/gallery/your-image.svg
+cover_alt: 图片替代文字
+cover_caption: 工程概念插画
+summary: 一句话工程简介，会显示在卡片和详情页顶部。
+tags: [在建, 新线]
+description: 用于搜索结果与分享卡片的页面描述。
+---
+
+## 工程背景
+正文……
+
+## 当前进展
+正文……
+```
+
+工程详情页会自动生成在 `/projects/<文件名>/`。
+
+### 3. 新增一位成员
+
+在 `_members/` 新建 `.md` 文件，按 `order` 排序：
+
+```yaml
+---
+name: 游戏 ID
+name_en: English ID
+code: RI-010
+role: 工种 / 职位
+department: 规划组      # 现有：规划组、工程组、技术组、建筑组、运营组
+joined: "2026.12"       # 建议加引号，避免被 YAML 解析成数字
+order: 10
+tone: rust              # rust / steel / moss / brass
+sigil: 鼠               # 头像里的单字
+lead: false             # true 显示「核心」
+status: 在岗            # 在岗 / 暂离
+specialties: [选线, 测绘]
+bio: 一句话成员介绍。
+---
+```
+
+成员集合不需要正文；所有信息都在 front matter 里。
+
+### 4. 新增画廊作品
+
+1. 把图片放进 `assets/images/gallery/`。支持 `.svg`、`.png`、`.jpg`、`.webp`。
+2. 在 `_gallery/` 新建 `.md` 文件：
+
+```yaml
+---
+title: 作品标题
+title_en: Work Title
+category: 站房          # 站房 / 桥梁 / 线路 / 货场 / 隧道 / 信号 / 图纸
+shot_date: "2026.12"    # 注意加引号
+location: 拍摄地点
+order: 9
+image: /assets/images/gallery/your-image.jpg
+alt: 图片替代文字
+description: 灯箱里显示的说明。
+---
+```
+
+画廊卡片会自动进入瀑布网格，点击可打开灯箱。第一幅作品会占据较大的版位。
+
+### 5. 新增历史节点
+
+在 `_history/` 新建 `.md`，正文就是该节点的时间线内容：
+
+```yaml
+---
+slug: node-slug
+year: 2026
+season: 冬
+archive: A-009
+category: 节点
+order: 9
+title: 节点标题
+---
+
+这里写发生了什么事。支持普通 Markdown 段落、引用与列表。
+```
+
+### 6. Logo 与品牌
+
+- 页头和页脚 Logo：`_includes/logo.html`（内联 SVG）。
+- 浏览器标签页图标：`assets/images/favicon.svg`。
+- 移动端主屏图标：`assets/images/apple-touch-icon.png`。
+- 社交分享图：`assets/images/og-cover.png`（1200 × 630）。
+
+当前标志是「鼠头 + 双轨」：鼠耳、鼠脸、胡须在上，双轨与枕木在下；背景为鼠铁红钢印。它同时对应「老鼠的鼠」和「铁路的铁」。
+
+---
+
+## 视觉与样式
+
+全部样式在 `assets/css/main.css`。主题色集中在文件开头的 `:root` 变量：
+
+```css
+--paper: #f4efe4;   /* 纸张底色 */
+--rust:  #b54831;   /* 鼠铁红 */
+--steel: #3f6068;   /* 钢蓝 */
+--moss:  #65764d;   /* 苔绿 */
+--brass: #ad7e40;   /* 黄铜 */
+```
+
+站点只有浅色主题，没有暗色模式切换；`<meta name="color-scheme" content="light">` 已固定浏览器原生控件为浅色。
+
+页面使用系统字体栈，不加载 Google Fonts 或其他外部字体，因此在网络受限时也能保持完整排版。
+
+---
+
+## 添加真实游戏截图
+
+目前 `assets/images/gallery/` 中 8 张图都是原创矢量概念插画，并非服务器实景截图。若要换成真实截图：
+
+1. 将截图压缩为 WebP 或 JPG（建议宽度 1600–2000px，单张控制在 400KB 内）。
+2. 放进 `assets/images/gallery/`。
+3. 修改对应 `_gallery/*.md` 的 `image` 字段。
+4. 如果某张图同时是工程封面，也同步修改对应 `_projects/*.md` 的 `cover`。
+5. 画廊卡片会按容器比例裁切；尽量把主体放在画面中间偏上。
+
+---
+
+## 关于当前示例内容
+
+工程、成员、历史与联络方式目前是**可直接替换的示例文案**，用于把页面结构撑起来。上线前建议逐项核对：
+
+- `_data/site.yml` 中的服务器名称、联络人与驻地；
+- `_members/` 中的成员名册；
+- `_projects/` 中的里程、进度、负责人和日期；
+- `_history/` 中的年份与事件；
+- `about.md` 中的加入方式与服务器规则。
+
+如果内容暂不确定，保留「示例」也可以，但请避免把虚构数据当成真实运营信息对外宣传。
+
+---
+
+## 目录速查
+
+```text
+.
+├── _config.yml          # 站点配置、导航、集合
+├── _data/site.yml       # 全站公共数据
+├── _includes/           # 页头、页脚、Logo、地图、工程卡片
+├── _layouts/            # 首页、内页、工程详情等布局
+├── _projects/           # 工程 Markdown
+├── _members/            # 成员 Markdown
+├── _gallery/            # 画廊 Markdown
+├── _history/            # 历史 Markdown
+├── assets/
+│   ├── css/main.css
+│   ├── js/main.js
+│   └── images/          # Logo、社交图、画廊插画
+├── index.md
+├── projects.md
+├── gallery.md
+├── members.md
+├── about.md
+├── history.md
+├── 404.md
+├── sitemap.xml
+└── robots.txt
+```
+
+---
+
+## 许可与声明
+
+站点代码与原创矢量插画由鼠铁轨道工程一局成员维护。Minecraft 是 Mojang Studios 的商标；本站为非官方玩家公会站点，与 Mojang Studios 无隶属关系。

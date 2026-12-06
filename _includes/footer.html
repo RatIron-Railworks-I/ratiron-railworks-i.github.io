@@ -1,0 +1,63 @@
+<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="container footer-cta__inner">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">NEXT</span> 工务所常亮</p>
+        <h2>门开着，<em>灯也亮着。</em></h2>
+      </div>
+      <div class="footer-cta__actions">
+        <p>想加入，或者只是想来看看图纸、坐一段车，都欢迎。值班员通常就在中央枢纽站。</p>
+        <a class="button button--dark" href="{{ '/about/#join' | relative_url }}">
+          联络工务所
+          <span class="button__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-track" aria-hidden="true"></div>
+  </div>
+
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="{{ '/' | relative_url }}">
+        <span class="brand__mark">{% include logo.html %}</span>
+        <span class="brand__type">
+          <strong>{{ site.title }}</strong>
+          <small>{{ site.title_en }}</small>
+        </span>
+      </a>
+      <p class="footer-brand__copy">在方块世界里修铁路，也把沿途的风景、车站和人的故事，认真留在档案里。</p>
+      <p class="footer-brand__since">EST. {{ site.data.site.established }} / MINECRAFT RAIL ENGINEERING</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>站点地图</h3>
+      <ul>
+        {%- for item in site.nav -%}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>联络工务所</h3>
+      <ul class="footer-contact">
+        <li><span>服务器</span>{{ site.data.site.contact.server }}</li>
+        <li><span>联络</span>{{ site.data.site.contact.method }}</li>
+        <li><span>驻地</span>{{ site.data.site.contact.office }}</li>
+        <li><span>GitHub</span><a href="{{ site.github_url }}" target="_blank" rel="noopener noreferrer">RatIron-Railworks-I ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column footer-column--note">
+      <h3>档案备注</h3>
+      <p>本站由公会成员维护，内容更新至 {{ site.data.site.updated }}。画廊中的图像均为原创矢量工程插画，并非游戏内截图。</p>
+      <p class="footer-coord">X 0.0 / Z 0.0<br>CENTRAL PLAIN</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ site.data.site.established }}–<span data-current-year>{{ site.time | date: "%Y" }}</span> {{ site.title }} · {{ site.title_en }}</p>
+    <p>Minecraft 是 Mojang Studios 的商标。本站为非官方玩家公会站点，与 Mojang Studios 无隶属关系。</p>
+  </div>
+  <div class="footer-rail" aria-hidden="true"></div>
+</footer>

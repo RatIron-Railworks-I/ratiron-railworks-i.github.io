@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- assign gallery_items = site.gallery | sort: "order" -%}
+{% include page-hero.html %}
+
+<div class="page-section page-section--gallery">
+  <div class="container">
+    <div class="gallery-intro">
+      <div class="prose">
+        {{ content }}
+      </div>
+      <p class="gallery-intro__note">
+        <span aria-hidden="true">◉</span>
+        点击任意画面可放大查看。除特别标注外，画廊图像均为本站原创矢量工程插画。
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      {%- for item in gallery_items -%}
+      <figure class="gallery-card gallery-card--{{ forloop.index }}" id="g-{{ item.slug }}">
+        <button class="gallery-card__button"
+                type="button"
+                data-gallery-open
+                data-full="{{ item.image | relative_url }}"
+                data-title="{{ item.title | escape }}"
+                data-meta="{{ item.category }} · {{ item.shot_date }} · {{ item.location }}"
+                data-description="{{ item.description | escape }}"
+                aria-label="放大查看：{{ item.title | escape }}">
+          <img src="{{ item.image | relative_url }}"
+               alt="{{ item.alt | default: item.title | escape }}"
+               width="1200" height="760"
+               {% unless forloop.first %}loading="lazy"{% endunless %}>
+          <span class="gallery-card__shade" aria-hidden="true"></span>
+          <span class="gallery-card__index">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+          <span class="gallery-card__zoom" aria-hidden="true">＋</span>
+        </button>
+        <figcaption class="gallery-card__caption">
+          <div>
+            <p class="gallery-card__meta">{{ item.category }} <span>/</span> {{ item.shot_date }}</p>
+            <h2>{{ item.title }}</h2>
+          </div>
+          <p class="gallery-card__location">{{ item.location }}</p>
+        </figcaption>
+      </figure>
+      {%- endfor -%}
+    </div>
+
+    <div class="gallery-footer">
+      <p class="gallery-footer__stamp" aria-hidden="true">RRI · FIELD NOTES · VOL. 01</p>
+      <p>如果你在服务器里拍到了更好的画面，欢迎把截图交给「白桦」归档。画廊会为每一张照片保留拍摄地点与日期。</p>
+    </div>
+  </div>
+</div>
+
+<dialog class="lightbox" data-lightbox aria-labelledby="lightbox-title">
+  <div class="lightbox__frame">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭大图">×</button>
+    <div class="lightbox__image-wrap">
+      <img data-lightbox-image alt="">
+    </div>
+    <div class="lightbox__caption">
+      <p class="lightbox__meta" data-lightbox-meta></p>
+      <h2 id="lightbox-title" data-lightbox-title></h2>
+      <p data-lightbox-description></p>
+    </div>
+  </div>
+</dialog>

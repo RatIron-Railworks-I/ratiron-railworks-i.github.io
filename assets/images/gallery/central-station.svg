@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="cs-title cs-desc">
+  <title id="cs-title">中央枢纽站 · 黄昏</title>
+  <desc id="cs-desc">黄昏中的木钢拱顶站房，站台灯亮起，一列鼠铁列车停靠在站前。</desc>
+  <defs>
+    <linearGradient id="cs-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e8c9"/>
+      <stop offset=".55" stop-color="#f1dfc5"/>
+      <stop offset="1" stop-color="#e5ded1"/>
+    </linearGradient>
+    <linearGradient id="cs-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce8e4"/>
+      <stop offset="1" stop-color="#b9cfcc"/>
+    </linearGradient>
+    <linearGradient id="cs-train" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c35a40"/>
+      <stop offset="1" stop-color="#9c3925"/>
+    </linearGradient>
+    <radialGradient id="cs-glow">
+      <stop offset="0" stop-color="#ffd995" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffd995" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cs-stone" width="48" height="28" patternUnits="userSpaceOnUse">
+      <rect width="48" height="28" fill="#e6dcc9"/>
+      <path d="M0 0h48M0 28h48M24 0v14M12 14v14M36 14v14" stroke="#cfc3ad" stroke-width="1"/>
+    </pattern>
+    <pattern id="cs-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#4a5148" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#cs-sky)"/>
+  <rect width="1200" height="760" fill="url(#cs-grid)"/>
+  <circle cx="965" cy="145" r="110" fill="url(#cs-glow)"/>
+  <circle cx="965" cy="145" r="58" fill="#f2c47d" opacity=".9"/>
+
+  <g fill="#cbd2c9" opacity=".8">
+    <path d="M0 400 95 342 180 388 270 318 380 400Z"/>
+    <path d="M820 402 930 330 1035 376 1135 318 1200 352V430H820Z"/>
+  </g>
+  <g fill="#b8c4bc" opacity=".65">
+    <path d="M0 430 140 380 245 430 340 392 470 446H0Z"/>
+    <path d="M760 440 880 386 1000 428 1105 392 1200 424V462H760Z"/>
+  </g>
+
+  <!-- 站房主体 -->
+  <g>
+    <path d="M100 356Q600 64 1100 356" fill="none" stroke="#d9c8aa" stroke-width="38"/>
+    <path d="M100 356Q600 64 1100 356" fill="none" stroke="#887d69" stroke-width="2"/>
+    <path d="M138 361Q600 107 1062 361" fill="none" stroke="#b7a98f" stroke-width="10"/>
+    <path d="M245 350Q600 143 955 350Z" fill="url(#cs-glass)" stroke="#5a665f" stroke-width="3"/>
+    <g stroke="#6c7972" stroke-width="2" opacity=".8">
+      <path d="M600 151V350M470 190V350M360 236V350M735 190V350M842 236V350M600 200H462M600 200H738M600 252H380M600 252H820M600 304H290M600 304H910"/>
+    </g>
+    <path d="M100 356Q600 64 1100 356" fill="none" stroke="#a84730" stroke-width="4" stroke-dasharray="1 13" opacity=".65"/>
+
+    <!-- 两侧石塔 -->
+    <g>
+      <rect x="72" y="286" width="170" height="356" fill="url(#cs-stone)" stroke="#454e47" stroke-width="3"/>
+      <rect x="58" y="272" width="198" height="20" fill="#d8cbb5" stroke="#454e47" stroke-width="3"/>
+      <rect x="92" y="340" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="172" y="340" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="92" y="450" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="172" y="450" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <path d="M72 590h170" stroke="#a84730" stroke-width="6"/>
+    </g>
+    <g>
+      <rect x="958" y="286" width="170" height="356" fill="url(#cs-stone)" stroke="#454e47" stroke-width="3"/>
+      <rect x="944" y="272" width="198" height="20" fill="#d8cbb5" stroke="#454e47" stroke-width="3"/>
+      <rect x="978" y="340" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="1058" y="340" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="978" y="450" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <rect x="1058" y="450" width="42" height="68" fill="#9db4b0" stroke="#5a665f" stroke-width="3"/>
+      <path d="M958 590h170" stroke="#a84730" stroke-width="6"/>
+    </g>
+
+    <!-- 中央站房 -->
+    <rect x="240" y="356" width="720" height="286" fill="#efe6d5" stroke="#454e47" stroke-width="3"/>
+    <g stroke="#d6c9b5" stroke-width="1">
+      <path d="M240 400h720M240 444h720M240 488h720M240 532h720M240 576h720M336 356v286M432 356v286M528 356v286M672 356v286M768 356v286M864 356v286"/>
+    </g>
+    <g>
+      <rect x="300" y="412" width="118" height="174" fill="#b7c9c5" stroke="#5a665f" stroke-width="3"/>
+      <path d="M359 412v174M300 486h118" stroke="#5a665f" stroke-width="2"/>
+      <rect x="782" y="412" width="118" height="174" fill="#b7c9c5" stroke="#5a665f" stroke-width="3"/>
+      <path d="M841 412v174M782 486h118" stroke="#5a665f" stroke-width="2"/>
+      <rect x="496" y="440" width="208" height="146" fill="#3b4640" stroke="#2a322d" stroke-width="3"/>
+      <rect x="512" y="462" width="80" height="102" fill="#c7a266" opacity=".75"/>
+      <rect x="608" y="462" width="80" height="102" fill="#c7a266" opacity=".55"/>
+      <path d="M600 440v146" stroke="#2a322d" stroke-width="4"/>
+    </g>
+
+    <!-- 站牌 -->
+    <rect x="402" y="366" width="396" height="58" fill="#2d352f" stroke="#1f2621" stroke-width="2"/>
+    <rect x="408" y="372" width="384" height="46" fill="none" stroke="#f4eee1" stroke-opacity=".35"/>
+    <text x="600" y="394" text-anchor="middle" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="25" font-weight="700" fill="#f4eee1" letter-spacing="4">中央枢纽</text>
+    <text x="600" y="410" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#e8c79a" letter-spacing="3">CENTRAL HUB</text>
+
+    <!-- 钟 -->
+    <circle cx="600" cy="234" r="30" fill="#f4eee1" stroke="#454e47" stroke-width="3"/>
+    <circle cx="600" cy="234" r="23" fill="none" stroke="#8f8a78" stroke-width="1"/>
+    <path d="M600 218v17l11 7" fill="none" stroke="#2d352f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="600" cy="234" r="2.5" fill="#a84730"/>
+
+    <!-- 吊灯 -->
+    <g>
+      <path d="M330 356v38M600 356v38M870 356v38" stroke="#3b4640" stroke-width="2"/>
+      <circle cx="330" cy="400" r="26" fill="url(#cs-glow)"/>
+      <circle cx="600" cy="400" r="26" fill="url(#cs-glow)"/>
+      <circle cx="870" cy="400" r="26" fill="url(#cs-glow)"/>
+      <path d="M318 396h24l-5 13h-14Z" fill="#3b4640"/>
+      <path d="M588 396h24l-5 13h-14Z" fill="#3b4640"/>
+      <path d="M858 396h24l-5 13h-14Z" fill="#3b4640"/>
+      <circle cx="330" cy="403" r="4" fill="#ffd995"/>
+      <circle cx="600" cy="403" r="4" fill="#ffd995"/>
+      <circle cx="870" cy="403" r="4" fill="#ffd995"/>
+    </g>
+  </g>
+
+  <!-- 侧景 -->
+  <g>
+    <path d="M0 610V500h68v110ZM1200 610V500h-68v110Z" fill="#b9c5b5"/>
+    <g fill="#75866a">
+      <rect x="24" y="425" width="12" height="84"/>
+      <rect x="14" y="444" width="34" height="30"/>
+      <rect x="32" y="458" width="28" height="24"/>
+      <rect x="1160" y="432" width="12" height="78"/>
+      <rect x="1148" y="450" width="38" height="30"/>
+      <rect x="1138" y="466" width="30" height="24"/>
+    </g>
+  </g>
+
+  <!-- 轨道 -->
+  <rect x="0" y="640" width="1200" height="76" fill="#b8aa93"/>
+  <g stroke="#5a5043" stroke-width="4">
+    <path d="M0 664h1200M0 700h1200"/>
+  </g>
+  <g fill="#766552">
+    <path d="M18 652h30v8H18zM75 652h30v8H75zM132 652h30v8h-30zM189 652h30v8h-30zM246 652h30v8h-30zM303 652h30v8h-30zM360 652h30v8h-30zM417 652h30v8h-30zM474 652h30v8h-30zM531 652h30v8h-30zM588 652h30v8h-30zM645 652h30v8h-30zM702 652h30v8h-30zM759 652h30v8h-30zM816 652h30v8h-30zM873 652h30v8h-30zM930 652h30v8h-30zM987 652h30v8h-30zM1044 652h30v8h-30zM1101 652h30v8h-30zM1158 652h30v8h-30z"/>
+    <path d="M18 692h30v8H18zM75 692h30v8H75zM132 692h30v8h-30zM189 692h30v8h-30zM246 692h30v8h-30zM303 692h30v8h-30zM360 692h30v8h-30zM417 692h30v8h-30zM474 692h30v8h-30zM531 692h30v8h-30zM588 692h30v8h-30zM645 692h30v8h-30zM702 692h30v8h-30zM759 692h30v8h-30zM816 692h30v8h-30zM873 692h30v8h-30zM930 692h30v8h-30zM987 692h30v8h-30zM1044 692h30v8h-30zM1101 692h30v8h-30zM1158 692h30v8h-30z"/>
+  </g>
+
+  <!-- 列车 -->
+  <g>
+    <g fill="#efe6d5" stroke="#3c443d" stroke-width="3">
+      <rect x="-30" y="548" width="294" height="86"/>
+      <rect x="274" y="548" width="236" height="86"/>
+    </g>
+    <g fill="#b54831">
+      <rect x="-30" y="566" width="294" height="12"/>
+      <rect x="274" y="566" width="236" height="12"/>
+      <rect x="-30" y="616" width="540" height="8"/>
+    </g>
+    <g fill="#c9bda7">
+      <rect x="16" y="576" width="52" height="30"/>
+      <rect x="86" y="576" width="52" height="30"/>
+      <rect x="156" y="576" width="52" height="30"/>
+      <rect x="226" y="576" width="26" height="30"/>
+      <rect x="292" y="576" width="52" height="30"/>
+      <rect x="362" y="576" width="52" height="30"/>
+      <rect x="432" y="576" width="52" height="30"/>
+    </g>
+    <g fill="#f3c47e">
+      <rect x="20" y="581" width="44" height="20" opacity=".72"/>
+      <rect x="90" y="581" width="44" height="20" opacity=".85"/>
+      <rect x="160" y="581" width="44" height="20" opacity=".65"/>
+      <rect x="296" y="581" width="44" height="20" opacity=".8"/>
+      <rect x="366" y="581" width="44" height="20" opacity=".7"/>
+      <rect x="436" y="581" width="44" height="20" opacity=".82"/>
+    </g>
+    <!-- 机车 -->
+    <g>
+      <rect x="510" y="516" width="218" height="118" fill="url(#cs-train)" stroke="#3c443d" stroke-width="3"/>
+      <rect x="510" y="540" width="218" height="16" fill="#e9d7b8"/>
+      <rect x="536" y="562" width="54" height="44" fill="#f3c47e" stroke="#3c443d" stroke-width="2"/>
+      <rect x="608" y="562" width="44" height="44" fill="#f3c47e" stroke="#3c443d" stroke-width="2"/>
+      <rect x="668" y="558" width="36" height="48" fill="#d9c8aa" stroke="#3c443d" stroke-width="2"/>
+      <rect x="514" y="620" width="210" height="14" fill="#2e342f"/>
+      <rect x="536" y="504" width="34" height="16" fill="#2e342f"/>
+      <path d="M552 504v-32h16v32" fill="#3c443d"/>
+      <circle cx="566" cy="470" r="5" fill="#e8d7b8"/>
+      <circle cx="552" cy="636" r="15" fill="#2e342f" stroke="#e9d7b8" stroke-width="3"/>
+      <circle cx="688" cy="636" r="15" fill="#2e342f" stroke="#e9d7b8" stroke-width="3"/>
+      <path d="M610 512h20l14-22h-22Z" fill="#f3c47e" opacity=".85"/>
+    </g>
+    <circle cx="470" cy="638" r="14" fill="#2e342f" stroke="#e9d7b8" stroke-width="3"/>
+    <circle cx="238" cy="638" r="14" fill="#2e342f" stroke="#e9d7b8" stroke-width="3"/>
+    <circle cx="88" cy="638" r="14" fill="#2e342f" stroke="#e9d7b8" stroke-width="3"/>
+  </g>
+
+  <!-- 站台前景 -->
+  <rect x="0" y="716" width="1200" height="44" fill="#e8ddca"/>
+  <g stroke="#cbbfa9" stroke-width="2">
+    <path d="M0 728h1200M0 744h1200M60 716v44M180 716v44M300 716v44M420 716v44M540 716v44M660 716v44M780 716v44M900 716v44M1020 716v44M1140 716v44"/>
+  </g>
+  <path d="M0 708h1200" stroke="#d3a447" stroke-width="7"/>
+  <path d="M0 708h1200" stroke="#8f7133" stroke-width="1"/>
+
+  <g>
+    <g transform="translate(790 658)">
+      <rect x="-4" y="0" width="8" height="38" fill="#3b4640"/>
+      <circle cx="0" cy="-2" r="12" fill="#f3c47e" opacity=".8"/>
+      <path d="M-7 2h14l-3 6h-8Z" fill="#3b4640"/>
+    </g>
+    <g transform="translate(840 675)">
+      <path d="M0 20v-18M10 20V6M20 20v-18M-3 3h26v5H-3Z" fill="#3b4640"/>
+      <rect x="-3" y="20" width="26" height="3" fill="#7d6a52"/>
+    </g>
+    <g transform="translate(900 680)" fill="#3b4640">
+      <circle cy="-32" r="7"/><rect x="-5" y="-25" width="10" height="22" rx="3"/><rect x="-5" y="-4" width="4" height="13"/><rect x="2" y="-4" width="4" height="13"/>
+    </g>
+    <g transform="translate(930 680)" fill="#4a5148">
+      <circle cy="-30" r="6"/><rect x="-4" y="-24" width="8" height="20" rx="3"/><rect x="-4" y="-5" width="3.5" height="12"/><rect x="1.5" y="-5" width="3.5" height="12"/>
+    </g>
+    <g transform="translate(1050 682)" fill="#3b4640">
+      <circle cy="-31" r="6.5"/><rect x="-4.5" y="-24" width="9" height="21" rx="3"/><rect x="-4.5" y="-4" width="3.5" height="12"/><rect x="1.5" y="-4" width="3.5" height="12"/>
+    </g>
+  </g>
+
+  <!-- 前景轨道与标识 -->
+  <path d="M0 748h1200" stroke="#3b443d" stroke-width="2" opacity=".35"/>
+  <g opacity=".55">
+    <text x="34" y="738" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#5b5549" letter-spacing="2">CENTRAL HUB / PLATFORM 2</text>
+    <text x="1166" y="738" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#5b5549" letter-spacing="2">RRI · 2026</text>
+  </g>
+</svg>

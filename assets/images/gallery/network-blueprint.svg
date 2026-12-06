@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="nb-title nb-desc">
+  <title id="nb-title">鼠铁路网 · 手绘蓝图</title>
+  <desc id="nb-desc">鼠铁路网的横版规划蓝图，标有一号正线、二号线北延、东港货运支线、环城联络线与各车站。</desc>
+  <defs>
+    <pattern id="nb-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#5f695f" stroke-opacity=".1"/>
+    </pattern>
+    <pattern id="nb-grid-major" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0V120" fill="none" stroke="#5f695f" stroke-opacity=".14" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="nb-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v10" stroke="#b54831" stroke-opacity=".2" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f7f0e1"/>
+  <rect width="1200" height="760" fill="url(#nb-grid)"/>
+  <rect width="1200" height="760" fill="url(#nb-grid-major)"/>
+  <rect x="24" y="24" width="1152" height="712" fill="none" stroke="#3f4a43" stroke-opacity=".45"/>
+  <rect x="32" y="32" width="1136" height="696" fill="none" stroke="#3f4a43" stroke-opacity=".18"/>
+
+  <!-- 标题栏 -->
+  <g>
+    <rect x="32" y="32" width="700" height="98" fill="#f7f0e1" stroke="#3f4a43" stroke-opacity=".25"/>
+    <text x="54" y="64" font-family="Cascadia Mono, Consolas, monospace" font-size="11" fill="#b54831" letter-spacing="3">RATIRON RAILWORKS I / NETWORK PLAN</text>
+    <text x="54" y="98" font-family="Noto Serif SC, Songti SC, SimSun, serif" font-size="28" fill="#252a25" letter-spacing="4" font-weight="700">鼠铁路网 · 总图</text>
+    <text x="54" y="118" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#6f7168" letter-spacing="1.5">SHEET N-01 · SCALE 1:25000 · REV. 2026.12</text>
+  </g>
+  <g transform="translate(1074 62)">
+    <circle r="30" fill="none" stroke="#3f4a43" stroke-opacity=".4"/>
+    <path d="M0-22 6 5 0 1-6 5Z" fill="#b54831"/>
+    <path d="M0 22 4 9 0 12-4 9Z" fill="#3f4a43" fill-opacity=".5"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="10" fill="#252a25" font-weight="700">N</text>
+  </g>
+
+  <!-- 地形 -->
+  <g fill="none" stroke="#8c907f" stroke-opacity=".26">
+    <path d="M360 190c42-38 118-46 164-12 44 32 32 88-16 112-58 30-132 6-150-44-8-22-8-41 2-56Z"/>
+    <path d="M390 215c30-25 84-29 111-4 25 25 15 58-18 72-41 18-86 0-98-32-4-14-3-26 5-36Z"/>
+    <path d="M430 237c17-11 43-11 56 1 13 13 4 30-13 37-22 8-45-2-49-18-1-8 1-15 6-20Z"/>
+    <path d="M842 430c48-32 122-27 151 12 28 40 0 91-50 105-61 17-121-18-123-64-1-23 8-41 22-53Z"/>
+    <path d="M872 452c31-20 78-17 95 8 17 25-2 56-34 64-38 10-74-12-75-42-1-14 5-24 14-30Z"/>
+    <path d="M170 480c28-17 68-13 85 8 16 22-1 49-29 57-34 9-66-10-67-37 0-13 4-22 11-28Z"/>
+  </g>
+
+  <!-- 河道 -->
+  <path d="M714 48c-18 62-4 106-38 154-30 43-78 62-88 112-10 52 31 80 28 122-3 48-48 70-54 114-6 44 18 80 8 128"
+        fill="none" stroke="#bad3d0" stroke-width="46" stroke-linecap="round" opacity=".72"/>
+  <path d="M714 48c-18 62-4 106-38 154-30 43-78 62-88 112-10 52 31 80 28 122-3 48-48 70-54 114-6 44 18 80 8 128"
+        fill="none" stroke="#7ca5a3" stroke-width="1.4" stroke-dasharray="6 9" opacity=".7"/>
+  <text x="640" y="360" font-family="Cascadia Mono, Consolas, monospace" font-size="9" fill="#548381" letter-spacing="2" transform="rotate(82 640 360)">BIRCH RIVER / 白桦河</text>
+
+  <!-- 规划范围阴影 -->
+  <path d="M200 600C250 470 360 390 500 380s270 20 390 100c80 54 112 115 112 172H200Z" fill="url(#nb-hatch)" opacity=".35"/>
+
+  <!-- 环城联络线 -->
+  <path d="M500 528c-40 50-30 96 12 118 45 23 100 9 136-24 41-38 66-78 82-122"
+        fill="none" stroke="#b68a45" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <text x="590" y="668" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#8c672e">环城联络线 · 在建</text>
+
+  <!-- 东港支线 -->
+  <path d="M500 528 604 562 704 524 802 456 870 386 896 300"
+        fill="none" stroke="#65764d" stroke-width="6" stroke-linecap="round"/>
+  <text x="740" y="386" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#4c5c39">东港货运支线</text>
+
+  <!-- 二号线北延 -->
+  <path d="M500 528 430 458 456 362 400 278 368 188"
+        fill="none" stroke="#3f6068" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round"/>
+  <text x="300" y="314" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="10" fill="#2f5058" transform="rotate(-68 300 314)">二号线北延 · 在建</text>
+
+  <!-- 一号正线 -->
+  <path d="M170 640 270 578 370 546 500 528 590 478 650 400 714 320 770 236 828 160"
+        fill="none" stroke="#b54831" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 640 270 578 370 546 500 528 590 478 650 400 714 320 770 236 828 160"
+        fill="none" stroke="#f7f0e1" stroke-width="2" stroke-dasharray="2 12" opacity=".9"/>
+
+  <!-- 车站 -->
+  <g fill="#f7f0e1" stroke="#b54831" stroke-width="3">
+    <circle cx="170" cy="640" r="6"/>
+    <circle cx="270" cy="578" r="6"/>
+    <circle cx="370" cy="546" r="6"/>
+    <circle cx="500" cy="528" r="10" fill="#b54831" stroke="#f7f0e1" stroke-width="3"/>
+    <circle cx="590" cy="478" r="6"/>
+    <circle cx="650" cy="400" r="6"/>
+    <circle cx="714" cy="320" r="6"/>
+    <circle cx="770" cy="236" r="6"/>
+    <circle cx="828" cy="160" r="8"/>
+  </g>
+  <g fill="#f7f0e1" stroke="#3f6068" stroke-width="2" stroke-dasharray="3 2">
+    <circle cx="430" cy="458" r="8"/>
+    <circle cx="456" cy="362" r="8"/>
+    <circle cx="400" cy="278" r="8"/>
+    <circle cx="368" cy="188" r="8"/>
+  </g>
+  <g fill="#f7f0e1" stroke="#65764d" stroke-width="2">
+    <circle cx="604" cy="562" r="5"/><circle cx="704" cy="524" r="5"/><circle cx="802" cy="456" r="5"/><circle cx="870" cy="386" r="5"/>
+  </g>
+
+  <!-- 标签 -->
+  <g font-family="Noto Sans SC, Microsoft YaHei, sans-serif" fill="#252a25">
+    <text x="142" y="664" font-size="10">西工棚</text>
+    <text x="520" y="524" font-size="13" font-weight="700" fill="#b54831">中央枢纽</text>
+    <text x="520" y="540" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#6f7168">CENTRAL HUB</text>
+    <text x="606" y="474" font-size="10">白桦坡</text>
+    <text x="664" y="396" font-size="10">银杉岭</text>
+    <text x="730" y="316" font-size="10">望山</text>
+    <text x="842" y="158" font-size="10">北岸</text>
+    <text x="360" y="174" font-size="10">北境</text>
+    <text x="886" y="296" font-size="10">东港</text>
+    <text x="352" y="474" font-size="9" fill="#2f5058">北延一期</text>
+    <text x="470" y="354" font-size="9" fill="#2f5058">北延二期</text>
+    <text x="414" y="270" font-size="9" fill="#2f5058">北延三期</text>
+  </g>
+
+  <!-- 标注引线 -->
+  <g stroke="#3f4a43" stroke-opacity=".45" fill="none">
+    <path d="M770 236 820 248H920M870 386 930 370M520 548 520 590H650"/>
+  </g>
+  <g font-family="Cascadia Mono, Consolas, monospace" font-size="7.5" fill="#5f695f">
+    <text x="830" y="244">SILVER FIR / 转乘观景台</text>
+    <text x="938" y="366">FREIGHT BRANCH</text>
+    <text x="660" y="594">RING CONNECTOR / PHASE 1</text>
+  </g>
+
+  <!-- 图例 -->
+  <g transform="translate(56 604)">
+    <rect x="0" y="0" width="282" height="104" fill="#f7f0e1" stroke="#3f4a43" stroke-opacity=".32"/>
+    <text x="14" y="22" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#252a25" letter-spacing="1.5" font-weight="700">图例 / LEGEND</text>
+    <line x1="14" y1="42" x2="50" y2="42" stroke="#b54831" stroke-width="6"/><text x="58" y="46" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="8" fill="#464b43">已运营正线</text>
+    <line x1="150" y1="42" x2="186" y2="42" stroke="#3f6068" stroke-width="4" stroke-dasharray="8 5"/><text x="194" y="46" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="8" fill="#464b43">在建线路</text>
+    <line x1="14" y1="66" x2="50" y2="66" stroke="#65764d" stroke-width="5"/><text x="58" y="70" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="8" fill="#464b43">货运支线</text>
+    <line x1="150" y1="66" x2="186" y2="66" stroke="#b68a45" stroke-width="4" stroke-dasharray="7 4"/><text x="194" y="70" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="8" fill="#464b43">在建 / 规划</text>
+    <text x="14" y="92" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#6f7168">RRI · CHIEF ENGINEER'S OFFICE · 2026</text>
+  </g>
+
+  <!-- 比例尺与题签 -->
+  <g transform="translate(920 628)">
+    <rect x="0" y="0" width="216" height="80" fill="none" stroke="#3f4a43" stroke-opacity=".3"/>
+    <path d="M14 24h160" stroke="#3f4a43" stroke-width="1.5"/>
+    <path d="M14 18v12M54 18v12M94 18v12M134 18v12M174 18v12" stroke="#3f4a43" stroke-width="1"/>
+    <text x="14" y="14" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#5f695f">0</text>
+    <text x="166" y="14" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#5f695f">1 KM</text>
+    <text x="14" y="46" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#5f695f">HAND-DRAWN SURVEY / NOT TO SCALE</text>
+    <text x="14" y="64" font-family="Cascadia Mono, Consolas, monospace" font-size="6.5" fill="#b54831">RRI · N-01 · 2026.12</text>
+  </g>
+
+  <!-- 角落的铅笔痕 -->
+  <g opacity=".22" stroke="#3f4a43" fill="none">
+    <path d="M938 120c44-30 77-28 94 4M968 128c33-20 54-18 62 2"/>
+    <path d="M86 182c-20 8-28 22-24 38M96 188c-18 8-24 20-20 32"/>
+  </g>
+</svg>

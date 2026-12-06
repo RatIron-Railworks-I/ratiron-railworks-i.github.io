@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{%- assign members = site.members | sort: "order" -%}
+{%- assign departments = members | map: "department" | uniq -%}
+{% include page-hero.html %}
+
+<div class="page-section">
+  <div class="container">
+    <div class="intro-row intro-row--members">
+      <div class="prose intro-row__prose">
+        {{ content }}
+      </div>
+      <aside class="intro-row__aside" aria-label="名册信息">
+        <p class="index-label">ROSTER NOTES</p>
+        <dl>
+          <div><dt>在册成员</dt><dd>{{ members.size }} 人</dd></div>
+          <div><dt>专业组</dt><dd>{{ departments.size }} 个</dd></div>
+          <div><dt>最后更新</dt><dd>{{ site.data.site.updated }}</dd></div>
+        </dl>
+        <p>名册按加入时间排序。「核心」表示当前参与日常决策与工程统筹的成员。</p>
+      </aside>
+    </div>
+
+    <div class="member-toolbar">
+      <p class="member-toolbar__label"><span aria-hidden="true">◈</span> REGISTERED MEMBERS</p>
+      <div class="member-toolbar__departments" aria-label="专业组列表">
+        {%- for dept in departments -%}
+        <span>{{ dept }}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="member-grid">
+      {%- for member in members -%}
+      <article class="member-card" data-reveal>
+        <div class="member-card__top">
+          <span class="member-card__code">{{ member.code }}</span>
+          {%- if member.lead -%}<span class="member-card__lead">核心</span>{%- endif -%}
+          <span class="member-card__status{% if member.status == '暂离' %} is-away{% endif %}">{{ member.status | default: "在岗" }}</span>
+        </div>
+        <div class="member-card__identity">
+          <span class="member-avatar member-avatar--{{ member.tone | default: 'rust' }}" aria-hidden="true">
+            <span>{{ member.sigil | default: member.name | slice: 0 }}</span>
+          </span>
+          <div>
+            <p class="member-card__dept">{{ member.department }}</p>
+            <h2>{{ member.name }}</h2>
+            <p class="member-card__role">{{ member.role }}</p>
+          </div>
+        </div>
+        <p class="member-card__bio">{{ member.bio }}</p>
+        <ul class="tag-list" aria-label="{{ member.name }}的专长">
+          {%- for tag in member.specialties -%}<li>{{ tag }}</li>{%- endfor -%}
+        </ul>
+        <div class="member-card__footer">
+          <span>加入于 {{ member.joined }}</span>
+          <span class="member-card__foot-mark" aria-hidden="true">鼠铁 / RRI</span>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+
+    <div class="members-join">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__num">＋</span> VACANCY</p>
+        <h2>名册还有空白页。</h2>
+      </div>
+      <p>无论你擅长规划、建筑、红石，还是只想从搬枕木开始，都可以来工务所坐一会儿。</p>
+      <a class="button button--primary" href="{{ '/about/#join' | relative_url }}">加入我们 <span class="button__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>

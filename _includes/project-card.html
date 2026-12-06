@@ -1,0 +1,47 @@
+{%- assign p = include.project -%}
+{%- assign is_completed = false -%}
+{%- if p.status == "completed" -%}{%- assign is_completed = true -%}{%- endif -%}
+{%- assign status_text = "在建" -%}
+{%- if is_completed -%}{%- assign status_text = "已完工" -%}{%- endif -%}
+{%- assign cover_alt = p.cover_alt | default: p.title -%}
+<article class="project-card" data-status="{{ p.status }}" data-reveal>
+  <a class="project-card__media" href="{{ p.url | relative_url }}" aria-label="阅读工程档案：{{ p.title }}">
+    <img src="{{ p.cover | relative_url }}" alt="{{ cover_alt | escape }}" loading="lazy" width="1200" height="760">
+    <span class="project-card__code">{{ p.code }}</span>
+    <span class="status-pill{% if is_completed %} status-pill--done{% else %} status-pill--live{% endif %}">
+      <i aria-hidden="true"></i>{{ status_text }}
+    </span>
+  </a>
+
+  <div class="project-card__body">
+    <p class="project-card__kicker">{{ p.title_en }}</p>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p class="project-card__summary">{{ p.summary }}</p>
+
+    <dl class="project-card__facts">
+      {%- for fact in p.facts limit: 3 -%}
+      <div>
+        <dt>{{ fact.label }}</dt>
+        <dd>{{ fact.value }}</dd>
+      </div>
+      {%- endfor -%}
+    </dl>
+
+    {%- unless is_completed -%}
+    <div class="progress">
+      <div class="progress__head">
+        <span>工程进度</span>
+        <strong>{{ p.progress }}%</strong>
+      </div>
+      <div class="progress__track" role="progressbar" aria-label="{{ p.title }}工程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ p.progress }}">
+        <span style="width: {{ p.progress }}%"></span>
+      </div>
+    </div>
+    {%- endunless -%}
+
+    <div class="project-card__footer">
+      <span>{{ p.period }}</span>
+      <a href="{{ p.url | relative_url }}">工程档案 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>

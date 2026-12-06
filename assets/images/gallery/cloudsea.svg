@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="cl-title cl-desc">
+  <title id="cl-title">云海高架 · 晨雾</title>
+  <desc id="cl-desc">清晨的云海谷，高架桥横跨云层，一列列车正驶过桥面。</desc>
+  <defs>
+    <linearGradient id="cl-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe9e8"/>
+      <stop offset=".48" stop-color="#f3e8d5"/>
+      <stop offset="1" stop-color="#f8ddba"/>
+    </linearGradient>
+    <linearGradient id="cl-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#e8e1d4"/>
+    </linearGradient>
+    <linearGradient id="cl-deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9bfa9"/>
+      <stop offset="1" stop-color="#847b69"/>
+    </linearGradient>
+    <pattern id="cl-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#454e47" stroke-opacity=".04"/>
+    </pattern>
+    <radialGradient id="cl-sun">
+      <stop offset="0" stop-color="#fff4d8"/>
+      <stop offset=".35" stop-color="#f9d99f" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#f9d99f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#cl-sky)"/>
+  <rect width="1200" height="760" fill="url(#cl-grid)"/>
+  <circle cx="930" cy="166" r="180" fill="url(#cl-sun)"/>
+  <circle cx="930" cy="166" r="52" fill="#f9dba6"/>
+
+  <g fill="#f7f0e4" opacity=".8">
+    <rect x="90" y="120" width="200" height="16"/><rect x="138" y="104" width="122" height="16"/>
+    <rect x="670" y="90" width="160" height="14"/><rect x="716" y="76" width="88" height="14"/>
+    <rect x="1020" y="236" width="140" height="13"/>
+  </g>
+
+  <!-- 远山 -->
+  <g opacity=".6">
+    <path d="M0 465 150 360 280 430 420 344 560 436 700 366 860 446 1000 372 1130 438 1200 406V520H0Z" fill="#aebfb8"/>
+    <path d="M0 505 180 430 330 492 500 416 660 500 830 430 1000 500 1140 446 1200 474V560H0Z" fill="#899d94"/>
+  </g>
+
+  <!-- 云层 -->
+  <g>
+    <path d="M0 540c80-28 160-38 250-22 54 10 92 30 150 28 62-2 100-30 174-38 88-10 160 4 222 28 78 30 168 30 234 4 54-22 112-24 170-10v106H0Z" fill="url(#cl-cloud)"/>
+    <path d="M0 598c72-20 142-22 216-6 76 16 130 10 190-14 66-26 138-32 210-10 74 22 132 26 204 2 64-22 128-26 190-10 72 18 130 16 190-8v208H0Z" fill="#f7f2e7"/>
+    <g fill="#fffdf7" opacity=".85">
+      <rect x="80" y="524" width="210" height="28"/><rect x="140" y="504" width="120" height="28"/>
+      <rect x="760" y="520" width="240" height="24"/><rect x="842" y="502" width="110" height="24"/>
+      <rect x="320" y="612" width="180" height="20"/><rect x="910" y="630" width="220" height="22"/>
+    </g>
+    <g fill="#ded8cb" opacity=".55">
+      <rect x="0" y="664" width="380" height="18"/><rect x="520" y="690" width="280" height="16"/><rect x="930" y="668" width="270" height="18"/>
+    </g>
+  </g>
+
+  <!-- 桥 -->
+  <g>
+    <path d="M0 420h1200v48H0Z" fill="url(#cl-deck)"/>
+    <path d="M0 420h1200v10H0Z" fill="#e0d6c1"/>
+    <path d="M0 458h1200v10H0Z" fill="#6b6558"/>
+    <g fill="#948a76" stroke="#5e5a4d" stroke-width="2">
+      <path d="M70 420h34v250H70Z"/><path d="M266 420h34v286h-34Z"/><path d="M466 420h34v254h-34Z"/><path d="M666 420h34v298h-34Z"/><path d="M866 420h34v242h-34Z"/><path d="M1066 420h34v280h-34Z"/>
+    </g>
+    <g fill="#c1b59e" stroke="#5e5a4d" stroke-width="2">
+      <path d="M54 636h66v22H54Z"/><path d="M250 676h66v22h-66Z"/><path d="M450 646h66v22h-66Z"/><path d="M650 694h66v22h-66Z"/><path d="M850 636h66v22h-66Z"/><path d="M1050 676h66v22h-66Z"/>
+    </g>
+    <g stroke="#5e5a4d" stroke-width="4">
+      <path d="M70 510h34M266 516h34M466 508h34M666 520h34M866 506h34M1066 514h34"/>
+    </g>
+    <path d="M0 432h1200" stroke="#b54831" stroke-width="3" stroke-dasharray="14 10" opacity=".55"/>
+  </g>
+
+  <!-- 列车 -->
+  <g transform="translate(372 362)">
+    <rect x="0" y="0" width="380" height="58" fill="#eee2cb" stroke="#3d463f" stroke-width="3"/>
+    <rect x="0" y="12" width="380" height="10" fill="#b54831"/>
+    <rect x="0" y="50" width="380" height="6" fill="#b54831"/>
+    <g fill="#f3c47e">
+      <rect x="20" y="30" width="32" height="16"/><rect x="64" y="30" width="32" height="16"/><rect x="108" y="30" width="32" height="16"/><rect x="152" y="30" width="32" height="16"/><rect x="196" y="30" width="32" height="16"/><rect x="240" y="30" width="32" height="16"/><rect x="284" y="30" width="32" height="16"/><rect x="328" y="30" width="34" height="16"/>
+    </g>
+    <g fill="#252b26">
+      <circle cx="44" cy="64" r="10"/><circle cx="104" cy="64" r="10"/><circle cx="164" cy="64" r="10"/><circle cx="224" cy="64" r="10"/><circle cx="284" cy="64" r="10"/><circle cx="344" cy="64" r="10"/>
+    </g>
+    <g transform="translate(380 2)">
+      <rect x="0" y="-10" width="132" height="66" fill="#b54831" stroke="#3d463f" stroke-width="3"/>
+      <rect x="0" y="4" width="132" height="8" fill="#ead8ba"/>
+      <rect x="18" y="22" width="32" height="22" fill="#f3c47e" stroke="#3d463f" stroke-width="2"/>
+      <rect x="60" y="22" width="28" height="22" fill="#f3c47e" stroke="#3d463f" stroke-width="2"/>
+      <path d="M36-10v-18h14v18" fill="#3d463f"/>
+      <circle cx="43" cy="-30" r="3" fill="#e8d7b8"/>
+      <circle cx="30" cy="64" r="9" fill="#252b26"/>
+      <circle cx="96" cy="64" r="9" fill="#252b26"/>
+    </g>
+  </g>
+
+  <!-- 近景云与飞鸟 -->
+  <g fill="#e9e4d8" opacity=".5">
+    <rect x="0" y="720" width="300" height="40"/><rect x="240" y="700" width="200" height="60"/>
+    <rect x="880" y="716" width="320" height="44"/><rect x="960" y="696" width="210" height="64"/>
+  </g>
+  <g fill="none" stroke="#4a5148" stroke-width="2" opacity=".6">
+    <path d="M244 302c8-8 16-8 24 0M280 286c6-6 12-6 18 0M1048 312c7-7 14-7 21 0"/>
+  </g>
+
+  <g opacity=".55">
+    <text x="36" y="736" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#4b5148" letter-spacing="2">CLOUDSEA VIADUCT / MAIN SPAN 186</text>
+    <text x="1164" y="736" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#4b5148" letter-spacing="2">RRI · 2026</text>
+  </g>
+</svg>

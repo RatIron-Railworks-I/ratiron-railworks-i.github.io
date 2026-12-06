@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="nt-title nt-desc">
+  <title id="nt-title">北延 · 二号隧道</title>
+  <desc id="nt-desc">雪原中的隧道口，铁轨通向黑暗，洞口上方亮着红色信号灯，施工便道覆着新雪。</desc>
+  <defs>
+    <linearGradient id="nt-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce7e6"/>
+      <stop offset=".55" stop-color="#edf0e8"/>
+      <stop offset="1" stop-color="#f4ead8"/>
+    </linearGradient>
+    <linearGradient id="nt-rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#727c74"/>
+      <stop offset="1" stop-color="#4b5651"/>
+    </linearGradient>
+    <pattern id="nt-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3c4a44" stroke-opacity=".04"/>
+    </pattern>
+    <radialGradient id="nt-red">
+      <stop offset="0" stop-color="#ff7957" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff7957" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#nt-sky)"/>
+  <rect width="1200" height="760" fill="url(#nt-grid)"/>
+  <circle cx="220" cy="150" r="70" fill="#f1d7a8" opacity=".65"/>
+
+  <!-- 远山与云 -->
+  <g fill="#f8f5ec" opacity=".9">
+    <rect x="80" y="150" width="190" height="16"/><rect x="126" y="134" width="112" height="16"/>
+    <rect x="700" y="112" width="180" height="14"/><rect x="750" y="98" width="94" height="14"/>
+  </g>
+  <g>
+    <path d="M0 420 140 304 250 376 380 282 520 388 660 320 800 398 950 310 1090 388 1200 332V486H0Z" fill="#c3d0ca"/>
+    <path d="M0 470 160 382 320 456 470 370 620 462 780 390 940 466 1090 396 1200 448V540H0Z" fill="#a3b3ac"/>
+  </g>
+
+  <!-- 雪原 -->
+  <path d="M0 760V526c120-16 220-6 320 24 94 28 180 30 270 10 110-24 200-58 300-54 90 4 170 24 310 42v212Z" fill="#e8e6dc"/>
+  <path d="M0 536c154-18 266 8 390 36 120 26 224 22 330-4 108-26 202-52 300-44 76 6 128 20 180 34" fill="none" stroke="#cdd4cc" stroke-width="3"/>
+  <g fill="#f4f2e9">
+    <rect x="20" y="590" width="240" height="20"/><rect x="780" y="574" width="360" height="18"/>
+    <rect x="180" y="660" width="210" height="18"/><rect x="900" y="640" width="260" height="16"/>
+  </g>
+
+  <!-- 山体与隧道 -->
+  <g>
+    <path d="M210 590 300 330c68-52 132-72 208-72 92 0 170 22 240 82l96 250Z" fill="url(#nt-rock)"/>
+    <path d="M210 590 300 330c68-52 132-72 208-72 92 0 170 22 240 82l96 250" fill="none" stroke="#3e4944" stroke-width="4"/>
+    <path d="M284 338c48-64 118-92 204-92 80 0 148 22 208 80" fill="none" stroke="#e5e8de" stroke-width="12" opacity=".8"/>
+    <g fill="#606c64">
+      <path d="M252 416h92v46h-92ZM382 348h72v40h-72ZM484 310h84v36h-84ZM700 356h74v44h-74ZM814 424h78v46h-78Z"/>
+    </g>
+    <!-- 洞门 -->
+    <path d="M430 590V476c0-65 44-104 100-104s100 39 100 104v114Z" fill="#242b27"/>
+    <path d="M430 590V476c0-65 44-104 100-104s100 39 100 104v114" fill="none" stroke="#c3c6b9" stroke-width="18"/>
+    <path d="M442 590V476c0-55 36-90 88-90s88 35 88 90v114" fill="none" stroke="#777e72" stroke-width="4"/>
+    <path d="M462 490c0-38 28-64 68-64s68 26 68 64v100h-22V490c0-25-18-42-46-42s-46 17-46 42v100h-22Z" fill="#151b18" opacity=".7"/>
+    <g fill="#8a8b7d" stroke="#4b554e" stroke-width="2">
+      <rect x="410" y="584" width="240" height="20"/><rect x="418" y="572" width="224" height="12"/>
+    </g>
+  </g>
+
+  <!-- 铁轨 -->
+  <g>
+    <path d="M0 760 468 590h16L466 760Z" fill="#b9ac95"/>
+    <path d="M0 744 462 588h14" fill="none" stroke="#5b5346" stroke-width="5"/>
+    <path d="M112 760 500 590h12" fill="none" stroke="#5b5346" stroke-width="5"/>
+    <g fill="#83735d">
+      <path d="M30 738l46-18 6 7-46 18zM128 700l46-18 6 7-46 18zM226 662l46-18 6 7-46 18zM324 624l46-18 6 7-46 18zM422 590l46-18 6 7-46 18z"/>
+    </g>
+    <path d="M472 590h16v170h-16Z" fill="#2f3530"/>
+  </g>
+
+  <!-- 信号机 -->
+  <g>
+    <path d="M760 592V430" stroke="#3b4640" stroke-width="7"/>
+    <rect x="738" y="404" width="44" height="74" fill="#2f3732" stroke="#1f2723" stroke-width="3"/>
+    <circle cx="760" cy="424" r="9" fill="#ff6f4d"/>
+    <circle cx="760" cy="448" r="8" fill="#5c5144"/>
+    <circle cx="760" cy="468" r="8" fill="#5c5144"/>
+    <circle cx="760" cy="424" r="24" fill="url(#nt-red)"/>
+    <path d="M738 404h44" stroke="#d3b17d" stroke-width="4"/>
+    <path d="M760 592v34" stroke="#3b4640" stroke-width="9"/>
+    <path d="M730 626h60" stroke="#3b4640" stroke-width="5"/>
+  </g>
+
+  <!-- 施工设施 -->
+  <g>
+    <g stroke="#8b6f4d" stroke-width="4">
+      <path d="M900 590V470h86v120M908 470l70 120M978 470l-70 120"/>
+      <path d="M900 500h86M900 540h86"/>
+    </g>
+    <path d="M910 468h24v-46h-24Z" fill="#b54831"/>
+    <path d="M920 422v-34" stroke="#3b4640" stroke-width="4"/>
+    <path d="M920 388h60l-12 12h-48Z" fill="#3b4640"/>
+    <path d="M968 396v28" stroke="#3b4640" stroke-width="2"/>
+    <rect x="960" y="424" width="16" height="10" fill="#ad7e40"/>
+    <g fill="#6f7c6e">
+      <rect x="1016" y="544" width="80" height="46"/><rect x="1032" y="514" width="48" height="30"/>
+      <path d="M1016 544h80l-12 14h-68Z" fill="#879384"/>
+    </g>
+  </g>
+
+  <!-- 云杉 -->
+  <g fill="#4e6657">
+    <path d="M68 760 118 590 168 760ZM170 760 226 620 282 760ZM1050 760 1104 604 1158 760ZM950 760 994 646 1038 760Z"/>
+    <path d="M-20 760 22 626 64 760Z"/>
+  </g>
+  <g fill="#e9eee5" opacity=".85">
+    <path d="M104 600 118 560 132 600ZM212 630 226 596 240 630ZM1090 614 1104 582 1118 614Z"/>
+  </g>
+
+  <!-- 雪地与脚印 -->
+  <g fill="#c9d0c7">
+    <ellipse cx="640" cy="714" rx="7" ry="3"/><ellipse cx="660" cy="700" rx="6" ry="2.5"/><ellipse cx="676" cy="684" rx="5" ry="2"/>
+    <ellipse cx="460" cy="728" rx="6" ry="2.5"/><ellipse cx="442" cy="712" rx="5" ry="2"/>
+  </g>
+  <g opacity=".5">
+    <text x="36" y="736" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#465049" letter-spacing="2">LINE R2 NORTH / TUNNEL NO.2</text>
+    <text x="1164" y="736" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#465049" letter-spacing="2">CHAINAGE 4+180 / RRI</text>
+  </g>
+</svg>

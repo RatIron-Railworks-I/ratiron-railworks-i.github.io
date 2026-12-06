@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% include page-hero.html %}
+<div class="page-section page-section--about">
+  <div class="container container--narrow">
+    <div class="about-sheet">
+      <div class="about-sheet__rail" aria-hidden="true">
+        <span>RRI / GUILD HANDBOOK</span>
+        <span>REV. {{ site.data.site.updated }}</span>
+      </div>
+      <div class="about-content prose">
+        {{ content }}
+      </div>
+      <div class="about-sheet__foot">
+        <span>鼠铁轨道工程一局 · 公会手册</span>
+        <span>RatIron Railworks I / Internal use, but everyone is welcome.</span>
+      </div>
+    </div>
+  </div>
+</div>

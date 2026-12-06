@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="鼠铁轨道工程一局标志">
+  <rect width="64" height="64" rx="8" fill="#b94b32"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="6" fill="none" stroke="#f7f1e5" stroke-opacity=".38"/>
+  <rect x="15" y="13" width="11" height="11" fill="#f7f1e5"/>
+  <rect x="38" y="13" width="11" height="11" fill="#f7f1e5"/>
+  <rect x="18" y="16" width="5" height="5" fill="#b94b32"/>
+  <rect x="41" y="16" width="5" height="5" fill="#b94b32"/>
+  <path d="M20 22h24v15l-3 3h-4l-1 5h-8l-1-5h-4l-3-3V22Z" fill="#f7f1e5"/>
+  <rect x="29.5" y="43" width="5" height="3" rx=".5" fill="#b94b32"/>
+  <rect x="24.5" y="29" width="3.5" height="3.5" fill="#b94b32"/>
+  <rect x="36" y="29" width="3.5" height="3.5" fill="#b94b32"/>
+  <path d="M11 34h9M11 38h9M44 34h9M44 38h9" fill="none" stroke="#f7f1e5" stroke-width="1.3" stroke-linecap="square"/>
+  <path d="M10 52h44M11 57h42" fill="none" stroke="#f7f1e5" stroke-width="2.1"/>
+  <path d="M16 49v11M24 49v11M32 49v11M40 49v11M48 49v11" fill="none" stroke="#f7f1e5" stroke-width="1.1" stroke-opacity=".9"/>
+</svg>

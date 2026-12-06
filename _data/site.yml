@@ -1,0 +1,23 @@
+# 全站公共信息。改这里，页头、首页与页脚会同步更新。
+
+bulletin: "二号线北延进入铺轨阶段 · 云海高架主跨合龙"
+updated: "2026.12"
+established: 2023
+
+network:
+  length: "42.8"
+  stations: 14
+  tunnels: 9
+  bridges: 6
+
+contact:
+  server: "Minecraft 原版生存服"
+  method: "游戏内联系「枕木」或「白桦」"
+  office: "中央枢纽站 · 工务所"
+
+hero:
+  kicker: "MINECRAFT RAIL ENGINEERING BUREAU"
+  note: "自 2023 年起，在方块世界里修铁路。"
+  actions:
+    primary: "查看工程档案"
+    secondary: "认识这间公会"

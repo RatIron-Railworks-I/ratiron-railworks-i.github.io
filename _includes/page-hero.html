@@ -1,0 +1,33 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="{{ '/' | relative_url }}">首页</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title }}</span>
+    </nav>
+
+    <div class="page-hero__grid">
+      <div class="page-hero__main">
+        <p class="eyebrow">
+          {%- if page.section_no -%}<span class="eyebrow__num">{{ page.section_no }}</span>{%- endif -%}
+          {{ page.eyebrow | default: "GUILD ARCHIVE" }}
+        </p>
+        <h1>
+          {{ page.title }}
+          {%- if page.title_en -%}<span class="page-hero__en">{{ page.title_en }}</span>{%- endif -%}
+        </h1>
+        {%- if page.lead -%}
+        <p class="page-hero__lead">{{ page.lead }}</p>
+        {%- endif -%}
+      </div>
+
+      <aside class="page-hero__aside">
+        <span class="page-hero__index" aria-hidden="true">{{ page.section_no | default: "00" }}</span>
+        {%- if page.aside -%}
+        <p class="page-hero__aside-text">{{ page.aside | newline_to_br }}</p>
+        {%- endif -%}
+        <span class="page-hero__aside-rule" aria-hidden="true"></span>
+      </aside>
+    </div>
+  </div>
+</section>

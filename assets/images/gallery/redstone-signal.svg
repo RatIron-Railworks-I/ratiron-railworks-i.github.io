@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="rs-title rs-desc">
+  <title id="rs-title">三号信号所</title>
+  <desc id="rs-desc">白桦河谷旁的信号机近景，红色信号灯亮起，红石线路与铁轨穿过草地。</desc>
+  <defs>
+    <linearGradient id="rs-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9e8e7"/>
+      <stop offset=".64" stop-color="#eef0e4"/>
+      <stop offset="1" stop-color="#f5ead7"/>
+    </linearGradient>
+    <linearGradient id="rs-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#80956d"/>
+      <stop offset="1" stop-color="#5e7655"/>
+    </linearGradient>
+    <radialGradient id="rs-glow">
+      <stop offset="0" stop-color="#ff8a63" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff8a63" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="rs-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#3f4a43" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#rs-sky)"/>
+  <rect width="1200" height="760" fill="url(#rs-grid)"/>
+  <circle cx="170" cy="146" r="76" fill="#f5d7a0" opacity=".7"/>
+
+  <g fill="#f8f4e9" opacity=".9">
+    <rect x="640" y="104" width="220" height="16"/><rect x="698" y="88" width="126" height="16"/>
+    <rect x="980" y="206" width="160" height="14"/>
+  </g>
+  <g>
+    <path d="M0 356 130 300 250 344 380 270 510 350 640 306 760 354 900 286 1040 350 1150 306 1200 326V420H0Z" fill="#b9c6b8"/>
+    <path d="M0 410 160 360 310 404 470 344 630 410 790 366 950 414 1100 364 1200 394V470H0Z" fill="#96ad91"/>
+  </g>
+
+  <!-- 背景白桦 -->
+  <g fill="#f5ecd9">
+    <rect x="78" y="230" width="14" height="270"/><rect x="196" y="270" width="11" height="230"/>
+    <rect x="1034" y="248" width="14" height="250"/><rect x="1124" y="212" width="17" height="290"/>
+  </g>
+  <g fill="#d7a94e" opacity=".9">
+    <rect x="34" y="220" width="120" height="68"/><rect x="58" y="270" width="90" height="52"/>
+    <rect x="166" y="260" width="86" height="54"/><rect x="1002" y="236" width="92" height="60"/>
+    <rect x="1082" y="204" width="114" height="64"/><rect x="1106" y="252" width="84" height="44"/>
+  </g>
+  <g fill="#5b6d50">
+    <path d="M0 520 190 470 380 520 580 480 780 526 980 478 1200 524V600H0Z"/>
+  </g>
+
+  <!-- 信号机 -->
+  <g>
+    <rect x="556" y="260" width="28" height="300" fill="#3c453f" stroke="#252d29" stroke-width="3"/>
+    <rect x="514" y="236" width="112" height="164" fill="#313a35" stroke="#202824" stroke-width="4"/>
+    <rect x="526" y="248" width="88" height="140" fill="#242c28"/>
+    <circle cx="570" cy="282" r="22" fill="#ff6947"/>
+    <circle cx="570" cy="282" r="38" fill="url(#rs-glow)"/>
+    <circle cx="570" cy="334" r="18" fill="#5c5144"/>
+    <circle cx="570" cy="370" r="18" fill="#5c5144"/>
+    <path d="M526 258h88M526 316h88M526 354h88M526 390h88" stroke="#5f685e" stroke-width="2"/>
+    <path d="M514 236h112l-12-18H526Z" fill="#3c453f"/>
+    <path d="M514 400h112" stroke="#d3b17d" stroke-width="5"/>
+    <circle cx="570" cy="416" r="9" fill="#d3b17d" stroke="#7f6639" stroke-width="2"/>
+    <g stroke="#6f7f62" stroke-width="3">
+      <path d="M570 450c0 42 24 58 24 90M570 474c-28 16-52 34-62 62M570 498c30 12 52 32 60 58"/>
+    </g>
+  </g>
+
+  <!-- 红石线路 -->
+  <g>
+    <path d="M500 542c-56 14-92 54-150 58-48 4-82 22-104 48" fill="none" stroke="#9e3a29" stroke-width="5" stroke-linecap="round"/>
+    <path d="M500 542c-56 14-92 54-150 58-48 4-82 22-104 48" fill="none" stroke="#e86d4c" stroke-width="2" stroke-dasharray="3 5"/>
+    <g fill="#c84c35">
+      <circle cx="456" cy="554" r="4"/><circle cx="406" cy="580" r="4"/><circle cx="350" cy="596" r="4"/><circle cx="298" cy="614" r="4"/><circle cx="246" cy="648" r="4"/>
+    </g>
+    <g transform="translate(706 468)">
+      <rect x="0" y="0" width="54" height="38" fill="#8f9385" stroke="#565c52" stroke-width="3"/>
+      <rect x="8" y="8" width="38" height="22" fill="#b54831"/>
+      <path d="M8 19h38" stroke="#e8d9c6" stroke-width="2"/>
+      <g fill="#3c453f"><rect x="6" y="38" width="8" height="12"/><rect x="40" y="38" width="8" height="12"/></g>
+    </g>
+    <path d="M570 516v-52" stroke="#9e3a29" stroke-width="4"/>
+  </g>
+
+  <!-- 铁轨 -->
+  <g>
+    <path d="M0 760 620 500l34 34L92 760Z" fill="#b5a68d"/>
+    <path d="M96 760 654 500l24 24L208 760Z" fill="#8a7a62"/>
+    <g stroke="#4d4a40" stroke-width="7">
+      <path d="M40 732 644 492M148 760 674 500"/>
+    </g>
+    <g fill="#766650">
+      <path d="M80 714l88-36 10 12-88 36zM200 668l88-36 10 12-88 36zM320 620l88-36 10 12-88 36zM440 572l88-36 10 12-88 36zM560 524l88-36 10 12-88 36z"/>
+    </g>
+  </g>
+
+  <!-- 地面与草 -->
+  <g fill="url(#rs-ground)">
+    <path d="M0 760V590c76-14 152-4 224 18 80 24 146 20 224 2 84-20 144-16 220 4 112 30 204 36 320 10 80-18 152-22 212-6v142Z"/>
+  </g>
+  <g fill="#68815c">
+    <path d="M0 760V674l44-18 28 18 46-26 38 28 42-18 30 22 46-14 26 22v72Z"/>
+    <path d="M1200 760V668l-52-20-34 24-46-14-30 26-44-12-30 20v68Z"/>
+  </g>
+  <g fill="#d5b55f">
+    <circle cx="88" cy="720" r="4"/><circle cx="118" cy="742" r="3"/><circle cx="146" cy="712" r="3.5"/>
+    <circle cx="1070" cy="708" r="4"/><circle cx="1116" cy="736" r="3"/><circle cx="1044" cy="746" r="3.5"/>
+  </g>
+  <g fill="#e8e0ce">
+    <circle cx="102" cy="704" r="3"/><circle cx="1060" cy="724" r="3"/><circle cx="1128" cy="698" r="2.6"/>
+  </g>
+
+  <!-- 导线的木桩 -->
+  <g fill="#5a5040">
+    <rect x="242" y="616" width="8" height="44"/><rect x="354" y="574" width="8" height="40"/><rect x="464" y="534" width="8" height="36"/>
+  </g>
+
+  <g opacity=".55">
+    <text x="36" y="736" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#e9efe2" letter-spacing="2">SIGNAL CABIN NO.3 / BLOCK SECTION 4</text>
+    <text x="1164" y="736" text-anchor="end" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#e9efe2" letter-spacing="2">RRI · 2026</text>
+  </g>
+</svg>

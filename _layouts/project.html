@@ -1,0 +1,87 @@
+---
+layout: default
+---
+{%- assign is_completed = false -%}
+{%- if page.status == "completed" -%}{%- assign is_completed = true -%}{%- endif -%}
+{%- assign status_text = "在建" -%}{%- if is_completed -%}{%- assign status_text = "已完工" -%}{%- endif -%}
+
+<section class="project-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="{{ '/' | relative_url }}">首页</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ '/projects/' | relative_url }}">工程一览</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.code }}</span>
+    </nav>
+
+    <div class="project-hero__grid">
+      <div class="project-hero__main">
+        <p class="eyebrow">
+          <span class="eyebrow__num">{{ page.code }}</span>
+          {{ page.title_en }}
+          <span class="status-pill {% if is_completed %}status-pill--done{% else %}status-pill--live{% endif %}"><i aria-hidden="true"></i>{{ status_text }}</span>
+        </p>
+        <h1>{{ page.title }}</h1>
+        <p class="project-hero__lead">{{ page.summary }}</p>
+        <p class="project-hero__period">{{ page.period }} <span>/</span> {{ page.location }}</p>
+      </div>
+      <aside class="project-hero__aside" aria-label="工程摘要">
+        <dl>
+          {%- for fact in page.facts -%}
+          <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+          {%- endfor -%}
+          <div><dt>负责</dt><dd>{{ page.chief }}</dd></div>
+        </dl>
+        {%- unless is_completed -%}
+        <div class="progress progress--hero">
+          <div class="progress__head"><span>当前进度</span><strong>{{ page.progress }}%</strong></div>
+          <div class="progress__track" role="progressbar" aria-label="{{ page.title }}工程进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ page.progress }}">
+            <span style="width: {{ page.progress }}%"></span>
+          </div>
+        </div>
+        {%- endunless -%}
+      </aside>
+    </div>
+
+    <figure class="project-cover">
+      <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" width="1200" height="760">
+      <figcaption>
+        <span>{{ page.cover_caption | default: "工程概念插画 / CONCEPT ILLUSTRATION" }}</span>
+        <span>RRI · {{ page.code }}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="page-section page-section--project">
+  <div class="container project-body">
+    <article class="prose project-prose">
+      <p class="project-prose__kicker">PROJECT DOSSIER / {{ page.code }}</p>
+      {{ content }}
+      {%- if page.tags -%}
+      <ul class="tag-list tag-list--project" aria-label="工程标签">
+        {%- for tag in page.tags -%}<li>{{ tag }}</li>{%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </article>
+
+    <aside class="project-sidebar" aria-label="工程档案信息">
+      <div class="project-sidebar__block">
+        <p class="index-label">FACT SHEET</p>
+        <dl class="project-sidebar__facts">
+          <div><dt>档案编号</dt><dd>{{ page.code }}</dd></div>
+          <div><dt>工程状态</dt><dd>{{ status_text }}</dd></div>
+          <div><dt>建设周期</dt><dd>{{ page.period }}</dd></div>
+          <div><dt>所在区段</dt><dd>{{ page.location }}</dd></div>
+          <div><dt>工程负责</dt><dd>{{ page.chief }}</dd></div>
+        </dl>
+      </div>
+      <div class="project-sidebar__block">
+        <p class="index-label">RELATED FILE</p>
+        <p class="project-sidebar__note">本页图像为原创概念插画，用于记录工程氛围与空间关系，非游戏内截图。</p>
+        <a class="text-link" href="{{ '/projects/' | relative_url }}">返回工程一览 <span aria-hidden="true">←</span></a>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+{% include head.html %}
+<body class="page-{{ page.nav | default: 'default' }}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  {% include header.html %}
+  <main id="main-content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <button class="back-to-top" type="button" data-back-to-top aria-label="回到页面顶部">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+</body>
+</html>

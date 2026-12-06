@@ -1,0 +1,93 @@
+# ============================================================
+#  鼠铁轨道工程一局 · RatIron Railworks I
+#  GitHub Pages 原生 Jekyll 站点配置
+# ============================================================
+
+title: 鼠铁轨道工程一局
+title_en: RatIron Railworks I
+short_title: 鼠铁一局
+description: >-
+  鼠铁轨道工程一局（RatIron Railworks I）是 Minecraft 原版生存服务器中的铁路工程公会。
+  我们在方块世界里测绘、开山、架桥、铺轨，记录线路、车站与沿途的风景。
+url: "https://ratiron-railworks-i.github.io"
+baseurl: ""
+lang: zh-CN
+encoding: utf-8
+
+# ---------- 构建 ----------
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+strict_front_matter: true
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  footnote_nr: 1
+  entity_output: as_char
+  toc_levels: 1..3
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - shots
+  - .github
+  - "*.ps1"
+
+# ---------- 内容集合 ----------
+collections:
+  projects:
+    output: true
+    permalink: /projects/:path/
+  members:
+    output: false
+  gallery:
+    output: false
+  history:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      nav: projects
+
+# ---------- 导航 ----------
+nav:
+  - title: 首页
+    key: home
+    url: /
+  - title: 工程一览
+    key: projects
+    url: /projects/
+  - title: 画廊
+    key: gallery
+    url: /gallery/
+  - title: 成员列表
+    key: members
+    url: /members/
+  - title: 公会介绍
+    key: about
+    url: /about/
+  - title: 公会历史
+    key: history
+    url: /history/
+
+# ---------- 社交与品牌 ----------
+github_url: "https://github.com/RatIron-Railworks-I"
+og_image: /assets/images/og-cover.png
