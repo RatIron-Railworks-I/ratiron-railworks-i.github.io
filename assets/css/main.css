@@ -1495,4 +1495,5 @@ body.search-open { overflow: hidden; }
 .thanks-note { margin-top: 0.85rem; color: var(--muted); font-family: var(--font-mono); font-size: 0.52rem; line-height: 1.8; }
 .footer-thanks { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; color: var(--rust); font-family: var(--font-mono); font-size: 0.58rem; text-decoration: none; }
 .footer-thanks:hover { color: var(--rust-deep); }
+.thanks-return { margin-top: 1.4rem; }
 @media (max-width: 720px) { .thanks-list { grid-template-columns: 1fr; } }

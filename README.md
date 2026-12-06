@@ -25,6 +25,7 @@
 | 公会历史 | `/history/` | `history.md` + `_history/*.md` |
 | 工务手册 | `/manual/` | `manual.md` + `assets/images/manual/*.svg` |
 | 访客通行证 | `/pass/` | `pass.md` + `assets/js/pass.js` |
+| 特别鸣谢 | `/thanks/` | `thanks.md` |
 | 404 | `/404.html` | `404.md` |
 
 纯前端交互包括：工程状态筛选、画廊灯箱、通车前后对比滑块、可过滤路网图、中央枢纽出发板、行程计算器、全站搜索、访客通行证生成与移动端导航。全部由原生 JavaScript 完成，不依赖后端或第三方接口。
@@ -346,6 +347,7 @@ description: 页面描述。
 ├── history.md
 ├── manual.md
 ├── pass.md
+├── thanks.md
 ├── 404.md
 ├── sitemap.xml
 └── robots.txt
