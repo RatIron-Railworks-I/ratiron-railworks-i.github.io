@@ -14,6 +14,11 @@
   var lineTitle = document.querySelector('[data-line-title]');
   var lineMeta = document.querySelector('[data-line-meta]');
   var linePathInput = document.querySelector('[data-line-path]');
+  var lineStationsEl = document.querySelector('[data-line-stations]');
+  var deleteStationBtn = document.querySelector('[data-delete-station]');
+  var copyStationMdBtn = document.querySelector('[data-copy-station-md]');
+  var addStationBtn = document.querySelector('[data-add-station]');
+  var rebuildLineBtn = document.querySelector('[data-rebuild-line]');
   var stationX = document.querySelector('[data-station-x]');
   var stationY = document.querySelector('[data-station-y]');
   var stationDx = document.querySelector('[data-station-dx]');
@@ -187,6 +192,8 @@
       if (stationDx) stationDx.value = station.map.label_dx;
       if (stationDy) stationDy.value = station.map.label_dy;
       if (stationAnchor) stationAnchor.value = station.map.anchor || 'start';
+      if (deleteStationBtn) deleteStationBtn.hidden = !station.isNew;
+      if (copyStationMdBtn) copyStationMdBtn.hidden = !station.isNew;
     } else {
       var line = findLine(selected.id);
       if (!line) return;
@@ -195,6 +202,15 @@
       if (lineTitle) lineTitle.textContent = line.code + ' · ' + line.name;
       if (lineMeta) lineMeta.textContent = line.status === 'open' ? '运营中 / 可与站点拖动同步' : '在建 / 路径可手动编辑';
       if (linePathInput) linePathInput.value = line.path;
+      if (lineStationsEl) {
+        lineStationsEl.innerHTML = '';
+        line.stations.forEach(function (id, index) {
+          var s = findStation(id);
+          var chip = document.createElement('span');
+          chip.textContent = (index + 1) + '. ' + (s ? s.name : id);
+          lineStationsEl.appendChild(chip);
+        });
+      }
     }
   }
 
@@ -390,6 +406,92 @@
       link.click();
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       setStatus('已下载草稿 JSON。它不会被站点自动读取。');
+    });
+  }
+
+  function rebuildLinePath(line) {
+    if (!line || !line.stations) return false;
+    var points = line.stations.map(function (id) {
+      var station = findStation(id);
+      return station ? { x: Number(station.map.x), y: Number(station.map.y) } : null;
+    }).filter(Boolean);
+    if (points.length < 2) return false;
+    line.path = pathFromPoints(points);
+    return true;
+  }
+
+  if (rebuildLineBtn) {
+    rebuildLineBtn.addEventListener('click', function () {
+      if (!selected || selected.type !== 'line') return;
+      var line = findLine(selected.id);
+      if (line && rebuildLinePath(line)) {
+        render();
+        setStatus('已按站序重建 ' + line.name + ' 的路径。');
+      } else {
+        setStatus('该线没有足够的车站，仍需手写 path。', true);
+      }
+    });
+  }
+
+  if (addStationBtn) {
+    addStationBtn.addEventListener('click', function () {
+      var name = window.prompt('新站站名：', '新车站');
+      if (!name) return;
+      var id = window.prompt('station_id（英文短 ID，线路站序会使用它）：', 'new-station');
+      if (!id || !/^[a-z0-9-]+$/.test(id)) { setStatus('station_id 只能使用小写字母、数字和连字符。', true); return; }
+      if (findStation(id)) { setStatus('station_id 已存在。', true); return; }
+      var code = window.prompt('车站编号：', 'S-' + String(stations.length + 1).padStart(2, '0'));
+      if (!code) return;
+      var line = selected && selected.type === 'line' ? findLine(selected.id) : null;
+      if (!line && selected && selected.type === 'station') {
+        var current = findStation(selected.id);
+        line = current ? lines.find(function (l) { return (l.stations || []).indexOf(current.id) !== -1; }) : null;
+      }
+      if (!line) line = lines[0];
+      if (!line) { setStatus('没有可用线路。', true); return; }
+      var station = {
+        id: id, slug: '99-' + id, name: name, code: code, status: 'construction', interchange: false,
+        lines: [line.id], line_ids: [line.id], line_labels: [line.code], zone: '待定', coords: 'X 0 / Z 0',
+        map: { x: 600, y: 410, label_dx: 16, label_dy: -12, anchor: 'start' }, isNew: true
+      };
+      stations.push(station);
+      if (!line.stations) line.stations = [];
+      line.stations.push(id);
+      rebuildLinePath(line);
+      selected = { type: 'station', id: id };
+      render();
+      setStatus('已新增 ' + name + ' 到草稿，并接入 ' + line.name + '。');
+    });
+  }
+
+  if (deleteStationBtn) {
+    deleteStationBtn.addEventListener('click', function () {
+      if (!selected || selected.type !== 'station') return;
+      var station = findStation(selected.id);
+      if (!station || !station.isNew) return;
+      stations = stations.filter(function (item) { return item.id !== station.id; });
+      lines.forEach(function (line) {
+        if (line.stations) line.stations = line.stations.filter(function (id) { return id !== station.id; });
+        rebuildLinePath(line);
+      });
+      selected = null;
+      render();
+      setStatus('已从草稿移除 ' + station.name + '。');
+    });
+  }
+
+  function stationMarkdown(station) {
+    var line = lines.find(function (l) { return (station.line_ids || []).indexOf(l.id) !== -1; });
+    var lineId = line ? line.id : (station.line_ids || [])[0];
+    var lineCode = line ? line.code : '';
+    return '---\ntitle: ' + station.name + '\ntitle_en: ' + station.name.toUpperCase() + '\ncode: ' + station.code + '\nstation_id: ' + station.id + '\norder: ' + (stations.length + 1) + '\nline_ids: [' + lineId + ']\nline_labels: [' + lineCode + ']\nstation_type: 中间站\nstatus: construction\nstatus_text: 未启用\nopened: "待定"\nzone: ' + station.zone + '\ncoords: "' + station.coords + '"\nplatforms: 2\ntracks: 2\ninterchange: false\nmap:\n  x: ' + station.map.x + '\n  y: ' + station.map.y + '\n  label_dx: ' + station.map.label_dx + '\n  label_dy: ' + station.map.label_dy + '\n  anchor: ' + station.map.anchor + '\nfacilities: [站台, 雨棚]\nconnections: [' + (line ? line.name : '') + ']\nsummary: 待补充。\ndescription: 待补充。\n---\n\n## 站台与设施\n\n待补充。\n\n## 周边\n\n待补充。\n';
+  }
+
+  if (copyStationMdBtn) {
+    copyStationMdBtn.addEventListener('click', function () {
+      if (!selected || selected.type !== 'station') return;
+      var station = findStation(selected.id);
+      if (station && station.isNew) copyText(stationMarkdown(station), '已复制新站 Markdown，粘贴到 _stations/99-' + station.id + '.md。');
     });
   }
 

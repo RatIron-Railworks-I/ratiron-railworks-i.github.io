@@ -36,6 +36,7 @@ description: 鼠铁路网总图的贡献者可视化编辑工具。
     <div class="editor-toolbar">
       <div class="editor-status" data-editor-status aria-live="polite">正在读取路网数据…</div>
       <div class="editor-actions">
+        <button class="editor-button editor-button--primary" type="button" data-add-station>＋ 新增车站</button>
         <button class="editor-button" type="button" data-editor-reset>重置</button>
         <button class="editor-button" type="button" data-editor-copy-stations>复制站点坐标</button>
         <button class="editor-button" type="button" data-editor-copy-lines>复制线路路径</button>
@@ -91,6 +92,8 @@ description: 鼠铁路网总图的贡献者可视化编辑工具。
           </label>
 
           <button class="editor-button editor-button--primary editor-inspector__copy" type="button" data-copy-station>复制此站 YAML</button>
+          <button class="editor-button" type="button" data-copy-station-md hidden>复制新站 Markdown 模板</button>
+          <button class="editor-button" type="button" data-delete-station hidden>从草稿移除</button>
           <p class="editor-inspector__hint">修改 X/Y 会同步移动线路上的同名节点；曲线路径（如环线）需要手动编辑路径。</p>
         </div>
 
@@ -101,7 +104,9 @@ description: 鼠铁路网总图的贡献者可视化编辑工具。
           <label class="editor-field">SVG path
             <textarea rows="7" data-line-path spellcheck="false"></textarea>
           </label>
-          <button class="editor-button" type="button" data-apply-line-path>应用路径</button>
+          <button class="editor-button editor-button--primary" type="button" data-rebuild-line>按站序重建路径</button>
+          <div class="editor-line-stations" data-line-stations></div>
+          <button class="editor-button" type="button" data-apply-line-path>应用手写路径</button>
           <button class="editor-button editor-inspector__copy" type="button" data-copy-line>复制此线 YAML</button>
           <p class="editor-inspector__hint">只有 M/L 路径可以与站点拖动同步；C 曲线路径保留手工编辑。</p>
         </div>
