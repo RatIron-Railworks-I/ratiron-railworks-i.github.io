@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | 首页 | `/` | `index.md` + `_layouts/home.html` |
 | 路网总览 | `/network/` | `network.md` + `_data/network.yml` + `_stations/*.md` |
-| 路网可视化编辑 | `/network/editor/` | `network-editor.md` + `assets/js/map-editor.js` |
+| 路网工作台 | 本地 `tools/network-editor.html` | `tools/network-editor.*`（不随站点发布） |
 | 车站档案 | `/network/stations/<文件名>/` | `_stations/*.md` |
 | 工程一览 | `/projects/` | `projects.md` + `_projects/*.md` |
 | 工务日志 | `/log/` | `log.md` + `_logs/*.md` |
@@ -255,7 +255,7 @@ description: 页面描述。
 ### 10. 工具页
 
 - **乘车指南**：`guide.md` 是正文，`_layouts/guide.html` 提供计算器外壳，`assets/js/guide.js` 负责前端寻路。
-- **路网可视化编辑**：`/network/editor/`，直接读取 `assets/data/network.json`，拖动站点/标签并导出 YAML；只改浏览器内的草稿，不会写服务器。
+- **路网工作台**：不在站点内，直接双击 `tools/network-editor.html` 打开。拖动站点/标签、插入和删除弯点、调整站点所属线路，导出 JSON 或复制 YAML；只改浏览器内的草稿，不会写服务器。`tools/` 已在 `_config.yml` 中排除，不会部署。
 - **工务手册**：`manual.md` 是正文，四张标准图在 `assets/images/manual/`，`_layouts/manual.html` 提供目录与版式。
 - **访客通行证**：`pass.md` 是说明，`_layouts/pass.html` 提供表单，`assets/js/pass.js` 用 Canvas 绘制并下载 PNG；右下角为随机生成的装饰条码，不编码个人信息。
 - **全站搜索**：索引由 `assets/data/search.json` 自动生成，`assets/js/search.js` 负责读取、过滤、键盘快捷键与结果渲染。新增内容集合时，记得把对应字段加进这个模板。
@@ -339,7 +339,6 @@ description: 页面描述。
 │   └── images/          # Logo、社交图、画廊插画、标准图
 ├── index.md
 ├── network.md
-├── network-editor.md
 ├── projects.md
 ├── log.md
 ├── guide.md
@@ -352,7 +351,12 @@ description: 页面描述。
 ├── thanks.md
 ├── 404.md
 ├── sitemap.xml
-└── robots.txt
+├── robots.txt
+└── tools/              # 本地贡献者工具，不参与 Jekyll 构建
+    ├── network-editor.html
+    ├── network-editor.css
+    ├── network-editor.js
+    └── seed-data.js
 ```
 
 ---

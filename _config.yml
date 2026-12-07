@@ -39,6 +39,7 @@ exclude:
   - vendor
   - node_modules
   - shots
+  - tools
   - .github
   - "*.ps1"
 
