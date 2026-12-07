@@ -9,6 +9,8 @@
   var linePanel = document.querySelector('[data-editor-line]');
   var stationTitle = document.querySelector('[data-station-title]');
   var stationMeta = document.querySelector('[data-station-meta]');
+  var stationFile = document.querySelector('[data-station-file]');
+  var stationFile = document.querySelector('[data-station-file]');
   var lineTitle = document.querySelector('[data-line-title]');
   var lineMeta = document.querySelector('[data-line-meta]');
   var linePathInput = document.querySelector('[data-line-path]');
@@ -178,7 +180,8 @@
       if (stationPanel) stationPanel.hidden = false;
       if (linePanel) linePanel.hidden = true;
       if (stationTitle) stationTitle.textContent = station.name;
-      if (stationMeta) stationMeta.textContent = station.code + ' / ' + station.slug + ' / ' + (station.status === 'open' ? '运营中' : '未启用');
+      if (stationMeta) stationMeta.textContent = station.code + ' · station_id: ' + station.id + ' · ' + (station.status === 'open' ? '运营中' : '未启用');
+      if (stationFile) stationFile.textContent = '文件：_stations/' + station.slug + '.md';
       if (stationX) stationX.value = station.map.x;
       if (stationY) stationY.value = station.map.y;
       if (stationDx) stationDx.value = station.map.label_dx;

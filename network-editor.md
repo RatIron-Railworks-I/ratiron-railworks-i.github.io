@@ -73,6 +73,7 @@ description: 鼠铁路网总图的贡献者可视化编辑工具。
           <p class="index-label">STATION / 车站</p>
           <h2 data-station-title>—</h2>
           <p class="editor-inspector__meta" data-station-meta></p>
+          <p class="editor-inspector__file" data-station-file></p>
 
           <div class="editor-field-grid">
             <label>X<input type="number" step="1" data-station-x></label>
