@@ -20,7 +20,7 @@
 </header>
 
 <main class="shell">
-  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，拖动线段中点插入弯点，右键弯点删除。所有修改只保存在浏览器内存里，改完导出 JSON，或复制 YAML 带回仓库。</p>
+  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，右侧按分段编辑：点击线段选中，拖动弯曲手柄或拖动滑块调整弧度。所有修改只保存在浏览器内存里，改完导出 JSON，或复制 YAML 带回仓库。</p>
 
   <div class="toolbar">
     <div class="toolbar__status" data-status aria-live="polite">正在载入内置路网快照…</div>
@@ -49,7 +49,7 @@
         <span><i class="legend-line legend-line--dash" style="--c:#3f6068"></i>在建线路</span>
         <span><i class="legend-dot"></i>车站</span>
         <span><i class="legend-bend"></i>弯点</span>
-        <span><i class="legend-add"></i>线段中点 / 点击插入弯点</span>
+        <span><i class="legend-segment"></i>线段 / 点击选中后在右侧调弯曲度</span>
       </div>
     </section>
 
@@ -58,7 +58,7 @@
         <p class="kicker">INSPECTOR</p>
         <h2>选择图上的元素</h2>
         <p>点击车站圆点或站名，修改坐标、标签偏移和所属线路。</p>
-        <p>点击线路后，可编辑 SVG 路径、重建折线，或在线段中点插入弯点。</p>
+        <p>点击线路后，右侧进入线路编辑：按分段选择、调弯曲度、插入节点，或改所属车站。</p>
         <p class="empty__hint">刷新页面会回到载入时的状态。重要修改先下载 JSON。</p>
       </div>
 
@@ -94,24 +94,61 @@
         <p class="hint">勾选线路会把车站接入该线最近的一段；取消勾选会同时移除线路上的站点节点。曲线路径会先询问是否展开为折线。</p>
       </div>
 
-      <div class="panel" data-line-panel hidden>
-        <p class="kicker">LINE / 线路</p>
+      <div class="panel line-workbench" data-line-panel hidden>
+        <div class="workbench-head">
+          <p class="kicker">LINE WORKBENCH / 线路编辑</p>
+          <label class="line-select">切换线路
+            <select data-line-select></select>
+          </label>
+        </div>
         <h2 data-line-title>—</h2>
         <p class="meta" data-line-meta></p>
 
-        <label class="field">SVG path
-          <textarea rows="7" data-line-path spellcheck="false"></textarea>
-        </label>
+        <div class="section-head">
+          <span>分段</span>
+          <span data-segment-count></span>
+        </div>
+        <div class="segment-list" data-segment-list></div>
 
+        <div class="segment-editor" data-segment-editor hidden>
+          <p class="kicker">SEGMENT / 线段</p>
+          <h3 data-segment-title>—</h3>
+          <p class="meta" data-segment-meta></p>
+
+          <label class="field range-field">弯曲度
+            <span class="range-value" data-segment-value>0%</span>
+            <input type="range" min="-100" max="100" step="1" data-segment-curve>
+          </label>
+
+          <div class="btn-row">
+            <button class="btn" type="button" data-segment-straight>拉直这一段</button>
+            <button class="btn" type="button" data-segment-insert>在此段插入节点</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span>非车站节点</span>
+          <span data-node-count></span>
+        </div>
+        <div class="node-list" data-node-list></div>
+
+        <p class="field__label line-stations-label">沿线车站</p>
         <div class="line-stations" data-line-stations></div>
 
+        <details class="advanced">
+          <summary>高级：手写 SVG path</summary>
+          <label class="field">SVG path
+            <textarea rows="6" data-line-path spellcheck="false"></textarea>
+          </label>
+          <button class="btn btn--block" type="button" data-apply-line-path>应用手写路径</button>
+        </details>
+
         <div class="btn-row">
-          <button class="btn btn--primary" type="button" data-rebuild-line>按站序重建折线</button>
-          <button class="btn" type="button" data-flatten-line hidden>展开曲线为折线</button>
+          <button class="btn btn--primary" type="button" data-rebuild-line>按站序重建直线</button>
+          <button class="btn" type="button" data-copy-line>复制此线 YAML</button>
+          <button class="btn" type="button" data-flatten-line hidden>转为可编辑路径</button>
         </div>
-        <button class="btn btn--block" type="button" data-apply-line-path>应用手写路径</button>
-        <button class="btn btn--block" type="button" data-copy-line>复制此线 YAML</button>
-        <p class="hint" data-line-hint>折线路径可以直接拖动弯点；曲线路径需要先展开。</p>
+        <p class="hint" data-line-hint>点击图上任意线段选中，再在右侧调整弯曲度；拖动图上的圆形手柄也可以直接改弧度。</p>
       </div>
     </aside>
   </div>
@@ -119,7 +156,7 @@
   <section class="notes">
     <h2>把修改带回去</h2>
     <ol>
-      <li>拖动车站、站名或弯点，确认线路仍然穿过车站。</li>
+      <li>拖动车站、站名或弯点，确认线路仍然穿过车站；线段弧度和弯点在右侧线路编辑里调整。</li>
       <li>点「复制此站 YAML」或「复制站点 YAML」，粘贴到 <code>_stations/*.md</code> 的 <code>map</code> 与 <code>line_ids</code> 字段。</li>
       <li>如果改过线路，点「复制此线 YAML」或「复制线路 YAML」，替换 <code>_data/network.yml</code> 中对应线路。</li>
       <li>本地构建，检查 <code>/network/</code> 与 <code>/guide/</code>，再提交。</li>

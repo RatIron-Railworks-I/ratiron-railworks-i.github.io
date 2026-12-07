@@ -25,9 +25,21 @@
     copyStation: document.querySelector('[data-copy-station]'),
     lineTitle: document.querySelector('[data-line-title]'),
     lineMeta: document.querySelector('[data-line-meta]'),
+    lineSelect: document.querySelector('[data-line-select]'),
     linePath: document.querySelector('[data-line-path]'),
     lineStations: document.querySelector('[data-line-stations]'),
     lineHint: document.querySelector('[data-line-hint]'),
+    segmentList: document.querySelector('[data-segment-list]'),
+    segmentCount: document.querySelector('[data-segment-count]'),
+    segmentEditor: document.querySelector('[data-segment-editor]'),
+    segmentTitle: document.querySelector('[data-segment-title]'),
+    segmentMeta: document.querySelector('[data-segment-meta]'),
+    segmentCurve: document.querySelector('[data-segment-curve]'),
+    segmentValue: document.querySelector('[data-segment-value]'),
+    segmentStraight: document.querySelector('[data-segment-straight]'),
+    segmentInsert: document.querySelector('[data-segment-insert]'),
+    nodeList: document.querySelector('[data-node-list]'),
+    nodeCount: document.querySelector('[data-node-count]'),
     rebuildLine: document.querySelector('[data-rebuild-line]'),
     flattenLine: document.querySelector('[data-flatten-line]'),
     applyLinePath: document.querySelector('[data-apply-line-path]'),
@@ -104,41 +116,118 @@
     return tokens;
   }
 
+  function curveFromControl(a, b, control) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var length = Math.sqrt(dx * dx + dy * dy);
+    if (length < 0.0001) return 0;
+    var midX = (a.x + b.x) / 2;
+    var midY = (a.y + b.y) / 2;
+    var nx = -dy / length;
+    var ny = dx / length;
+    return ((control.x - midX) * nx + (control.y - midY) * ny) / length;
+  }
+
   function parseEditablePath(d) {
     var tokens = tokenizePath(d);
-    if (!tokens.length) return { ok: false, curved: false, points: null };
+    if (!tokens.length) return { ok: false, curved: false, points: null, curves: null };
     if (typeof tokens[0] !== 'string' || tokens[0].toUpperCase() !== 'M') {
-      return { ok: false, curved: false, points: null };
+      return { ok: false, curved: false, points: null, curves: null };
     }
     var points = [];
+    var curves = [];
     var cur = { x: 0, y: 0 };
+    var start = null;
     var cmd = null;
+    var firstMove = true;
     var i = 0;
+
+    function pair(index) {
+      return { x: Number(tokens[index]), y: Number(tokens[index + 1]) };
+    }
+
+    function absolute(point, relative) {
+      return relative ? { x: cur.x + point.x, y: cur.y + point.y } : { x: point.x, y: point.y };
+    }
+
+    function lineTo(point) {
+      points.push({ x: point.x, y: point.y });
+      curves.push(0);
+    }
+
     while (i < tokens.length) {
       if (typeof tokens[i] === 'string') {
         cmd = tokens[i];
         var upper = cmd.toUpperCase();
-        if (upper !== 'M' && upper !== 'L') return { ok: false, curved: true, points: null };
+        if (upper !== 'M' && upper !== 'L' && upper !== 'Q' && upper !== 'C') {
+          return { ok: false, curved: true, points: null, curves: null };
+        }
         i += 1;
         continue;
       }
-      if (!cmd) return { ok: false, curved: false, points: null };
+      if (!cmd) return { ok: false, curved: false, points: null, curves: null };
       var upperCmd = cmd.toUpperCase();
-      if (upperCmd !== 'M' && upperCmd !== 'L') return { ok: false, curved: true, points: null };
-      var x = Number(tokens[i]);
-      var y = Number(tokens[i + 1]);
-      if (!isFinite(x) || !isFinite(y)) return { ok: false, curved: false, points: null };
       var relative = cmd === cmd.toLowerCase();
-      cur = {
-        x: relative ? cur.x + x : x,
-        y: relative ? cur.y + y : y
-      };
-      points.push({ x: cur.x, y: cur.y });
-      if (upperCmd === 'M') cmd = relative ? 'l' : 'L';
-      i += 2;
+
+      if (upperCmd === 'M' || upperCmd === 'L') {
+        var point = pair(i);
+        if (!isFinite(point.x) || !isFinite(point.y)) return { ok: false, curved: false, points: null, curves: null };
+        var abs = absolute(point, relative);
+        if (upperCmd === 'M' && firstMove) {
+          points.push({ x: abs.x, y: abs.y });
+          start = { x: abs.x, y: abs.y };
+          firstMove = false;
+        } else {
+          lineTo(abs);
+        }
+        cur = abs;
+        if (upperCmd === 'M') cmd = relative ? 'l' : 'L';
+        i += 2;
+        continue;
+      }
+
+      if (upperCmd === 'Q') {
+        var control = absolute(pair(i), relative);
+        var end = absolute(pair(i + 2), relative);
+        if (![control.x, control.y, end.x, end.y].every(isFinite)) {
+          return { ok: false, curved: false, points: null, curves: null };
+        }
+        curves.push(curveFromControl(cur, end, control));
+        points.push({ x: end.x, y: end.y });
+        cur = end;
+        i += 4;
+        continue;
+      }
+
+      if (upperCmd === 'C') {
+        var c1 = absolute(pair(i), relative);
+        var c2 = absolute(pair(i + 2), relative);
+        var c3 = absolute(pair(i + 4), relative);
+        if (![c1.x, c1.y, c2.x, c2.y, c3.x, c3.y].every(isFinite)) {
+          return { ok: false, curved: false, points: null, curves: null };
+        }
+        var mid = {
+          x: (cur.x + c3.x + 3 * c1.x + 3 * c2.x) / 8,
+          y: (cur.y + c3.y + 3 * c1.y + 3 * c2.y) / 8
+        };
+        var chordMid = { x: (cur.x + c3.x) / 2, y: (cur.y + c3.y) / 2 };
+        var qControl = { x: 2 * mid.x - chordMid.x, y: 2 * mid.y - chordMid.y };
+        curves.push(curveFromControl(cur, c3, qControl));
+        points.push({ x: c3.x, y: c3.y });
+        cur = c3;
+        i += 6;
+        continue;
+      }
     }
-    if (points.length < 2) return { ok: false, curved: false, points: null };
-    return { ok: true, curved: false, points: points };
+
+    if (points.length < 2) return { ok: false, curved: false, points: null, curves: null };
+    return {
+      ok: true,
+      curved: curves.some(function (value) { return Math.abs(value) > 0.004; }),
+      points: points,
+      curves: curves,
+      start: start
+    };
   }
 
   function flattenPath(d) {
@@ -213,10 +302,95 @@
     return points.length >= 2 ? points : null;
   }
 
+  function pathFromGeometry(points, curves) {
+    var parts = [];
+    points.forEach(function (point, index) {
+      if (index === 0) {
+        parts.push('M' + fmt(point.x) + ' ' + fmt(point.y));
+        return;
+      }
+      var previous = points[index - 1];
+      var curve = Number(curves && curves[index - 1]) || 0;
+      if (Math.abs(curve) < 0.004) {
+        parts.push('L' + fmt(point.x) + ' ' + fmt(point.y));
+        return;
+      }
+      var dx = point.x - previous.x;
+      var dy = point.y - previous.y;
+      var length = Math.sqrt(dx * dx + dy * dy);
+      if (length < 0.0001) {
+        parts.push('L' + fmt(point.x) + ' ' + fmt(point.y));
+        return;
+      }
+      var midX = (previous.x + point.x) / 2;
+      var midY = (previous.y + point.y) / 2;
+      var nx = -dy / length;
+      var ny = dx / length;
+      var controlX = midX + nx * curve * length;
+      var controlY = midY + ny * curve * length;
+      parts.push('Q' + fmt(controlX) + ' ' + fmt(controlY) + ' ' + fmt(point.x) + ' ' + fmt(point.y));
+    });
+    return parts.join(' ');
+  }
+
   function pathFromPoints(points) {
-    return points.map(function (point, index) {
-      return (index === 0 ? 'M' : 'L') + fmt(point.x) + ' ' + fmt(point.y);
-    }).join(' ');
+    return pathFromGeometry(points, []);
+  }
+
+  function segmentPath(a, b, curve) {
+    return pathFromGeometry([a, b], [curve]);
+  }
+
+  function segmentPointAt(a, b, curve, t) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var length = Math.sqrt(dx * dx + dy * dy);
+    if (length < 0.0001 || Math.abs(curve) < 0.004) {
+      return { x: a.x + dx * t, y: a.y + dy * t };
+    }
+    var midX = (a.x + b.x) / 2;
+    var midY = (a.y + b.y) / 2;
+    var control = {
+      x: midX + (-dy / length) * curve * length,
+      y: midY + (dx / length) * curve * length
+    };
+    var mt = 1 - t;
+    return {
+      x: mt * mt * a.x + 2 * mt * t * control.x + t * t * b.x,
+      y: mt * mt * a.y + 2 * mt * t * control.y + t * t * b.y
+    };
+  }
+
+  function splitSegmentGeometry(a, b, curve) {
+    var point = segmentPointAt(a, b, curve, 0.5);
+    if (Math.abs(curve) < 0.004) {
+      return { point: point, first: 0, second: 0 };
+    }
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var length = Math.sqrt(dx * dx + dy * dy);
+    var midX = (a.x + b.x) / 2;
+    var midY = (a.y + b.y) / 2;
+    var control = {
+      x: midX + (-dy / length) * curve * length,
+      y: midY + (dx / length) * curve * length
+    };
+    return {
+      point: point,
+      first: curveFromControl(a, point, { x: (a.x + control.x) / 2, y: (a.y + control.y) / 2 }),
+      second: curveFromControl(point, b, { x: (control.x + b.x) / 2, y: (control.y + b.y) / 2 })
+    };
+  }
+
+  function removeGeometryPoint(points, curves, index) {
+    points.splice(index, 1);
+    if (index === 0) {
+      curves.shift();
+    } else if (index >= points.length) {
+      curves.pop();
+    } else {
+      curves.splice(index - 1, 2, 0);
+    }
   }
 
   function closestSegment(points, x, y) {
@@ -324,6 +498,7 @@
   function drawLines() {
     state.lines.forEach(function (line) {
       var isSelected = selected && selected.type === 'line' && selected.id === line.id;
+      var parsed = parseEditablePath(line.path);
       var group = svgEl('g', { 'data-line-group': line.id });
       group.appendChild(svgEl('path', {
         d: line.path, fill: 'none', stroke: '#fbf7ed',
@@ -338,11 +513,32 @@
         class: 'map-line' + (isSelected ? ' is-selected' : ''),
         'pointer-events': 'none'
       }));
-      group.appendChild(svgEl('path', {
-        d: line.path, fill: 'none', stroke: 'transparent',
-        'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-        'pointer-events': 'stroke', 'data-line-hit': line.id
-      }));
+      if (isSelected && parsed.ok && selected.segment != null && parsed.points[selected.segment + 1]) {
+        group.appendChild(svgEl('path', {
+          d: segmentPath(parsed.points[selected.segment], parsed.points[selected.segment + 1], parsed.curves[selected.segment]),
+          fill: 'none', stroke: line.color || '#b54831',
+          'stroke-width': 12, 'stroke-opacity': '.24',
+          'stroke-linecap': 'round', 'pointer-events': 'none',
+          class: 'segment-highlight'
+        }));
+      }
+      if (parsed.ok) {
+        for (var i = 0; i < parsed.points.length - 1; i += 1) {
+          group.appendChild(svgEl('path', {
+            d: segmentPath(parsed.points[i], parsed.points[i + 1], parsed.curves[i]),
+            fill: 'none', stroke: 'transparent',
+            'stroke-width': 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+            'pointer-events': 'stroke',
+            'data-segment-hit': i, 'data-segment-line': line.id
+          }));
+        }
+      } else {
+        group.appendChild(svgEl('path', {
+          d: line.path, fill: 'none', stroke: 'transparent',
+          'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+          'pointer-events': 'stroke', 'data-line-hit': line.id
+        }));
+      }
       svg.appendChild(group);
     });
   }
@@ -389,17 +585,35 @@
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok) return;
     var points = parsed.points;
+    var curves = parsed.curves;
 
-    for (var i = 0; i < points.length - 1; i += 1) {
-      var a = points[i];
-      var b = points[i + 1];
-      var mx = round((a.x + b.x) / 2);
-      var my = round((a.y + b.y) / 2);
-      var addGroup = svgEl('g', { 'data-add-bend': i, 'data-add-line': line.id });
-      addGroup.appendChild(svgEl('circle', { cx: mx, cy: my, r: 12, class: 'add-handle__hit' }));
-      addGroup.appendChild(svgEl('circle', { cx: mx, cy: my, r: 6, class: 'add-handle' }));
-      addGroup.appendChild(svgEl('circle', { cx: mx, cy: my, r: 1.6, fill: '#65764d', 'pointer-events': 'none' }));
-      svg.appendChild(addGroup);
+    if (selected.segment != null && points[selected.segment] && points[selected.segment + 1]) {
+      var a = points[selected.segment];
+      var b = points[selected.segment + 1];
+      var curve = curves[selected.segment] || 0;
+      var peak = segmentPointAt(a, b, curve, 0.5);
+      var chordMid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      if (Math.abs(curve) > 0.004) {
+        svg.appendChild(svgEl('line', {
+          x1: chordMid.x, y1: chordMid.y, x2: peak.x, y2: peak.y,
+          stroke: '#65764d', 'stroke-width': 1, 'stroke-dasharray': '3 4',
+          'stroke-opacity': '.55', 'pointer-events': 'none'
+        }));
+      }
+      var curveGroup = svgEl('g', {
+        'data-curve-handle': selected.segment,
+        'data-curve-line': line.id
+      });
+      curveGroup.appendChild(svgEl('circle', {
+        cx: peak.x, cy: peak.y, r: 13, class: 'curve-handle__hit'
+      }));
+      curveGroup.appendChild(svgEl('circle', {
+        cx: peak.x, cy: peak.y, r: 6.5, class: 'curve-handle'
+      }));
+      curveGroup.appendChild(svgEl('circle', {
+        cx: peak.x, cy: peak.y, r: 1.8, fill: '#65764d', 'pointer-events': 'none'
+      }));
+      svg.appendChild(curveGroup);
     }
 
     points.forEach(function (point, index) {
@@ -475,44 +689,157 @@
     if (els.stationPanel) els.stationPanel.hidden = true;
     if (els.linePanel) els.linePanel.hidden = false;
     var parsed = parseEditablePath(line.path);
+    if (parsed.ok) {
+      if (selected.segment == null || selected.segment < 0 || selected.segment >= parsed.points.length - 1) {
+        selected.segment = 0;
+      }
+    } else {
+      selected.segment = null;
+    }
     if (els.lineTitle) els.lineTitle.textContent = (line.code || '—') + ' · ' + (line.name || line.id);
     if (els.lineMeta) {
       els.lineMeta.textContent = (line.status === 'open' ? '运营中' : '在建') + ' · ' +
-        (parsed.ok ? '折线路径，可直接编辑' : '曲线路径，需展开') + ' · ' +
+        (parsed.ok ? (parsed.points.length - 1) + ' 段 · ' + (parsed.curved ? '含曲线' : '全直线') : '复杂路径') + ' · ' +
         (line.stations || []).length + ' 座车站';
     }
-    if (els.linePath) els.linePath.value = line.path;
-    if (els.lineStations) {
-      els.lineStations.innerHTML = '';
-      if (!line.stations || !line.stations.length) {
-        var emptyChip = document.createElement('span');
-        emptyChip.className = 'is-empty';
-        emptyChip.textContent = '尚未接入车站';
-        els.lineStations.appendChild(emptyChip);
-      } else {
-        line.stations.forEach(function (id, index) {
-          var station = findStation(id);
-          var chip = document.createElement('span');
-          chip.textContent = (index + 1) + '. ' + (station ? station.name : id);
-          chip.title = station ? '选中 ' + station.name : id;
-          if (station) {
-            chip.style.cursor = 'pointer';
-            chip.addEventListener('click', function () {
-              selected = { type: 'station', id: station.id };
-              render();
-            });
-          }
-          els.lineStations.appendChild(chip);
-        });
-      }
+    if (els.lineSelect) {
+      els.lineSelect.innerHTML = state.lines.map(function (item) {
+        return '<option value="' + item.id + '">' + (item.code || '') + ' · ' + (item.name || item.id) + '</option>';
+      }).join('');
+      els.lineSelect.value = line.id;
     }
+    if (els.linePath) els.linePath.value = line.path;
+    renderLineStations(line);
+    renderSegments(line, parsed);
+    renderSegmentEditor(line, parsed);
+    renderNodeList(line, parsed);
     if (els.flattenLine) els.flattenLine.hidden = parsed.ok;
     if (els.rebuildLine) els.rebuildLine.disabled = (line.stations || []).length < 2;
     if (els.lineHint) {
       els.lineHint.textContent = parsed.ok
-        ? '折线路径：选中线路后在图上拖动方形弯点，右键弯点删除；拖动线段中点的小圆可插入新弯点。'
-        : '曲线路径（C 命令）不能直接拖动弯点。点「展开曲线为折线」后即可编辑，展开会重置为折线。';
+        ? '点击图上任意线段选中，再在右侧调整弯曲度；拖动图上的圆形手柄也可以直接改弧度。方形弯点可以直接拖动。'
+        : '这条路径包含暂不支持分段的命令。点「转为可编辑路径」展开后，才能按线段调弯曲度。';
     }
+  }
+
+  function renderLineStations(line) {
+    if (!els.lineStations) return;
+    els.lineStations.innerHTML = '';
+    if (!line.stations || !line.stations.length) {
+      var emptyChip = document.createElement('span');
+      emptyChip.className = 'is-empty';
+      emptyChip.textContent = '尚未接入车站';
+      els.lineStations.appendChild(emptyChip);
+      return;
+    }
+    line.stations.forEach(function (id, index) {
+      var station = findStation(id);
+      var chip = document.createElement('span');
+      chip.textContent = (index + 1) + '. ' + (station ? station.name : id);
+      chip.title = station ? '选中 ' + station.name : id;
+      if (station) {
+        chip.style.cursor = 'pointer';
+        chip.addEventListener('click', function () {
+          selected = { type: 'station', id: station.id };
+          render();
+        });
+      }
+      els.lineStations.appendChild(chip);
+    });
+  }
+
+  function nodeLabel(point, index) {
+    var station = stationAt(point.x, point.y);
+    return station ? station.name : '弯点 ' + (index + 1);
+  }
+
+  function curveLabel(curve) {
+    if (Math.abs(curve) < 0.004) return '直线';
+    var value = Math.round(curve * 100);
+    return '弯曲 ' + (value > 0 ? '+' : '') + value + '%';
+  }
+
+  function renderSegments(line, parsed) {
+    if (!els.segmentList) return;
+    els.segmentList.innerHTML = '';
+    if (!parsed.ok) {
+      els.segmentList.innerHTML = '<p class="node-empty">当前路径无法分段。请先转为可编辑路径。</p>';
+      if (els.segmentCount) els.segmentCount.textContent = '—';
+      return;
+    }
+    var count = parsed.points.length - 1;
+    if (els.segmentCount) els.segmentCount.textContent = count + ' 段';
+    for (var i = 0; i < count; i += 1) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'segment-row' + (selected.segment === i ? ' is-selected' : '');
+      row.setAttribute('data-segment-row', i);
+      row.innerHTML = '<span class="segment-row__index">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<span class="segment-row__name">' + nodeLabel(parsed.points[i], i) + ' → ' + nodeLabel(parsed.points[i + 1], i + 1) + '</span>' +
+        '<span class="segment-row__curve">' + curveLabel(parsed.curves[i] || 0) + '</span>';
+      row.addEventListener('click', function (index) {
+        return function () {
+          selected = { type: 'line', id: line.id, segment: index };
+          render();
+        };
+      }(i));
+      els.segmentList.appendChild(row);
+    }
+  }
+
+  function renderSegmentEditor(line, parsed) {
+    if (!els.segmentEditor) return;
+    if (!parsed.ok || selected.segment == null || !parsed.points[selected.segment + 1]) {
+      els.segmentEditor.hidden = true;
+      return;
+    }
+    els.segmentEditor.hidden = false;
+    var index = selected.segment;
+    var curve = parsed.curves[index] || 0;
+    if (els.segmentTitle) {
+      els.segmentTitle.textContent = (index + 1) + '. ' + nodeLabel(parsed.points[index], index) + ' → ' + nodeLabel(parsed.points[index + 1], index + 1);
+    }
+    if (els.segmentMeta) {
+      els.segmentMeta.textContent = '节点 ' + (index + 1) + ' → ' + (index + 2) + ' · ' + (Math.abs(curve) < 0.004 ? '直线段' : '曲线段');
+    }
+    var percent = Math.round(Math.max(-1, Math.min(1, curve)) * 100);
+    if (els.segmentCurve) els.segmentCurve.value = percent;
+    if (els.segmentValue) els.segmentValue.textContent = percent + '%';
+  }
+
+  function renderNodeList(line, parsed) {
+    if (!els.nodeList) return;
+    els.nodeList.innerHTML = '';
+    if (!parsed.ok) {
+      els.nodeList.innerHTML = '<p class="node-empty">路径无法解析。</p>';
+      if (els.nodeCount) els.nodeCount.textContent = '—';
+      return;
+    }
+    var bends = [];
+    parsed.points.forEach(function (point, index) {
+      if (!stationAt(point.x, point.y)) bends.push({ point: point, index: index });
+    });
+    if (els.nodeCount) els.nodeCount.textContent = bends.length + ' 个';
+    if (!bends.length) {
+      els.nodeList.innerHTML = '<p class="node-empty">没有非车站节点；需要拐点时，在分段编辑器里点「在此段插入节点」。</p>';
+      return;
+    }
+    bends.forEach(function (item) {
+      var row = document.createElement('div');
+      row.className = 'node-row';
+      var label = document.createElement('span');
+      label.textContent = '节点 ' + (item.index + 1) + ' · (' + item.point.x + ', ' + item.point.y + ')';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'node-row__delete';
+      button.textContent = '删除';
+      button.addEventListener('click', function () {
+        removeNode(line, item.index);
+      });
+      row.appendChild(label);
+      row.appendChild(button);
+      els.nodeList.appendChild(row);
+    });
   }
 
   function renderLineChecks(station) {
@@ -559,7 +886,7 @@
           changed = true;
         }
       });
-      if (changed) line.path = pathFromPoints(parsed.points);
+      if (changed) line.path = pathFromGeometry(parsed.points, parsed.curves);
     });
   }
 
@@ -578,15 +905,21 @@
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok) return false;
     var points = parsed.points;
+    var curves = parsed.curves;
     var already = points.some(function (point) {
       return Math.abs(point.x - station.map.x) <= 0.75 && Math.abs(point.y - station.map.y) <= 0.75;
     });
     if (!already) {
       var segment = closestSegment(points, station.map.x, station.map.y);
       if (segment.index < 0) return false;
-      var insertAt = segment.t > 0.5 ? segment.index + 2 : segment.index + 1;
-      points.splice(insertAt, 0, { x: station.map.x, y: station.map.y });
-      line.path = pathFromPoints(points);
+      if (segment.t > 0.5) {
+        points.splice(segment.index + 2, 0, { x: station.map.x, y: station.map.y });
+        curves.splice(segment.index + 1, 0, 0);
+      } else {
+        points.splice(segment.index + 1, 0, { x: station.map.x, y: station.map.y });
+        curves.splice(segment.index, 1, 0, 0);
+      }
+      line.path = pathFromGeometry(points, curves);
     }
     syncLineStations(line);
     return true;
@@ -595,18 +928,23 @@
   function removeStationFromLineGeometry(line, station) {
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok) return;
-    var points = parsed.points.filter(function (point) {
-      return !(Math.abs(point.x - station.map.x) <= 0.75 && Math.abs(point.y - station.map.y) <= 0.75);
+    var index = -1;
+    parsed.points.some(function (point, i) {
+      if (Math.abs(point.x - station.map.x) <= 0.75 && Math.abs(point.y - station.map.y) <= 0.75) {
+        index = i;
+        return true;
+      }
+      return false;
     });
-    if (points.length >= 2) {
-      line.path = pathFromPoints(points);
-      syncLineStations(line);
-    }
+    if (index === -1 || parsed.points.length <= 2) return;
+    removeGeometryPoint(parsed.points, parsed.curves, index);
+    line.path = pathFromGeometry(parsed.points, parsed.curves);
+    syncLineStations(line);
   }
 
   function ensureEditable(line) {
     if (parseEditablePath(line.path).ok) return true;
-    if (!window.confirm('这条线是曲线路径。展开为折线后才能接入或移除车站，继续吗？')) return false;
+    if (!window.confirm('这条路径包含暂不支持分段的命令。转为可编辑路径后才能接入或移除车站，继续吗？')) return false;
     var points = flattenPath(line.path);
     if (!points) return false;
     line.path = pathFromPoints(points);
@@ -673,7 +1011,9 @@
     if (!line) return;
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok || !parsed.points[index]) return;
-    selected = { type: 'line', id: lineId };
+    var segment = selected && selected.type === 'line' && selected.id === lineId && selected.segment != null ? selected.segment : 0;
+    if (segment >= parsed.points.length - 1) segment = parsed.points.length - 2;
+    selected = { type: 'line', id: lineId, segment: segment };
     var point = toSvgPoint(event);
     drag = {
       type: 'bend',
@@ -687,53 +1027,74 @@
     render();
   }
 
-  function addBendAt(event, lineId, segmentIndex) {
+  function startCurveDrag(event, lineId, index) {
     event.preventDefault();
     event.stopPropagation();
     var line = findLine(lineId);
     if (!line) return;
     var parsed = parseEditablePath(line.path);
-    if (!parsed.ok) return;
-    var a = parsed.points[segmentIndex];
-    var b = parsed.points[segmentIndex + 1];
-    if (!a || !b) return;
-    var point = { x: round((a.x + b.x) / 2), y: round((a.y + b.y) / 2) };
-    parsed.points.splice(segmentIndex + 1, 0, point);
-    line.path = pathFromPoints(parsed.points);
-    selected = { type: 'line', id: lineId };
+    if (!parsed.ok || !parsed.points[index] || !parsed.points[index + 1]) return;
+    var a = parsed.points[index];
+    var b = parsed.points[index + 1];
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var length = Math.sqrt(dx * dx + dy * dy);
+    if (length < 0.0001) return;
+    selected = { type: 'line', id: lineId, segment: index };
     drag = {
-      type: 'bend',
+      type: 'curve',
       lineId: lineId,
-      index: segmentIndex + 1,
-      start: toSvgPoint(event),
-      x: point.x,
-      y: point.y,
+      index: index,
+      mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      normal: { x: -dy / length, y: dx / length },
+      length: length,
       moved: false
     };
     render();
-    setStatus('已插入弯点。拖动调整位置，右键删除。');
   }
 
-  function removeBend(lineId, index) {
-    var line = findLine(lineId);
+  function removeNode(line, index) {
     if (!line) return;
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok) return;
     var point = parsed.points[index];
     if (!point) return;
     if (stationAt(point.x, point.y)) {
-      setStatus('车站节点不能作为弯点删除。', true);
+      setStatus('车站节点请在车站检查器里取消线路归属。', true);
       return;
     }
     if (parsed.points.length <= 2) {
       setStatus('至少保留两个节点。', true);
       return;
     }
-    parsed.points.splice(index, 1);
-    line.path = pathFromPoints(parsed.points);
-    selected = { type: 'line', id: lineId };
+    removeGeometryPoint(parsed.points, parsed.curves, index);
+    line.path = pathFromGeometry(parsed.points, parsed.curves);
+    if (selected && selected.type === 'line' && selected.id === line.id) {
+      selected.segment = Math.max(0, Math.min(selected.segment == null ? 0 : selected.segment, parsed.points.length - 2));
+    }
     render();
-    setStatus('已删除弯点。');
+    setStatus('已删除节点。');
+  }
+
+  function insertNodeAtSegment(line, index) {
+    var parsed = parseEditablePath(line.path);
+    if (!parsed.ok || !parsed.points[index] || !parsed.points[index + 1]) return false;
+    var split = splitSegmentGeometry(parsed.points[index], parsed.points[index + 1], parsed.curves[index] || 0);
+    parsed.points.splice(index + 1, 0, { x: round(split.point.x), y: round(split.point.y) });
+    parsed.curves.splice(index, 1, split.first, split.second);
+    line.path = pathFromGeometry(parsed.points, parsed.curves);
+    selected = { type: 'line', id: line.id, segment: index };
+    render();
+    setStatus('已在本段插入节点，可继续拖动或调弯曲度。');
+    return true;
+  }
+
+  function setSegmentCurve(line, index, percent) {
+    var parsed = parseEditablePath(line.path);
+    if (!parsed.ok || !parsed.points[index + 1]) return;
+    parsed.curves[index] = Math.max(-1, Math.min(1, Number(percent) / 100));
+    line.path = pathFromGeometry(parsed.points, parsed.curves);
+    render();
   }
 
   function endDrag() {
@@ -742,7 +1103,7 @@
     var type = drag.type;
     drag = null;
     if (!moved) return;
-    setStatus(type === 'bend' ? '弯点已移动。右键可删除。' : '车站已移动。记得同步 YAML。');
+    setStatus(type === 'curve' ? '线段弧度已调整。' : (type === 'bend' ? '弯点已移动。右键可删除。' : '车站已移动。记得同步 YAML。'));
   }
 
   function onPointerMove(event) {
@@ -764,7 +1125,15 @@
       if (!parsed.ok || !parsed.points[drag.index]) return;
       parsed.points[drag.index].x = round(drag.x + point.x - drag.start.x);
       parsed.points[drag.index].y = round(drag.y + point.y - drag.start.y);
-      line.path = pathFromPoints(parsed.points);
+      line.path = pathFromGeometry(parsed.points, parsed.curves);
+    } else if (drag.type === 'curve') {
+      var curveLine = findLine(drag.lineId);
+      if (!curveLine) return;
+      var curveParsed = parseEditablePath(curveLine.path);
+      if (!curveParsed.ok || !curveParsed.points[drag.index + 1]) return;
+      var offset = (point.x - drag.mid.x) * drag.normal.x + (point.y - drag.mid.y) * drag.normal.y;
+      curveParsed.curves[drag.index] = Math.max(-1, Math.min(1, (offset * 2) / drag.length));
+      curveLine.path = pathFromGeometry(curveParsed.points, curveParsed.curves);
     } else {
       return;
     }
@@ -773,9 +1142,9 @@
   }
 
   svg.addEventListener('pointerdown', function (event) {
-    var addHandle = event.target.closest('[data-add-bend]');
-    if (addHandle) {
-      addBendAt(event, addHandle.getAttribute('data-add-line'), Number(addHandle.getAttribute('data-add-bend')));
+    var curveHandle = event.target.closest('[data-curve-handle]');
+    if (curveHandle) {
+      startCurveDrag(event, curveHandle.getAttribute('data-curve-line'), Number(curveHandle.getAttribute('data-curve-handle')));
       return;
     }
 
@@ -797,9 +1166,20 @@
       return;
     }
 
+    var segmentHit = event.target.closest('[data-segment-hit]');
+    if (segmentHit) {
+      selected = {
+        type: 'line',
+        id: segmentHit.getAttribute('data-segment-line'),
+        segment: Number(segmentHit.getAttribute('data-segment-hit'))
+      };
+      render();
+      return;
+    }
+
     var lineHit = event.target.closest('[data-line-hit]');
     if (lineHit) {
-      selected = { type: 'line', id: lineHit.getAttribute('data-line-hit') };
+      selected = { type: 'line', id: lineHit.getAttribute('data-line-hit'), segment: 0 };
       render();
       return;
     }
@@ -813,14 +1193,14 @@
     if (!bendHandle) return;
     event.preventDefault();
     event.stopPropagation();
-    removeBend(bendHandle.getAttribute('data-bend-line'), Number(bendHandle.getAttribute('data-bend-index')));
+    removeNode(findLine(bendHandle.getAttribute('data-bend-line')), Number(bendHandle.getAttribute('data-bend-index')));
   });
 
   svg.addEventListener('contextmenu', function (event) {
     var bendHandle = event.target.closest('[data-bend-index]');
     if (!bendHandle) return;
     event.preventDefault();
-    removeBend(bendHandle.getAttribute('data-bend-line'), Number(bendHandle.getAttribute('data-bend-index')));
+    removeNode(findLine(bendHandle.getAttribute('data-bend-line')), Number(bendHandle.getAttribute('data-bend-index')));
   });
 
   document.addEventListener('pointermove', onPointerMove);
@@ -881,7 +1261,43 @@
       }
       line.path = value;
       render();
-      setStatus(parseEditablePath(value).ok ? '已应用手写折线路径。' : '已应用路径；曲线路径不能拖动弯点。');
+      setStatus(parseEditablePath(value).ok ? '已应用手写路径。' : '已应用路径；当前路径暂不支持分段编辑。');
+    });
+  }
+
+  if (els.segmentCurve) {
+    els.segmentCurve.addEventListener('input', function () {
+      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      var line = findLine(selected.id);
+      if (line) setSegmentCurve(line, selected.segment, els.segmentCurve.value);
+    });
+  }
+
+  if (els.segmentStraight) {
+    els.segmentStraight.addEventListener('click', function () {
+      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      var line = findLine(selected.id);
+      if (!line) return;
+      setSegmentCurve(line, selected.segment, 0);
+      setStatus('本段已拉直。');
+    });
+  }
+
+  if (els.segmentInsert) {
+    els.segmentInsert.addEventListener('click', function () {
+      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      var line = findLine(selected.id);
+      if (line) insertNodeAtSegment(line, selected.segment);
+    });
+  }
+
+  if (els.lineSelect) {
+    els.lineSelect.addEventListener('change', function () {
+      var line = findLine(els.lineSelect.value);
+      if (!line) return;
+      selected = { type: 'line', id: line.id, segment: 0 };
+      render();
+      setStatus('已切换到 ' + line.name + '。');
     });
   }
 
@@ -900,7 +1316,7 @@
       }
       line.path = pathFromPoints(points);
       render();
-      setStatus('已按站序重建 ' + line.name + ' 的折线，原有弯点已清除。');
+      setStatus('已按站序重建直线，原有弧度和弯点已清除。');
     });
   }
 
@@ -911,13 +1327,13 @@
       if (!line) return;
       var points = flattenPath(line.path);
       if (!points) {
-        setStatus('无法解析这条曲线路径。', true);
+        setStatus('无法解析这条路径。', true);
         return;
       }
-      if (!window.confirm('展开后曲线会变成多段折线，可以拖动弯点，但不再保留 C 命令。继续吗？')) return;
+      if (!window.confirm('转换后路径会变成折线，可以按段调弯曲度。继续吗？')) return;
       line.path = pathFromPoints(points);
       render();
-      setStatus('已展开为折线。现在可以拖动方形弯点，右键删除。');
+      setStatus('已转为可编辑折线。现在可以按线段调弯曲度。');
     });
   }
 
