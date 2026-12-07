@@ -13,6 +13,7 @@ layout: null
       "color": {{ line.color | jsonify }},
       "status": {{ line.status | jsonify }},
       "kind": {{ line.kind | jsonify }},
+      "path": {{ line.path | jsonify }},
       "stations": {{ line.stations | jsonify }},
       "termini": {{ line.termini | jsonify }},
       "first": {{ line.first_train | jsonify }},
@@ -27,12 +28,16 @@ layout: null
     {%- for station in map_stations -%}
     {
       "id": {{ station.station_id | jsonify }},
+      "slug": {{ station.slug | jsonify }},
       "name": {{ station.title | jsonify }},
       "code": {{ station.code | jsonify }},
       "status": {{ station.status | jsonify }},
+      "interchange": {{ station.interchange | jsonify }},
       "lines": {{ station.line_ids | jsonify }},
       "zone": {{ station.zone | jsonify }},
-      "coords": {{ station.coords | jsonify }}
+      "coords": {{ station.coords | jsonify }},
+      "url": {{ station.url | relative_url | jsonify }},
+      "map": {{ station.map | jsonify }}
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]
