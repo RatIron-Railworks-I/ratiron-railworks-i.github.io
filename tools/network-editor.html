@@ -20,13 +20,15 @@
 </header>
 
 <main class="shell">
-  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，右侧按分段编辑：点击线段选中，拖动弯曲手柄或拖动滑块调整弧度。所有修改只保存在浏览器内存里，改完导出 JSON，或复制 YAML 带回仓库。</p>
+  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，右侧按分段编辑：点击线段选中，Ctrl/⌘ 点击加选，Shift 点击连选，再统一调整弯曲度。所有修改只保存在浏览器内存里，改完导出 JSON，或复制 YAML 带回仓库。</p>
 
   <div class="toolbar">
     <div class="toolbar__status" data-status aria-live="polite">正在载入内置路网快照…</div>
     <div class="toolbar__actions">
       <button class="btn btn--primary" type="button" data-import>导入 network.json</button>
       <button class="btn" type="button" data-add-station>＋ 新增车站</button>
+      <button class="btn" type="button" data-undo disabled>撤销</button>
+      <button class="btn" type="button" data-redo disabled>重做</button>
       <button class="btn" type="button" data-download>下载草稿 JSON</button>
       <button class="btn" type="button" data-copy-stations>复制站点 YAML</button>
       <button class="btn" type="button" data-copy-lines>复制线路 YAML</button>
@@ -58,7 +60,7 @@
         <p class="kicker">INSPECTOR</p>
         <h2>选择图上的元素</h2>
         <p>点击车站圆点或站名，修改坐标、标签偏移和所属线路。</p>
-        <p>点击线路后，右侧进入线路编辑：按分段选择、调弯曲度、插入节点，或改所属车站。</p>
+        <p>点击线路后，右侧进入线路编辑：单选或 Ctrl/Shift 多选分段，统一调弯曲度。</p>
         <p class="empty__hint">刷新页面会回到载入时的状态。重要修改先下载 JSON。</p>
       </div>
 
@@ -106,7 +108,11 @@
 
         <div class="section-head">
           <span>分段</span>
-          <span data-segment-count></span>
+          <span class="section-tools">
+            <button class="mini-btn" type="button" data-select-all>全选本线</button>
+            <button class="mini-btn" type="button" data-select-none>取消多选</button>
+            <span data-segment-count></span>
+          </span>
         </div>
         <div class="segment-list" data-segment-list></div>
 
@@ -121,7 +127,8 @@
           </label>
 
           <div class="btn-row">
-            <button class="btn" type="button" data-segment-straight>拉直这一段</button>
+            <button class="btn" type="button" data-segment-straight>拉直所选</button>
+            <button class="btn" type="button" data-segment-reverse>反向弯曲</button>
             <button class="btn" type="button" data-segment-insert>在此段插入节点</button>
           </div>
         </div>
@@ -148,7 +155,7 @@
           <button class="btn" type="button" data-copy-line>复制此线 YAML</button>
           <button class="btn" type="button" data-flatten-line hidden>转为可编辑路径</button>
         </div>
-        <p class="hint" data-line-hint>点击图上任意线段选中，再在右侧调整弯曲度；拖动图上的圆形手柄也可以直接改弧度。</p>
+        <p class="hint" data-line-hint>点击线段选择；Ctrl/⌘ 点击加选，Shift 点击连选。多选后可统一调弯曲度、拉直或反向；插入节点需要单选一段。</p>
       </div>
     </aside>
   </div>

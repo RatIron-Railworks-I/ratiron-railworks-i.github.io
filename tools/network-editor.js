@@ -37,9 +37,14 @@
     segmentCurve: document.querySelector('[data-segment-curve]'),
     segmentValue: document.querySelector('[data-segment-value]'),
     segmentStraight: document.querySelector('[data-segment-straight]'),
+    segmentReverse: document.querySelector('[data-segment-reverse]'),
     segmentInsert: document.querySelector('[data-segment-insert]'),
+    selectAllSegments: document.querySelector('[data-select-all]'),
+    selectNoneSegments: document.querySelector('[data-select-none]'),
     nodeList: document.querySelector('[data-node-list]'),
     nodeCount: document.querySelector('[data-node-count]'),
+    undo: document.querySelector('[data-undo]'),
+    redo: document.querySelector('[data-redo]'),
     rebuildLine: document.querySelector('[data-rebuild-line]'),
     flattenLine: document.querySelector('[data-flatten-line]'),
     applyLinePath: document.querySelector('[data-apply-line-path]'),
@@ -56,11 +61,132 @@
   var state = { lines: [], stations: [], updated: '', initial: null };
   var selected = null;
   var drag = null;
+  var history = { undo: [], redo: [], limit: 80 };
+  var curveGestureActive = false;
 
   function setStatus(text, isError) {
     if (!els.status) return;
     els.status.textContent = text;
     els.status.classList.toggle('is-error', Boolean(isError));
+  }
+
+  function snapshotState() {
+    return JSON.stringify({
+      lines: state.lines,
+      stations: state.stations,
+      updated: state.updated
+    });
+  }
+
+  function cloneSelection() {
+    return selected ? JSON.parse(JSON.stringify(selected)) : null;
+  }
+
+  function restoreSnapshot(snapshot, selection) {
+    var data = JSON.parse(snapshot);
+    state.lines = data.lines;
+    state.stations = data.stations;
+    state.updated = data.updated;
+    selected = selection ? JSON.parse(JSON.stringify(selection)) : null;
+    drag = null;
+    curveGestureActive = false;
+    render();
+    updateHistoryButtons();
+  }
+
+  function updateHistoryButtons() {
+    if (els.undo) els.undo.disabled = history.undo.length === 0;
+    if (els.redo) els.redo.disabled = history.redo.length === 0;
+  }
+
+  function pushHistory(label) {
+    if (!state.lines.length) return;
+    history.undo.push({ label: label, snapshot: snapshotState(), selection: cloneSelection() });
+    if (history.undo.length > history.limit) history.undo.shift();
+    history.redo = [];
+    updateHistoryButtons();
+  }
+
+  function undo() {
+    if (!history.undo.length) return;
+    var entry = history.undo.pop();
+    history.redo.push({ label: entry.label, snapshot: snapshotState(), selection: cloneSelection() });
+    restoreSnapshot(entry.snapshot, entry.selection);
+    setStatus('已撤销：' + entry.label);
+  }
+
+  function redo() {
+    if (!history.redo.length) return;
+    var entry = history.redo.pop();
+    history.undo.push({ label: entry.label, snapshot: snapshotState(), selection: cloneSelection() });
+    restoreSnapshot(entry.snapshot, entry.selection);
+    setStatus('已重做：' + entry.label);
+  }
+
+  function getSelectedSegments() {
+    if (!selected || selected.type !== 'line') return [];
+    var line = findLine(selected.id);
+    if (!line) return [];
+    var parsed = parseEditablePath(line.path);
+    if (!parsed.ok) return [];
+    var max = parsed.points.length - 2;
+    var list = Array.isArray(selected.segments) ? selected.segments : (selected.segment == null ? [] : [selected.segment]);
+    return list.filter(function (index, position) {
+      return Number.isInteger(index) && index >= 0 && index <= max && list.indexOf(index) === position;
+    }).sort(function (a, b) { return a - b; });
+  }
+
+  function setLineSelection(lineId, segments, primary, anchor) {
+    curveGestureActive = false;
+    var line = findLine(lineId);
+    if (!line) return;
+    var parsed = parseEditablePath(line.path);
+    if (!parsed.ok) {
+      selected = { type: 'line', id: lineId, segment: null, segments: [] };
+      return;
+    }
+    var max = parsed.points.length - 2;
+    var clean = [];
+    (segments || []).forEach(function (index) {
+      var value = Number(index);
+      if (Number.isInteger(value) && value >= 0 && value <= max && clean.indexOf(value) === -1) clean.push(value);
+    });
+    clean.sort(function (a, b) { return a - b; });
+    if (!clean.length) clean.push(0);
+    var main = clean.indexOf(primary) === -1 ? clean[clean.length - 1] : primary;
+    selected = {
+      type: 'line',
+      id: lineId,
+      segment: main,
+      segments: clean,
+      anchor: anchor == null ? main : anchor
+    };
+  }
+
+  function selectSegmentFromEvent(lineId, index, event) {
+    curveGestureActive = false;
+    var additive = event && (event.ctrlKey || event.metaKey);
+    var range = event && event.shiftKey;
+    var current = getSelectedSegments();
+    var sameLine = selected && selected.type === 'line' && selected.id === lineId;
+    if (range && sameLine && current.length) {
+      var anchor = selected.anchor == null ? current[0] : selected.anchor;
+      var start = Math.min(anchor, index);
+      var end = Math.max(anchor, index);
+      var list = [];
+      for (var i = start; i <= end; i += 1) list.push(i);
+      setLineSelection(lineId, list, index, anchor);
+      return;
+    }
+    if (additive && sameLine) {
+      var next = current.slice();
+      var at = next.indexOf(index);
+      if (at === -1) next.push(index);
+      else if (next.length > 1) next.splice(at, 1);
+      setLineSelection(lineId, next, index, selected.anchor);
+      return;
+    }
+    setLineSelection(lineId, [index], index, index);
   }
 
   function svgEl(name, attrs) {
@@ -457,6 +583,9 @@
     state.initial = clone(normalized);
     selected = null;
     drag = null;
+    history.undo = [];
+    history.redo = [];
+    updateHistoryButtons();
     render();
     setStatus('已载入 ' + state.lines.length + ' 条线路 / ' + state.stations.length + ' 座车站 · ' + source);
   }
@@ -513,14 +642,17 @@
         class: 'map-line' + (isSelected ? ' is-selected' : ''),
         'pointer-events': 'none'
       }));
-      if (isSelected && parsed.ok && selected.segment != null && parsed.points[selected.segment + 1]) {
-        group.appendChild(svgEl('path', {
-          d: segmentPath(parsed.points[selected.segment], parsed.points[selected.segment + 1], parsed.curves[selected.segment]),
-          fill: 'none', stroke: line.color || '#b54831',
-          'stroke-width': 12, 'stroke-opacity': '.24',
-          'stroke-linecap': 'round', 'pointer-events': 'none',
-          class: 'segment-highlight'
-        }));
+      if (isSelected && parsed.ok) {
+        getSelectedSegments().forEach(function (index) {
+          if (!parsed.points[index + 1]) return;
+          group.appendChild(svgEl('path', {
+            d: segmentPath(parsed.points[index], parsed.points[index + 1], parsed.curves[index]),
+            fill: 'none', stroke: line.color || '#b54831',
+            'stroke-width': 12, 'stroke-opacity': '.24',
+            'stroke-linecap': 'round', 'pointer-events': 'none',
+            class: 'segment-highlight'
+          }));
+        });
       }
       if (parsed.ok) {
         for (var i = 0; i < parsed.points.length - 1; i += 1) {
@@ -690,8 +822,17 @@
     if (els.linePanel) els.linePanel.hidden = false;
     var parsed = parseEditablePath(line.path);
     if (parsed.ok) {
-      if (selected.segment == null || selected.segment < 0 || selected.segment >= parsed.points.length - 1) {
-        selected.segment = 0;
+      var currentSegments = getSelectedSegments();
+      if (!currentSegments.length) {
+        setLineSelection(line.id, [0], 0, 0);
+      } else {
+        selected.segments = currentSegments;
+        if (selected.segment == null || currentSegments.indexOf(selected.segment) === -1) {
+          selected.segment = currentSegments[currentSegments.length - 1];
+        }
+        if (selected.anchor == null || currentSegments.indexOf(selected.anchor) === -1) {
+          selected.anchor = selected.segment;
+        }
       }
     } else {
       selected.segment = null;
@@ -768,18 +909,19 @@
       return;
     }
     var count = parsed.points.length - 1;
+    var selectedIndexes = getSelectedSegments();
     if (els.segmentCount) els.segmentCount.textContent = count + ' 段';
     for (var i = 0; i < count; i += 1) {
       var row = document.createElement('button');
       row.type = 'button';
-      row.className = 'segment-row' + (selected.segment === i ? ' is-selected' : '');
+      row.className = 'segment-row' + (selectedIndexes.indexOf(i) !== -1 ? ' is-selected' : '');
       row.setAttribute('data-segment-row', i);
       row.innerHTML = '<span class="segment-row__index">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<span class="segment-row__name">' + nodeLabel(parsed.points[i], i) + ' → ' + nodeLabel(parsed.points[i + 1], i + 1) + '</span>' +
         '<span class="segment-row__curve">' + curveLabel(parsed.curves[i] || 0) + '</span>';
       row.addEventListener('click', function (index) {
-        return function () {
-          selected = { type: 'line', id: line.id, segment: index };
+        return function (event) {
+          selectSegmentFromEvent(line.id, index, event);
           render();
         };
       }(i));
@@ -789,22 +931,33 @@
 
   function renderSegmentEditor(line, parsed) {
     if (!els.segmentEditor) return;
-    if (!parsed.ok || selected.segment == null || !parsed.points[selected.segment + 1]) {
+    var indexes = getSelectedSegments();
+    if (!parsed.ok || !indexes.length) {
       els.segmentEditor.hidden = true;
       return;
     }
     els.segmentEditor.hidden = false;
-    var index = selected.segment;
-    var curve = parsed.curves[index] || 0;
+    var primary = selected.segment == null || indexes.indexOf(selected.segment) === -1 ? indexes[indexes.length - 1] : selected.segment;
+    var curves = indexes.map(function (index) { return parsed.curves[index] || 0; });
+    var first = curves[0];
+    var mixed = curves.some(function (value) { return Math.abs(value - first) > 0.004; });
+    var percent = mixed ? 0 : Math.round(Math.max(-1, Math.min(1, first)) * 100);
     if (els.segmentTitle) {
-      els.segmentTitle.textContent = (index + 1) + '. ' + nodeLabel(parsed.points[index], index) + ' → ' + nodeLabel(parsed.points[index + 1], index + 1);
+      els.segmentTitle.textContent = indexes.length === 1
+        ? (primary + 1) + '. ' + nodeLabel(parsed.points[primary], primary) + ' → ' + nodeLabel(parsed.points[primary + 1], primary + 1)
+        : '已选 ' + indexes.length + ' 段';
     }
     if (els.segmentMeta) {
-      els.segmentMeta.textContent = '节点 ' + (index + 1) + ' → ' + (index + 2) + ' · ' + (Math.abs(curve) < 0.004 ? '直线段' : '曲线段');
+      els.segmentMeta.textContent = indexes.length === 1
+        ? '节点 ' + (primary + 1) + ' → ' + (primary + 2) + ' · ' + (Math.abs(first) < 0.004 ? '直线段' : '曲线段')
+        : '第 ' + String(indexes[0] + 1).padStart(2, '0') + '–' + String(indexes[indexes.length - 1] + 1).padStart(2, '0') + ' 段 · ' + (mixed ? '弯曲度混合' : curveLabel(first));
     }
-    var percent = Math.round(Math.max(-1, Math.min(1, curve)) * 100);
     if (els.segmentCurve) els.segmentCurve.value = percent;
-    if (els.segmentValue) els.segmentValue.textContent = percent + '%';
+    if (els.segmentValue) els.segmentValue.textContent = mixed ? '混合' : percent + '%';
+    if (els.segmentInsert) {
+      els.segmentInsert.disabled = indexes.length !== 1;
+      els.segmentInsert.title = indexes.length === 1 ? '在当前段中点插入一个节点' : '多选时请先缩成一段再插入节点';
+    }
   }
 
   function renderNodeList(line, parsed) {
@@ -952,6 +1105,7 @@
   }
 
   function toggleStationLine(station, line, on) {
+    pushHistory('调整站点线路');
     if (on) {
       if ((station.lines || []).indexOf(line.id) === -1) station.lines.push(line.id);
       if ((line.stations || []).indexOf(station.id) === -1) {
@@ -999,7 +1153,8 @@
       y: Number(station.map.y),
       dx: Number(station.map.label_dx || 0),
       dy: Number(station.map.label_dy || 0),
-      moved: false
+      moved: false,
+      history: false
     };
     render();
   }
@@ -1011,9 +1166,13 @@
     if (!line) return;
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok || !parsed.points[index]) return;
-    var segment = selected && selected.type === 'line' && selected.id === lineId && selected.segment != null ? selected.segment : 0;
-    if (segment >= parsed.points.length - 1) segment = parsed.points.length - 2;
-    selected = { type: 'line', id: lineId, segment: segment };
+    var indexes = getSelectedSegments();
+    var max = parsed.points.length - 2;
+    if (!indexes.length) indexes = [Math.max(0, Math.min(index, max))];
+    var primary = selected && selected.type === 'line' && selected.id === lineId && selected.segment != null ? selected.segment : indexes[0];
+    if (indexes.indexOf(primary) === -1) primary = indexes[0];
+    var anchor = selected && selected.type === 'line' && selected.id === lineId && selected.anchor != null ? selected.anchor : primary;
+    selected = { type: 'line', id: lineId, segment: primary, segments: indexes, anchor: anchor };
     var point = toSvgPoint(event);
     drag = {
       type: 'bend',
@@ -1022,7 +1181,8 @@
       start: point,
       x: Number(parsed.points[index].x),
       y: Number(parsed.points[index].y),
-      moved: false
+      moved: false,
+      history: false
     };
     render();
   }
@@ -1040,7 +1200,7 @@
     var dy = b.y - a.y;
     var length = Math.sqrt(dx * dx + dy * dy);
     if (length < 0.0001) return;
-    selected = { type: 'line', id: lineId, segment: index };
+    setLineSelection(lineId, [index], index, index);
     drag = {
       type: 'curve',
       lineId: lineId,
@@ -1048,7 +1208,8 @@
       mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
       normal: { x: -dy / length, y: dx / length },
       length: length,
-      moved: false
+      moved: false,
+      history: false
     };
     render();
   }
@@ -1067,10 +1228,12 @@
       setStatus('至少保留两个节点。', true);
       return;
     }
+    pushHistory('删除节点');
     removeGeometryPoint(parsed.points, parsed.curves, index);
     line.path = pathFromGeometry(parsed.points, parsed.curves);
     if (selected && selected.type === 'line' && selected.id === line.id) {
-      selected.segment = Math.max(0, Math.min(selected.segment == null ? 0 : selected.segment, parsed.points.length - 2));
+      var next = Math.max(0, Math.min(index, parsed.points.length - 2));
+      setLineSelection(line.id, [next], next, next);
     }
     render();
     setStatus('已删除节点。');
@@ -1079,20 +1242,34 @@
   function insertNodeAtSegment(line, index) {
     var parsed = parseEditablePath(line.path);
     if (!parsed.ok || !parsed.points[index] || !parsed.points[index + 1]) return false;
+    pushHistory('插入节点');
     var split = splitSegmentGeometry(parsed.points[index], parsed.points[index + 1], parsed.curves[index] || 0);
     parsed.points.splice(index + 1, 0, { x: round(split.point.x), y: round(split.point.y) });
     parsed.curves.splice(index, 1, split.first, split.second);
     line.path = pathFromGeometry(parsed.points, parsed.curves);
-    selected = { type: 'line', id: line.id, segment: index };
+    setLineSelection(line.id, [index], index, index);
     render();
     setStatus('已在本段插入节点，可继续拖动或调弯曲度。');
     return true;
   }
 
-  function setSegmentCurve(line, index, percent) {
+  function applyCurves(line, indexes, percent) {
     var parsed = parseEditablePath(line.path);
-    if (!parsed.ok || !parsed.points[index + 1]) return;
-    parsed.curves[index] = Math.max(-1, Math.min(1, Number(percent) / 100));
+    if (!parsed.ok) return;
+    var curve = Math.max(-1, Math.min(1, Number(percent) / 100));
+    indexes.forEach(function (index) {
+      if (parsed.points[index + 1]) parsed.curves[index] = curve;
+    });
+    line.path = pathFromGeometry(parsed.points, parsed.curves);
+    render();
+  }
+
+  function reverseCurves(line, indexes) {
+    var parsed = parseEditablePath(line.path);
+    if (!parsed.ok) return;
+    indexes.forEach(function (index) {
+      if (parsed.points[index + 1]) parsed.curves[index] = -(parsed.curves[index] || 0);
+    });
     line.path = pathFromGeometry(parsed.points, parsed.curves);
     render();
   }
@@ -1109,6 +1286,10 @@
   function onPointerMove(event) {
     if (!drag) return;
     var point = toSvgPoint(event);
+    if (!drag.history) {
+      pushHistory(drag.type === 'curve' ? '调整线段弧度' : (drag.type === 'bend' ? '移动弯点' : '移动车站'));
+      drag.history = true;
+    }
     if (drag.type === 'station' || drag.type === 'label') {
       var station = findStation(drag.id);
       if (!station) return;
@@ -1168,18 +1349,18 @@
 
     var segmentHit = event.target.closest('[data-segment-hit]');
     if (segmentHit) {
-      selected = {
-        type: 'line',
-        id: segmentHit.getAttribute('data-segment-line'),
-        segment: Number(segmentHit.getAttribute('data-segment-hit'))
-      };
+      selectSegmentFromEvent(
+        segmentHit.getAttribute('data-segment-line'),
+        Number(segmentHit.getAttribute('data-segment-hit')),
+        event
+      );
       render();
       return;
     }
 
     var lineHit = event.target.closest('[data-line-hit]');
     if (lineHit) {
-      selected = { type: 'line', id: lineHit.getAttribute('data-line-hit'), segment: 0 };
+      setLineSelection(lineHit.getAttribute('data-line-hit'), [0], 0, 0);
       render();
       return;
     }
@@ -1208,9 +1389,35 @@
   document.addEventListener('pointercancel', endDrag);
 
   document.addEventListener('keydown', function (event) {
+    var mod = event.ctrlKey || event.metaKey;
+    if (mod && event.key.toLowerCase() === 'z') {
+      event.preventDefault();
+      if (event.shiftKey) redo();
+      else undo();
+      return;
+    }
+    if (mod && event.key.toLowerCase() === 'y') {
+      event.preventDefault();
+      redo();
+      return;
+    }
+    if (mod && event.key.toLowerCase() === 'a' && selected && selected.type === 'line') {
+      event.preventDefault();
+      var line = findLine(selected.id);
+      if (!line) return;
+      var parsed = parseEditablePath(line.path);
+      if (!parsed.ok) return;
+      var all = [];
+      for (var i = 0; i < parsed.points.length - 1; i += 1) all.push(i);
+      setLineSelection(line.id, all, all[0], all[0]);
+      render();
+      setStatus('已选中本线全部 ' + all.length + ' 段。');
+      return;
+    }
     if (event.key === 'Escape') {
       selected = null;
       drag = null;
+      curveGestureActive = false;
       render();
       setStatus('已取消选择。');
     }
@@ -1226,6 +1433,7 @@
       if (!station) return;
       var value = parseFloat(input.value);
       if (!isFinite(value)) return;
+      pushHistory('修改车站字段');
       callback(station, value);
       render();
     });
@@ -1244,7 +1452,10 @@
     els.stationAnchor.addEventListener('change', function () {
       if (!selected || selected.type !== 'station') return;
       var station = findStation(selected.id);
-      if (station) station.map.anchor = els.stationAnchor.value;
+      if (station) {
+        pushHistory('修改站名方向');
+        station.map.anchor = els.stationAnchor.value;
+      }
       render();
     });
   }
@@ -1259,7 +1470,9 @@
         setStatus('路径需要以 M x y 开头。', true);
         return;
       }
+      pushHistory('应用手写路径');
       line.path = value;
+      setLineSelection(line.id, [0], 0, 0);
       render();
       setStatus(parseEditablePath(value).ok ? '已应用手写路径。' : '已应用路径；当前路径暂不支持分段编辑。');
     });
@@ -1267,35 +1480,90 @@
 
   if (els.segmentCurve) {
     els.segmentCurve.addEventListener('input', function () {
-      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      if (!selected || selected.type !== 'line') return;
+      var indexes = getSelectedSegments();
+      if (!indexes.length) return;
+      if (!curveGestureActive) {
+        pushHistory('调整线段弧度');
+        curveGestureActive = true;
+      }
       var line = findLine(selected.id);
-      if (line) setSegmentCurve(line, selected.segment, els.segmentCurve.value);
+      if (line) applyCurves(line, indexes, els.segmentCurve.value);
+    });
+    els.segmentCurve.addEventListener('change', function () {
+      curveGestureActive = false;
+      setStatus(getSelectedSegments().length > 1 ? '已批量调整所选线段的弯曲度。' : '线段弧度已调整。');
     });
   }
 
   if (els.segmentStraight) {
     els.segmentStraight.addEventListener('click', function () {
-      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      var indexes = getSelectedSegments();
+      if (!indexes.length) return;
       var line = findLine(selected.id);
       if (!line) return;
-      setSegmentCurve(line, selected.segment, 0);
-      setStatus('本段已拉直。');
+      pushHistory('拉直线段');
+      applyCurves(line, indexes, 0);
+      setStatus(indexes.length > 1 ? '已拉直所选 ' + indexes.length + ' 段。' : '本段已拉直。');
+    });
+  }
+
+  if (els.segmentReverse) {
+    els.segmentReverse.addEventListener('click', function () {
+      var indexes = getSelectedSegments();
+      if (!indexes.length) return;
+      var line = findLine(selected.id);
+      if (!line) return;
+      pushHistory('反向弯曲');
+      reverseCurves(line, indexes);
+      setStatus('已反向所选线段的弯曲方向。');
     });
   }
 
   if (els.segmentInsert) {
     els.segmentInsert.addEventListener('click', function () {
-      if (!selected || selected.type !== 'line' || selected.segment == null) return;
+      var indexes = getSelectedSegments();
+      if (indexes.length !== 1) {
+        setStatus('插入节点一次只能处理一段，请先单选。', true);
+        return;
+      }
       var line = findLine(selected.id);
-      if (line) insertNodeAtSegment(line, selected.segment);
+      if (line) insertNodeAtSegment(line, indexes[0]);
     });
   }
+
+  if (els.selectAllSegments) {
+    els.selectAllSegments.addEventListener('click', function () {
+      if (!selected || selected.type !== 'line') return;
+      var line = findLine(selected.id);
+      if (!line) return;
+      var parsed = parseEditablePath(line.path);
+      if (!parsed.ok) return;
+      var all = [];
+      for (var i = 0; i < parsed.points.length - 1; i += 1) all.push(i);
+      setLineSelection(line.id, all, all[0], all[0]);
+      render();
+      setStatus('已选中本线全部 ' + all.length + ' 段。');
+    });
+  }
+
+  if (els.selectNoneSegments) {
+    els.selectNoneSegments.addEventListener('click', function () {
+      if (!selected || selected.type !== 'line') return;
+      setLineSelection(selected.id, [0], 0, 0);
+      render();
+      setStatus('已取消多选，保留第 1 段。');
+    });
+  }
+
+  if (els.undo) els.undo.addEventListener('click', undo);
+  if (els.redo) els.redo.addEventListener('click', redo);
 
   if (els.lineSelect) {
     els.lineSelect.addEventListener('change', function () {
       var line = findLine(els.lineSelect.value);
       if (!line) return;
-      selected = { type: 'line', id: line.id, segment: 0 };
+      setLineSelection(line.id, [0], 0, 0);
       render();
       setStatus('已切换到 ' + line.name + '。');
     });
@@ -1314,7 +1582,9 @@
         setStatus('该线少于两座车站，仍需手写 path。', true);
         return;
       }
+      pushHistory('按站序重建');
       line.path = pathFromPoints(points);
+      setLineSelection(line.id, [0], 0, 0);
       render();
       setStatus('已按站序重建直线，原有弧度和弯点已清除。');
     });
@@ -1331,7 +1601,9 @@
         return;
       }
       if (!window.confirm('转换后路径会变成折线，可以按段调弯曲度。继续吗？')) return;
+      pushHistory('转换路径');
       line.path = pathFromPoints(points);
+      setLineSelection(line.id, [0], 0, 0);
       render();
       setStatus('已转为可编辑折线。现在可以按线段调弯曲度。');
     });
@@ -1581,6 +1853,7 @@
         map: { x: x, y: y, label_dx: 16, label_dy: -12, anchor: 'start' },
         isNew: true
       };
+      pushHistory('新增车站');
       state.stations.push(station);
       if ((line.stations || []).indexOf(id) === -1) line.stations.push(id);
       addStationToLineGeometry(line, station);
@@ -1596,6 +1869,7 @@
       var station = findStation(selected.id);
       if (!station || !station.isNew) return;
       if (!window.confirm('从草稿移除 ' + station.name + '？')) return;
+      pushHistory('删除车站');
       var map = { x: station.map.x, y: station.map.y };
       state.stations = state.stations.filter(function (item) { return item.id !== station.id; });
       state.lines.forEach(function (line) {
@@ -1626,6 +1900,9 @@
       state.updated = copy.updated;
       selected = null;
       drag = null;
+      history.undo = [];
+      history.redo = [];
+      updateHistoryButtons();
       render();
       setStatus('已重置到载入时的状态。');
     });

@@ -154,6 +154,25 @@ button, input, select, textarea { font: inherit; }
 .btn--block { display: block; width: 100%; margin-top: 0.55rem; }
 
 .btn[hidden] { display: none !important; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.mini-btn {
+  padding: 0.16rem 0.34rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+
+.mini-btn:hover { border-color: var(--line-strong); color: var(--rust); }
+
+.section-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
 

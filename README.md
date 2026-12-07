@@ -255,7 +255,7 @@ description: 页面描述。
 ### 10. 工具页
 
 - **乘车指南**：`guide.md` 是正文，`_layouts/guide.html` 提供计算器外壳，`assets/js/guide.js` 负责前端寻路。
-- **路网工作台**：不在站点内，直接双击 `tools/network-editor.html` 打开。选中线路后在右侧按分段调弯曲度、插入或删除节点，也可拖动站点/标签、调整站点所属线路，导出 JSON 或复制 YAML；只改浏览器内的草稿，不会写服务器。`tools/` 已在 `_config.yml` 中排除，不会部署。
+- **路网工作台**：不在站点内，直接双击 `tools/network-editor.html` 打开。选中线路后在右侧按分段编辑：支持 Ctrl/⌘ 加选、Shift 连选、批量调弯曲度、拉直/反向、插入或删除节点，以及撤销/重做；也可拖动站点/标签、调整站点所属线路，导出 JSON 或复制 YAML。只改浏览器内的草稿，不会写服务器。`tools/` 已在 `_config.yml` 中排除，不会部署。
 - **工务手册**：`manual.md` 是正文，四张标准图在 `assets/images/manual/`，`_layouts/manual.html` 提供目录与版式。
 - **访客通行证**：`pass.md` 是说明，`_layouts/pass.html` 提供表单，`assets/js/pass.js` 用 Canvas 绘制并下载 PNG；右下角为随机生成的装饰条码，不编码个人信息。
 - **全站搜索**：索引由 `assets/data/search.json` 自动生成，`assets/js/search.js` 负责读取、过滤、键盘快捷键与结果渲染。新增内容集合时，记得把对应字段加进这个模板。
