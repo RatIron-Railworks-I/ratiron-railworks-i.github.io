@@ -576,7 +576,7 @@ ul, ol { margin: 0; padding: 0; }
 .intro-row__prose { max-width: 750px; }
 .intro-row__prose p { font-size: 1rem; line-height: 1.95; }
 .intro-row__prose p + p { margin-top: 1rem; }
-.intro-row__aside { padding: 1.2rem 0 0 1.7rem; border-left: 1px solid var(--line-strong); }
+.intro-row__aside { padding: 1.2rem 1.25rem 0 1.7rem; border-left: 1px solid var(--line-strong); }
 .intro-row__aside dl { margin-top: 1rem; }
 .intro-row__aside dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.52rem 0; border-bottom: 1px solid var(--line); }
 .intro-row__aside dt { color: var(--muted); font-size: 0.72rem; }
