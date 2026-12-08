@@ -3,6 +3,7 @@ layout: default
 ---
 {%- assign network = site.data.network -%}
 {%- assign lines = network.lines -%}
+{%- assign open_lines = lines | where: "status", "open" -%}
 {%- assign stations = site.stations | sort: "order" -%}
 {%- assign open_stations = stations | where: "status", "open" -%}
 {%- assign construction_stations = stations | where: "status", "construction" -%}
@@ -45,10 +46,10 @@ layout: default
       <div class="section-head section-head--compact">
         <div>
           <p class="eyebrow"><span class="eyebrow__num">L</span> LINES</p>
-          <h2 id="line-list-heading">四条线，四种速度<span class="title-mark">。</span></h2>
+          <h2 id="line-list-heading">一条线，还在图纸上<span class="title-mark">。</span></h2>
         </div>
         <div class="section-head__side">
-          <p>正线负责把人送到远处，货运支线负责把材料送回来。在建线路会先出现在图上，再慢慢变成可以坐的路。</p>
+          <p>一号线仍处于选线与设计阶段。它先以虚线出现在图上，等选线定稿、铺轨开始，才会慢慢变成可以坐的路。</p>
         </div>
       </div>
 
@@ -79,7 +80,7 @@ layout: default
       <div class="departure-panel__head">
         <div>
           <p class="eyebrow"><span class="eyebrow__num">D</span> DEPARTURES</p>
-          <h2 id="departure-heading">中央枢纽站 · 下一班</h2>
+          <h2 id="departure-heading">鼠道南站 · 下一班</h2>
         </div>
         <div class="departure-panel__clock">
           <span>本地时间</span>
@@ -92,6 +93,9 @@ layout: default
             <tr><th>线路</th><th>方向</th><th>下一班</th><th>首末班</th></tr>
           </thead>
           <tbody>
+            {%- if open_lines.size == 0 -%}
+            <tr><td colspan="4">暂无运营班次 · 一号线仍在设计中</td></tr>
+            {%- endif -%}
             {%- for line in lines -%}
               {%- if line.status != "open" -%}{%- continue -%}{%- endif -%}
               {%- for terminal in line.termini -%}
@@ -107,7 +111,7 @@ layout: default
           </tbody>
         </table>
       </div>
-      <p class="departure-note">按固定间隔推算的示意时刻，仅作乘车参考；实际发车以站台信号与值班员通知为准。二号线北延与环城联络线尚未启用，暂不列入出发板。</p>
+      <p class="departure-note">按固定间隔推算的示意时刻，仅作乘车参考；实际发车以站台信号与值班员通知为准。一号线仍在设计中，鼠道南站暂不办理乘降，出发板暂无班次。</p>
     </section>
 
     <section class="station-section" aria-labelledby="station-heading">
@@ -117,17 +121,17 @@ layout: default
           <h2 id="station-heading">沿线车站<span class="title-mark">。</span></h2>
         </div>
         <div class="section-head__side">
-          <p>已启用的 {{ open_stations.size }} 座，正在建设的 {{ construction_stations.size }} 座。每一座都有自己的站台长度和风。</p>
+          <p>已完工的 {{ open_stations.size }} 座，正在设计的 {{ construction_stations.size }} 座。每一座都有自己的站台长度和风。</p>
           <a class="text-link" href="{{ '/guide/' | relative_url }}">第一次坐？看乘车指南 <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
       <div class="station-group">
-        <h3 class="station-group__title"><span></span>已启用 <em>{{ open_stations.size }}</em></h3>
+        <h3 class="station-group__title"><span></span>已完工 <em>{{ open_stations.size }}</em></h3>
         <div class="station-grid">
           {%- for station in open_stations -%}
           <a class="station-card" href="{{ station.url | relative_url }}">
-            <header><span>{{ station.code }}</span><span class="station-card__status">运营中</span></header>
+            <header><span>{{ station.code }}</span><span class="station-card__status">{{ station.status_text | default: "运营中" }}</span></header>
             <h4>{{ station.title }}<small>{{ station.title_en }}</small></h4>
             <p>{{ station.summary | truncate: 56 }}</p>
             <footer>
@@ -141,6 +145,7 @@ layout: default
         </div>
       </div>
 
+      {%- if construction_stations.size > 0 -%}
       <div class="station-group station-group--construction">
         <h3 class="station-group__title"><span></span>在建 / 未启用 <em>{{ construction_stations.size }}</em></h3>
         <div class="station-grid">
@@ -159,6 +164,7 @@ layout: default
           {%- endfor -%}
         </div>
       </div>
+      {%- endif -%}
     </section>
   </div>
 </div>

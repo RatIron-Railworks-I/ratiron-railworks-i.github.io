@@ -56,7 +56,7 @@ layout: default
       </div>
       <a class="map-link" href="{{ '/network/' | relative_url }}">查看完整路网与车站 <span aria-hidden="true">→</span></a>
       <div class="hero-stamp" aria-hidden="true">
-        <span>在建</span>
+        <span>设计</span>
         <strong>{{ ongoing.size | prepend: "0" | slice: -2, 2 }}</strong>
         <small>PROJECTS<br>IN PROGRESS</small>
       </div>
@@ -74,7 +74,7 @@ layout: default
         <dd><strong>{{ completed.size }}</strong><span>项</span></dd>
       </div>
       <div>
-        <dt>在建工程</dt>
+        <dt>设计中工程</dt>
         <dd><strong>{{ ongoing.size }}</strong><span>项</span></dd>
       </div>
       <div>
@@ -94,7 +94,7 @@ layout: default
         <h2>轨道正在延伸<span class="title-mark">。</span></h2>
       </div>
       <div class="section-head__side">
-        <p>从第一条双线正线，到正在合龙的云海高架。每一项工程都留下图纸、里程与一段可以走回去的路。</p>
+        <p>从已经完工的鼠道南站，到仍在图纸上的一号线。每一项工程都留下选址理由、设计条件与一段可以走回去的路。</p>
         <a class="text-link" href="{{ '/projects/' | relative_url }}">查看全部工程 <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -142,11 +142,11 @@ layout: default
     <div class="manifesto__title">
       <p class="eyebrow"><span class="eyebrow__num">03</span> THE GUILD</p>
       <h2>一间公会，<br>也是一支工程队。</h2>
-      <p class="manifesto__stamp">CENTRAL PLAIN<br>FIELD OFFICE<br>EST. 2023</p>
+      <p class="manifesto__stamp">SHUTIENAN<br>FIELD OFFICE<br>EST. 2026</p>
     </div>
     <div class="manifesto__body">
       <p class="manifesto__lead">我们不把铁路只当作交通工具。它是一条被认真画出来的线，穿过地形、资源和人的作息，最后变成服务器里大家都愿意绕路去坐的一班车。</p>
-      <p>鼠铁一局由规划、工程、技术、建筑与运营五个专业组组成。有人负责在山里找一条坡度合适的线，有人负责把桥墩落到河床上，也有人只在夜里调一盏站台灯。</p>
+      <p>鼠铁一局按规划、工程、技术、建筑与运营五个方向组织。有人负责在山里找一条坡度合适的线，有人负责把桥墩落到河床上，也有人只在夜里调一盏站台灯。</p>
       <ol class="process-list">
         <li>
           <span>01</span>
@@ -201,7 +201,7 @@ layout: default
       <h2>铺轨的人，<br>也负责把故事留下。</h2>
     </div>
     <div class="roster-teaser__body">
-      <p>{{ members.size }} 位在册成员，分散在五个专业组。有人在工地上量坡度，有人守着信号楼，也有人把每一次通车写进档案。</p>
+      <p>{{ members.size }} 位在册成员，分布在规划、工程、技术、建筑与运营等方向。有人在工地上量坡度，有人守着信号楼，也有人把每一次通车写进档案。</p>
       <ul class="roster-teaser__list">
         {%- for member in members limit: 4 -%}
         <li>

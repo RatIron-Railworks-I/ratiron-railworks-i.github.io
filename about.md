@@ -8,15 +8,15 @@ section_no: "05"
 eyebrow: "GUILD HANDBOOK / 公会手册"
 lead: 我们是一间在 Minecraft 里修铁路的公会。把地形读成图纸，把图纸铺成可以坐的线路，也把沿途的风景和人认真记住。
 aside: "鼠是老鼠的鼠\n铁是铁路的铁。"
-description: 鼠铁轨道工程一局公会介绍：名字的来处、五个专业组、工作方法、工程标准与加入方式。
+description: 鼠铁轨道工程一局公会介绍：名字的来处、专业方向、工作方法、工程标准与加入方式。
 ---
 
-<p class="about-lede">鼠铁轨道工程一局（RatIron Railworks I）成立于 2023 年，驻地在中央平原的中央枢纽站。我们是一群喜欢铁路、地形和把东西认真做完的玩家。服务器没有给我们一条现成的线路，我们就自己画一条。</p>
+<p class="about-lede">鼠铁轨道工程一局（RatIron Railworks I）成立于 2026 年，驻地鼠道南站。我们是一群喜欢铁路、地形和把东西认真做完的玩家。服务器没有给我们一条现成的线路，我们就自己画一条。</p>
 
 <div class="about-stats" aria-label="公会数据">
-  <div><strong>2023</strong><span>成立年份</span></div>
-  <div><strong>42.8<small>km</small></strong><span>在营正线</span></div>
-  <div><strong>9</strong><span>名在册成员</span></div>
+  <div><strong>2026</strong><span>成立年份</span></div>
+  <div><strong>0.0<small>km</small></strong><span>在营正线</span></div>
+  <div><strong>7</strong><span>名在册成员</span></div>
   <div><strong>5</strong><span>个专业组</span></div>
 </div>
 
@@ -101,9 +101,9 @@ description: 鼠铁轨道工程一局公会介绍：名字的来处、五个专�
 
 <p class="section-note">以下是鼠铁内部使用的常规做法，具体工点会按现场条件调整。</p>
 
-- **轨距**：正线单线 1 格；双线区间中心距 5 格，留出安全与检修空间。
+- **轨距**：发车与到车各独立三线；当中可自由隔断，需留出安全与检修空间。
 - **净空**：新建隧道与桥下净空以矿车通行不碰头为底线，重要区段适当加高。
-- **站距**：平原段常规 500—800 格一站；山区与景观段按视线和坡度设置会让点。
+- **站距**：平原段按建筑群密度自由设点；景观段按视线和坡度设置会让点。
 - **信号**：双线区间采用红石闭塞；道岔、站场与单线会让段必须联锁。
 - **材料**：石材、木材与金属件尽量就地取材，但结构主材统一，方便后期维护。
 - **景观**：路基两侧保留原有树种；站房照明以暖光为主，夜间不淹没星空。

@@ -78,5 +78,5 @@ description: 鼠铁工务手册：轨道断面、隧道净空、站台标准与�
 
 <div class="manual-signoff">
   <span>RATIRON RAILWORKS I / ENGINEERING MANUAL</span>
-  <span>REV. 2026.12 · 中央平原工务所</span>
+  <span>REV. 2026.12 · 鼠道南站工务所</span>
 </div>

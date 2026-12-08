@@ -4,10 +4,10 @@ title: 工务日志
 title_en: Works Log
 nav: log
 permalink: /log/
-section_no: "07"
+section_no: "01"
 eyebrow: "WORKS LOG / 工务所记录"
 lead: 线路不是一次性完成的。这里按月份记录铺轨、合龙、贯通和通车，也记录那些没有仪式的普通工作日。
-aside: "07 则记录\n从 2025.07 到 2026.12，仍在续写。"
+aside: "1 则记录\n从 2026.12 到 未来，仍在续写。"
 description: 鼠铁轨道工程一局工务日志：工程进度、节点、通车与现场记录。
 ---
 

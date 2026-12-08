@@ -3,7 +3,8 @@ layout: default
 ---
 {%- assign is_completed = false -%}
 {%- if page.status == "completed" -%}{%- assign is_completed = true -%}{%- endif -%}
-{%- assign status_text = "在建" -%}{%- if is_completed -%}{%- assign status_text = "已完工" -%}{%- endif -%}
+{%- assign status_text = page.status_text | default: "在建" -%}
+{%- if is_completed -%}{%- assign status_text = page.status_text | default: "已完工" -%}{%- endif -%}
 
 <section class="project-hero">
   <div class="container">

@@ -8,90 +8,18 @@ lines:
     name: 鼠铁一号线
     name_en: RatIron Line 1
     color: "#b54831"
-    status: open
-    status_text: 运营中
-    kind: 客运正线
-    path: "M120 650 L230 600 L340 570 L500 520 L620 450 L710 350 L790 260 L880 160"
-    stations: [west-shed, stone-bridge, south-pond, central-hub, baihua-slope, silver-fir, wangshan, north-bank]
-    termini: [西工棚, 北岸]
-    first_train: "06:00"
-    last_train: "23:20"
-    headway: 6
-    duration: 25
-    tag_x: 292
-    tag_y: 638
-    tag_rotate: -23
-    description: 从中央平原沿白桦河谷北上，连接西工棚、中央枢纽与北岸的双线正线。
-
-  - id: f1
-    code: F1
-    name: 东港货运支线
-    name_en: East Harbour Branch
-    color: "#65764d"
-    status: open
-    status_text: 运营中
-    kind: 货运支线
-    path: "M500 520 L640 558 L760 540 L870 470 L980 400"
-    stations: [central-hub, east-harbour]
-    termini: [中央枢纽, 东港]
-    first_train: "06:20"
-    last_train: "22:40"
-    headway: 12
-    duration: 14
-    tag_x: 766
-    tag_y: 570
-    tag_rotate: -12
-    description: 连接中央枢纽与东港货场，承担建材、石英与陶土的整列运输。
-
-  - id: r2
-    code: R2
-    name: 二号线北延
-    name_en: Line 2 North Extension
-    color: "#3f6068"
     status: construction
-    status_text: 在建
-    kind: 客运北延
-    path: "M500 520 L430 440 L460 340 L390 220"
-    stations: [central-hub, north-ext-1, north-ext-2, northland]
-    termini: [中央枢纽, 北境]
-    first_train: ""
-    last_train: ""
-    headway: 0
-    duration: 15
-    tag_x: 360
-    tag_y: 394
-    tag_rotate: -68
-    description: 穿过黑石岭与冻土带，将二号线接到北境雪原；目前进入铺轨阶段。
-
-  - id: ring
-    code: C1
-    name: 环城联络线
-    name_en: Ring Connector
-    color: "#b68a45"
-    status: construction
-    status_text: 在建
-    kind: 环线
-    path: "M500 520 C455 590 480 660 560 688 C660 718 735 675 780 610 L760 540"
-    stations: []
-    termini: [中央枢纽, 东港北]
+    status_text: 设计中
+    kind: 规划正线
+    path: "M150 520 L420 300"
+    stations: [shutienan]
+    termini: [鼠道南, 赤羽桥（规划）]
     first_train: ""
     last_train: ""
     headway: 0
     duration: 0
-    tag_x: 596
-    tag_y: 706
-    tag_rotate: 4
-    description: 让东港重车绕开中央枢纽，连接南岸、南塘东与环城东。首批路基已开工。
+    description: 从鼠道南站向赤羽桥方向的规划正线。选线与站房接口仍在设计，尚未开工铺轨。
     map_nodes:
-      - name: 南岸
-        x: 458
-        y: 612
-      - name: 南塘东
-        x: 550
-        y: 690
-      - name: 环城东
-        x: 700
-        y: 675
-      - name: 东港北
-        x: 775
-        y: 600
+      - name: 赤羽桥（规划）
+        x: 420
+        y: 300

@@ -1,8 +1,8 @@
 {%- assign p = include.project -%}
 {%- assign is_completed = false -%}
 {%- if p.status == "completed" -%}{%- assign is_completed = true -%}{%- endif -%}
-{%- assign status_text = "在建" -%}
-{%- if is_completed -%}{%- assign status_text = "已完工" -%}{%- endif -%}
+{%- assign status_text = p.status_text | default: "在建" -%}
+{%- if is_completed -%}{%- assign status_text = p.status_text | default: "已完工" -%}{%- endif -%}
 {%- assign cover_alt = p.cover_alt | default: p.title -%}
 <article class="project-card" data-status="{{ p.status }}" data-reveal>
   <a class="project-card__media" href="{{ p.url | relative_url }}" aria-label="阅读工程档案：{{ p.title }}">

@@ -15,7 +15,7 @@ layout: default
         <p class="index-label">ARCHIVE INDEX</p>
         <dl>
           <div><dt>已归档</dt><dd>{{ completed.size }} 项</dd></div>
-          <div><dt>持续更新</dt><dd>{{ ongoing.size }} 项</dd></div>
+          <div><dt>设计中</dt><dd>{{ ongoing.size }} 项</dd></div>
           <div><dt>最后整理</dt><dd>{{ site.data.site.updated }}</dd></div>
         </dl>
         <p>工程档案按编号顺序整理。点击任意工程，可查看工程背景、技术难点与建设记录。</p>
@@ -26,7 +26,7 @@ layout: default
       <div class="filter-bar__buttons" role="group" aria-label="按状态筛选">
         <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>{{ site.projects.size }}</span></button>
         <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">已完工 <span>{{ completed.size }}</span></button>
-        <button class="filter-button" type="button" data-filter="ongoing" aria-pressed="false">在建 <span>{{ ongoing.size }}</span></button>
+        <button class="filter-button" type="button" data-filter="ongoing" aria-pressed="false">设计中 <span>{{ ongoing.size }}</span></button>
       </div>
       <p class="filter-bar__count" data-filter-count aria-live="polite">显示 {{ site.projects.size }} 项工程</p>
     </div>
@@ -54,11 +54,11 @@ layout: default
         <div class="project-group__title">
           <span class="group-mark group-mark--live" aria-hidden="true"></span>
           <div>
-            <p class="eyebrow">UNDER CONSTRUCTION</p>
-            <h2 id="group-ongoing">在建工程</h2>
+            <p class="eyebrow">IN DESIGN</p>
+            <h2 id="group-ongoing">设计中工程</h2>
           </div>
         </div>
-        <p class="project-group__count">{{ ongoing.size | prepend: "0" | slice: -2, 2 }} 项正在推进</p>
+        <p class="project-group__count">{{ ongoing.size | prepend: "0" | slice: -2, 2 }} 项正在设计</p>
       </header>
       <div class="project-grid">
         {%- for project in ongoing -%}

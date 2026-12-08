@@ -1,6 +1,6 @@
 <svg class="network-full-map" viewBox="0 0 1200 820" role="img" aria-labelledby="full-map-title full-map-desc">
   <title id="full-map-title">鼠铁路网总图</title>
-  <desc id="full-map-desc">鼠铁路网总图：一号线、东港货运支线、二号线北延与在建环城联络线，以及沿线十二座车站。</desc>
+  <desc id="full-map-desc">鼠铁路网规划图：一座已完工的鼠道南站，以及仍在设计中的一号线。</desc>
   <defs>
     <pattern id="full-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="#5c6259" stroke-opacity=".075"/>
@@ -41,7 +41,7 @@
   <g class="full-map-title">
     <text x="44" y="62" class="full-map-overline">RATIRON RAILWORKS I / NETWORK</text>
     <text x="44" y="88" class="full-map-heading">鼠铁路网 · 总图</text>
-    <text x="44" y="104" class="full-map-meta">2026.12 / SHEET N-02 / TWELVE STATIONS</text>
+    <text x="44" y="104" class="full-map-meta">2026.12 / SHEET N-02 / ONE STATION / DESIGN</text>
   </g>
 
   <g transform="translate(1108 72)" class="full-map-compass">
@@ -92,28 +92,16 @@
     <line x1="0" y1="-16" x2="360" y2="-16" stroke="#414840" stroke-opacity=".22"/>
     <text x="0" y="-2" class="full-map-legend-title">图例 / LEGEND</text>
     <g transform="translate(0 14)">
-      <line x1="0" y1="0" x2="26" y2="0" stroke="#b54831" stroke-width="5"/>
-      <text x="34" y="4">一号线 / R1</text>
+      <line x1="0" y1="0" x2="26" y2="0" stroke="#b54831" stroke-width="4" stroke-dasharray="8 5"/>
+      <text x="34" y="4">一号线 / 设计中</text>
     </g>
     <g transform="translate(112 14)">
-      <line x1="0" y1="0" x2="26" y2="0" stroke="#65764d" stroke-width="5"/>
-      <text x="34" y="4">货运 / F1</text>
-    </g>
-    <g transform="translate(224 14)">
-      <line x1="0" y1="0" x2="26" y2="0" stroke="#3f6068" stroke-width="4" stroke-dasharray="8 5"/>
-      <text x="34" y="4">在建 / R2</text>
+      <circle cx="13" cy="0" r="5" fill="#b54831" stroke="#fbf7ed" stroke-width="2"/>
+      <text x="34" y="4">已完工车站</text>
     </g>
     <g transform="translate(0 36)">
-      <line x1="0" y1="0" x2="26" y2="0" stroke="#b68a45" stroke-width="4" stroke-dasharray="7 5"/>
-      <text x="34" y="4">环线 / 在建</text>
-    </g>
-    <g transform="translate(112 36)">
-      <circle cx="13" cy="0" r="5" fill="#b54831" stroke="#fbf7ed" stroke-width="2"/>
-      <text x="34" y="4">车站</text>
-    </g>
-    <g transform="translate(224 36)">
-      <circle cx="13" cy="0" r="5" fill="#fbf7ed" stroke="#3f6068" stroke-width="2" stroke-dasharray="2 2"/>
-      <text x="34" y="4">未启用</text>
+      <rect x="8" y="-5" width="10" height="10" fill="#fbf7ed" stroke="#b54831" stroke-width="2" stroke-dasharray="2 2"/>
+      <text x="34" y="4">规划节点</text>
     </g>
   </g>
 
