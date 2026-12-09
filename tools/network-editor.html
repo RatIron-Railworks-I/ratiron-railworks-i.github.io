@@ -20,12 +20,12 @@
 </header>
 
 <main class="shell">
-  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，右侧按分段编辑：点击线段选中，Ctrl/⌘ 点击加选，Shift 点击连选，再统一调整弯曲度。所有修改只保存在浏览器内存里，改完导出 JSON，或复制 YAML 带回仓库。</p>
+  <p class="lede">拖动车站改变坐标，拖动站名调整标签。选中线路后，右侧按分段编辑：点击线段选中，Ctrl/⌘ 点击加选，Shift 点击连选，再统一调整弯曲度。内置快照已对齐当前站点；如果要导入，请选构建后的 <code>_site/assets/data/network.json</code>，不是 <code>assets/data/network.json</code> 源模板。</p>
 
   <div class="toolbar">
     <div class="toolbar__status" data-status aria-live="polite">正在载入内置路网快照…</div>
     <div class="toolbar__actions">
-      <button class="btn btn--primary" type="button" data-import>导入 network.json</button>
+      <button class="btn btn--primary" type="button" data-import title="请选择构建后的 _site/assets/data/network.json">导入构建后的 JSON</button>
       <button class="btn" type="button" data-add-station>＋ 新增车站</button>
       <button class="btn" type="button" data-undo disabled>撤销</button>
       <button class="btn" type="button" data-redo disabled>重做</button>

@@ -1918,11 +1918,16 @@
     }
     var reader = new FileReader();
     reader.onload = function () {
+      var text = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+      if (text.charAt(0) === '-' && text.slice(0, 3) === '---') {
+        setStatus('这是 Jekyll 源模板，不是构建后的数据。请选择 _site/assets/data/network.json，或刷新工作台使用内置快照。', true);
+        return;
+      }
       try {
-        var payload = JSON.parse(String(reader.result));
+        var payload = JSON.parse(text);
         loadData(payload, file.name);
       } catch (error) {
-        setStatus('JSON 解析失败：' + error.message, true);
+        setStatus('JSON 解析失败：' + error.message + '（请选择构建后的 _site/assets/data/network.json）', true);
       }
     };
     reader.onerror = function () {
