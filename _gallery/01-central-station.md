@@ -2,7 +2,7 @@
 title: 鼠道南站 · 黄昏
 title_en: Shutienan Station at Dusk
 category: 站房
-shot_date: "2026.10"
+shot_date: "2026.12"
 location: 中央平原
 order: 1
 image: /assets/images/gallery/central-station.svg

@@ -15,8 +15,8 @@ description: 鼠铁轨道工程一局公会介绍：名字的来处、专业方�
 
 <div class="about-stats" aria-label="公会数据">
   <div><strong>2026</strong><span>成立年份</span></div>
-  <div><strong>0.0<small>km</small></strong><span>在营正线</span></div>
-  <div><strong>6</strong><span>名在册成员</span></div>
+  <div><strong>4.4<small>km</small></strong><span>在营正线</span></div>
+  <div><strong>7</strong><span>名在册成员</span></div>
   <div><strong>5</strong><span>个专业组</span></div>
 </div>
 

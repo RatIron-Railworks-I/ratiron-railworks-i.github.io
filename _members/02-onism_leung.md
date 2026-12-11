@@ -1,6 +1,6 @@
 ---
-name: onism-leung
-name_en: onism-leung
+name: onism_leung
+name_en: onism_leung
 code: RI-002
 role: 竹子仙人
 department: 联合创始人

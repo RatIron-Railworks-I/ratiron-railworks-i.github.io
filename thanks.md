@@ -18,7 +18,7 @@ description: 鼠铁轨道工程一局的特别鸣谢名单。
   <p class="thanks-panel__lead">以下排名不分先后。感谢每一个让鼠铁多往前铺了一格的人。</p>
   <ul class="thanks-list">
     <li><strong>服务器服主</strong><span>维护稳定的生存环境、区块与备份，让工程可以慢慢修完。</span></li>
-    <li><strong>麦当当公会</strong><span>提供建筑材料支持。</span></li>
+    <li><strong>麦当当公会</strong><span>提供了大量的建筑材料。</span></li>
     <li><strong>所有试乘者</strong><span>帮忙报错、测试信号、在空站台上等过一班又一班车。</span></li>
     <li><strong>借出过材料的人</strong><span>那些没有留下名字的木材、石材、铁轨和红石。</span></li>
     <li><strong>Minecraft / Mojang Studios</strong><span>提供了这片可以被反复丈量、挖掘和重建的方块世界。</span></li>
